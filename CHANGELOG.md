@@ -10,6 +10,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 - Wrap controller return values in JSONResponse to fix "returned raw data" warnings
 
 ### Added
+- Add a mark all as read button to the header of the feed, folder and unread lists.
 
 ### Changed
 
