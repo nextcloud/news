@@ -8,6 +8,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 ### Fixed
 
 ### Added
+- Add a mark all as read button to the header of the feed, folder and unread lists.
 
 ### Changed
 
