@@ -135,6 +135,10 @@ Opens a table with information about the article feeds:
 - **Compact Mode**:
   Depending on the split mode, the title and preview text are displayed on a single line per row.
 
+- **Roomy Mode**:
+  Displays a thumbnail, a title and preview text of up to two lines each, and the feed name and age in each row.
+  Images are only loaded for the media types set to **Always** in the media settings; other rows show the feed icon.
+
 - **Screen Reader Mode**:
   A specialized mode optimized for text-to-speech programs (e.g., Orca).
   In this mode, visual elements are not relevant.
