@@ -92,6 +92,32 @@ class ItemMapperTest extends MapperTestUtility
         $this->assertSame('Saved article', $rows[0]['title']);
     }
 
+    public function testFindUnreadForDashboardEnforcesLimitAndOwnership(): void
+    {
+        $this->db->expects($this->once())
+            ->method('getQueryBuilder')
+            ->willReturn($this->builder);
+
+        foreach (['select', 'selectAlias', 'from', 'innerJoin', 'where', 'andWhere', 'addOrderBy'] as $method) {
+            $this->builder->method($method)->willReturnSelf();
+        }
+        $parameters = [];
+        $this->builder->method('setParameter')
+            ->willReturnCallback(function ($name, $value) use (&$parameters) {
+                $parameters[$name] = $value;
+                return $this->builder;
+            });
+        $this->builder->expects($this->once())->method('setMaxResults')->with(7)->willReturnSelf();
+        $this->builder->method('executeQuery')->willReturn($this->cursor);
+        $this->cursor->method('fetchAll')->willReturn([['id' => 9, 'title' => 'Unread article']]);
+        $this->cursor->expects($this->once())->method('closeCursor');
+
+        $rows = $this->class->findUnreadForDashboard('jack', 4, 100);
+
+        $this->assertSame('Unread article', $rows[0]['title']);
+        $this->assertSame(['user_id' => 'jack', 'unread' => true, 'since_id' => 4], $parameters);
+    }
+
     public function testMarkOldUnreadAsRead(): void
     {
         $countBuilder = $this->createMock(IQueryBuilder::class);

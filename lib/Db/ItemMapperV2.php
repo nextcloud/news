@@ -31,6 +31,8 @@ class ItemMapperV2 extends NewsMapperV2
 {
     const TABLE_NAME = 'news_items';
     public const DASHBOARD_LIMIT = 6;
+    // One more than fits, the dashboard then links to the full list
+    public const DASHBOARD_UNREAD_LIMIT = 7;
 
     /**
      * ItemMapper constructor.
@@ -128,6 +130,45 @@ class ItemMapperV2 extends NewsMapperV2
             ->addOrderBy('items.last_modified', 'DESC')
             ->addOrderBy('items.id', 'DESC')
             ->addOrderBy('feeds.title', 'ASC')
+            ->setMaxResults($limit);
+
+        $result = $builder->executeQuery();
+        $rows = $result->fetchAll();
+        $result->closeCursor();
+
+        return $rows;
+    }
+
+    /**
+     * Find the newest unread items for the dashboard.
+     *
+     * @param int $sinceId Only return items with a higher id
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function findUnreadForDashboard(
+        string $userId,
+        int $sinceId = 0,
+        int $limit = self::DASHBOARD_UNREAD_LIMIT
+    ): array {
+        $limit = min(max($limit, 0), self::DASHBOARD_UNREAD_LIMIT);
+        if ($limit === 0) {
+            return [];
+        }
+
+        $builder = $this->db->getQueryBuilder();
+        $builder->select('items.id', 'items.title', 'items.pub_date', 'feeds.url_hash')
+            ->selectAlias('feeds.title', 'feed_title')
+            ->from($this->tableName, 'items')
+            ->innerJoin('items', FeedMapperV2::TABLE_NAME, 'feeds', 'items.feed_id = feeds.id')
+            ->where('feeds.user_id = :user_id')
+            ->andWhere('feeds.deleted_at = 0')
+            ->andWhere('items.unread = :unread')
+            ->andWhere('items.id > :since_id')
+            ->setParameter('user_id', $userId, IQueryBuilder::PARAM_STR)
+            ->setParameter('unread', true, IQueryBuilder::PARAM_BOOL)
+            ->setParameter('since_id', $sinceId, IQueryBuilder::PARAM_INT)
+            ->addOrderBy('items.id', 'DESC')
             ->setMaxResults($limit);
 
         $result = $builder->executeQuery();
