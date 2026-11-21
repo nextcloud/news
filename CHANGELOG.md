@@ -6,6 +6,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 
 # Unreleased
 ### Fixed
+- Avoid exhausting PHP memory during large updated-item API syncs while preserving the complete response.
 
 ### Added
 
