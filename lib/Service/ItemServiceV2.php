@@ -127,6 +127,10 @@ class ItemServiceV2 extends Service
                 $item->resetUpdatedFields();
             }
 
+            if ($diagnosis['action'] === 'author-updated') {
+                return $this->mapper->update($diagnosis['storedItem']);
+            }
+
             return $this->mapper->update($item);
         }
 
@@ -148,7 +152,8 @@ class ItemServiceV2 extends Service
      *     fingerprintChanged: bool,
      *     storedFingerprint: string|null,
      *     fetchedFingerprint: string|null,
-     *     changedFields: string[]
+     *     changedFields: string[],
+     *     storedItem?: Item
      * }
      */
     public function diagnoseItem(Item $item, int $updateMode, int $maxUnreadAge = 0): array
@@ -206,6 +211,23 @@ class ItemServiceV2 extends Service
                 && $this->isOlderThanUnreadAge($storedItem, $maxUnreadAge)
             ) {
                 $unread = false;
+            }
+            if ($storedItem->getAuthor() !== $item->getAuthor()) {
+                $storedItem->setAuthor($item->getAuthor());
+                $storedItem->generateSearchIndex();
+                return [
+                    'action' => 'author-updated',
+                    'feedId' => $feedId,
+                    'guidHash' => $guidHash,
+                    'previousUnread' => $previousUnread,
+                    'fetchedUnread' => $fetchedUnread,
+                    'unread' => $unread,
+                    'fingerprintChanged' => false,
+                    'storedFingerprint' => $storedFingerprint,
+                    'fetchedFingerprint' => $fetchedFingerprint,
+                    'changedFields' => ['author'],
+                    'storedItem' => $storedItem,
+                ];
             }
         }
         $changedFields = [];
