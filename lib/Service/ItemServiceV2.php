@@ -107,38 +107,121 @@ class ItemServiceV2 extends Service
      */
     public function insertOrUpdate(Item $item, int $updateMode, int $maxUnreadAge = 0): Entity
     {
-        try {
-            /** @var Item $db_item */
-            $db_item = $this->findByGuidHash($item->getFeedId(), $item->getGuidHash());
+        $diagnosis = $this->diagnoseItem($item, $updateMode, $maxUnreadAge);
+        $this->logger->debug(
+            'Feed item {action}: {title} (feed {feedId}, guid hash {guidHash}, '
+                . 'published {pubDate}, unread {unread}, previous unread {previousUnread})',
+            [
+                'action' => $diagnosis['action'],
+                'title' => $item->getTitle(),
+                'feedId' => $diagnosis['feedId'],
+                'guidHash' => $diagnosis['guidHash'],
+                'pubDate' => $item->getPubDate(),
+                'unread' => $diagnosis['unread'],
+                'previousUnread' => $diagnosis['previousUnread'],
+            ]
+        );
 
-            // Keep unread state when configured in feed settings
-            if ($updateMode === FEED::UPDATE_MODE_SILENT) {
-                $item->setUnread($db_item->isUnread());
-            }
-            if ($maxUnreadAge > 0 && !$db_item->isStarred() && !$db_item->isFiltered()
-                && $this->isOlderThanUnreadAge($item, $maxUnreadAge)
-            ) {
-                $item->setUnread(false);
-            }
-            // Transfer user modifications
-            $item->setStarred($db_item->isStarred())
-                 ->setId($db_item->getId());
-
-            $item->generateSearchIndex();//generates fingerprint
-
-            // We don't want to update the database record if there is no
-            // change in the fetched item
-            if ($db_item->getFingerprint() === $item->getFingerprint()) {
+        if ($diagnosis['action'] !== 'inserted') {
+            if ($diagnosis['action'] === 'unchanged') {
                 $item->resetUpdatedFields();
             }
 
             return $this->mapper->update($item);
-        } catch (DoesNotExistException $exception) {
+        }
+
+        return $this->mapper->insert($item);
+    }
+
+    /**
+     * Compare a fetched item with the stored item and prepare it for an update.
+     *
+     * This method mutates the fetched item but never writes to the database.
+     *
+     * @return array{
+     *     action: string,
+     *     feedId: int,
+     *     guidHash: string,
+     *     previousUnread: bool|null,
+     *     unread: bool,
+     *     fingerprintChanged: bool,
+     *     storedFingerprint: string|null,
+     *     fetchedFingerprint: string|null,
+     *     changedFields: string[]
+     * }
+     */
+    public function diagnoseItem(Item $item, int $updateMode, int $maxUnreadAge = 0): array
+    {
+        $feedId = $item->getFeedId();
+        $guidHash = $item->getGuidHash();
+
+        try {
+            /** @var Item $storedItem */
+            $storedItem = $this->findByGuidHash($feedId, $guidHash);
+        } catch (DoesNotExistException) {
             if ($maxUnreadAge > 0 && $this->isOlderThanUnreadAge($item, $maxUnreadAge)) {
                 $item->setUnread(false);
             }
-            return $this->mapper->insert($item);
+            return [
+                'action' => 'inserted',
+                'feedId' => $feedId,
+                'guidHash' => $guidHash,
+                'previousUnread' => null,
+                'unread' => $item->isUnread(),
+                'fingerprintChanged' => true,
+                'storedFingerprint' => null,
+                'fetchedFingerprint' => $item->getFingerprint(),
+                'changedFields' => [],
+            ];
         }
+
+        $previousUnread = $storedItem->isUnread();
+        if ($updateMode === FEED::UPDATE_MODE_SILENT) {
+            $item->setUnread($previousUnread);
+        }
+        if ($maxUnreadAge > 0 && !$storedItem->isStarred() && !$storedItem->isFiltered()
+            && $this->isOlderThanUnreadAge($item, $maxUnreadAge)
+        ) {
+            $item->setUnread(false);
+        }
+
+        $item->setStarred($storedItem->isStarred())
+             ->setId($storedItem->getId());
+        $item->generateSearchIndex();
+        $storedFingerprint = $storedItem->getFingerprint();
+        $fetchedFingerprint = $item->getFingerprint();
+        $fingerprintChanged = $storedFingerprint !== $fetchedFingerprint;
+        $changedFields = [];
+        if ($fingerprintChanged) {
+            $fields = [
+                'title' => [$storedItem->getTitle(), $item->getTitle()],
+                'url' => [$storedItem->getUrl(), $item->getUrl()],
+                'body' => [$storedItem->getBody(), $item->getBody()],
+                'enclosure' => [$storedItem->getEnclosureLink(), $item->getEnclosureLink()],
+            ];
+            foreach ($fields as $field => [$storedValue, $fetchedValue]) {
+                if ($storedValue !== $fetchedValue) {
+                    $changedFields[] = $field;
+                }
+            }
+            if ($storedFingerprint === null) {
+                $changedFields[] = 'stored-fingerprint-missing';
+            } elseif ($changedFields === []) {
+                $changedFields[] = 'stored-fingerprint-stale';
+            }
+        }
+
+        return [
+            'action' => $fingerprintChanged ? 'updated' : 'unchanged',
+            'feedId' => $feedId,
+            'guidHash' => $guidHash,
+            'previousUnread' => $previousUnread,
+            'unread' => $item->isUnread(),
+            'fingerprintChanged' => $fingerprintChanged,
+            'storedFingerprint' => $storedFingerprint,
+            'fetchedFingerprint' => $fetchedFingerprint,
+            'changedFields' => $changedFields,
+        ];
     }
 
     /**

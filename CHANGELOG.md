@@ -7,6 +7,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 # Unreleased
 ### Added
 - Add per-feed maximum ages for unread items.
+- Add `news:feed:diagnose` and per-item update decision logging to help diagnose unexpected feed items (#4026).
 
 ### Changed
 - Require PHP 8.4 or later.
