@@ -261,6 +261,7 @@ class FeedServiceTest extends TestCase
         $feed->setLocation('https://example.test/feed.xml');
         $feed->setFullTextEnabled(false);
         $feed->setUpdateMode(Feed::UPDATE_MODE_SILENT);
+        $feed->setMaxUnreadAge(7);
 
         $fetchedFeed = new Feed();
         $fetchedFeed->setLocation($feed->getUrl());
@@ -292,10 +293,11 @@ class FeedServiceTest extends TestCase
             ->willReturn(null);
         $this->itemService->expects($this->once())
             ->method('diagnoseItem')
-            ->with($item, Feed::UPDATE_MODE_SILENT)
+            ->with($item, Feed::UPDATE_MODE_SILENT, 7)
             ->willReturn([
                 'action' => 'inserted',
                 'previousUnread' => null,
+                'fetchedUnread' => true,
                 'unread' => true,
                 'fingerprintChanged' => true,
                 'storedFingerprint' => null,
@@ -313,7 +315,68 @@ class FeedServiceTest extends TestCase
         $this->assertSame(1, $result['counts']['inserted']);
         $this->assertSame('Old article', $result['items'][0]['title']);
         $this->assertNull($result['items'][0]['previousUnread']);
+        $this->assertTrue($result['items'][0]['fetchedUnread']);
         $this->assertSame([], $result['items'][0]['changedFields']);
+    }
+
+    public function testDiagnoseReportsNotModifiedResponse(): void
+    {
+        $feed = new Feed();
+        $feed->setId(7);
+        $feed->setUserId($this->uid);
+        $feed->setUrl('https://example.test/feed.xml');
+        $feed->setLocation('https://example.test/feed.xml');
+        $feed->setHttpLastModified('Tue, 01 Dec 2026 10:09:04 GMT');
+        $feed->setFullTextEnabled(false);
+
+        $this->fetcher->expects($this->once())
+            ->method('fetch')
+            ->with(
+                $feed->getUrl(),
+                false,
+                null,
+                null,
+                $feed->getHttpLastModified(),
+                null
+            )
+            ->willReturn([null, []]);
+        $this->filterService->expects($this->never())->method('findByFeedId');
+        $this->itemService->expects($this->never())->method('diagnoseItem');
+
+        $result = $this->class->diagnose($feed);
+
+        $this->assertSame('not-modified', $result['status']);
+        $this->assertSame($feed->getHttpLastModified(), $result['storedHttpLastModified']);
+        $this->assertNull($result['fetchedHttpLastModified']);
+        $this->assertSame([], $result['items']);
+    }
+
+    public function testDiagnoseFullTextFeedFetchesAllItemsForComparison(): void
+    {
+        $feed = Feed::fromParams([
+            'id' => 7,
+            'userId' => $this->uid,
+            'url' => 'https://example.test/feed.xml',
+            'location' => 'https://example.test/feed.xml',
+            'fullTextEnabled' => true,
+        ]);
+        $this->fetcher->expects($this->once())
+            ->method('fetch')
+            ->with(
+                $feed->getLocation(),
+                true,
+                null,
+                null,
+                null,
+                []
+            )
+            ->willReturn([null, []]);
+        $this->mapper->expects($this->never())
+            ->method('findItemGuidHashesByFeedId');
+
+        $result = $this->class->diagnose($feed, true);
+
+        $this->assertSame('not-modified', $result['status']);
     }
 
     public function testCreateSetsTitle()
@@ -617,26 +680,33 @@ class FeedServiceTest extends TestCase
 
     public function testFetchReturnsNoUpdate()
     {
-        $feed = $this->getMockBuilder(Feed::class)
-                     ->disableOriginalConstructor()
-                     ->getMock();
-
-        $feed->expects($this->once())
-             ->method('getPreventUpdate')
-             ->will($this->returnValue(false));
-
-        $feed->expects($this->once())
-             ->method('getLocation')
-             ->will($this->returnValue('location'));
+        $feed = Feed::fromParams([
+            'id' => 1,
+            'location' => 'location',
+            'updateErrorCount' => 2,
+            'lastUpdateError' => 'previous failure',
+            'maxUnreadAge' => 7,
+        ]);
 
         $this->fetcher->expects($this->once())
                       ->method('fetch')
                       ->will($this->returnValue([null, []]));
+        $this->itemService->expects($this->once())
+            ->method('markOldUnreadAsRead')
+            ->with(1, 7)
+            ->willReturn(3);
 
-        $this->mapper->expects($this->never())
-            ->method('update');
+        $this->mapper->expects($this->once())
+            ->method('update')
+            ->with($feed)
+            ->willReturn($feed);
 
-        $this->assertSame($feed, $this->class->fetch($feed));
+        $result = $this->class->fetch($feed);
+
+        $this->assertSame($feed, $result);
+        $this->assertSame(0, $feed->getUpdateErrorCount());
+        $this->assertNull($feed->getLastUpdateError());
+        $this->assertSame(3, $feed->getUnreadCount());
     }
 
     public function testFetchSucceedsEmptyItems()
