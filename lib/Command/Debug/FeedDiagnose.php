@@ -57,7 +57,10 @@ class FeedDiagnose extends Command
         $diagnosis['items'] = array_slice($diagnosis['items'], 0, (int) $limit);
 
         if ((bool) $input->getOption('json')) {
-            $output->writeln(json_encode($diagnosis, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            $output->writeln(
+                json_encode($diagnosis, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
+                OutputInterface::OUTPUT_RAW
+            );
             return Command::SUCCESS;
         }
 
