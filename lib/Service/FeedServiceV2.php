@@ -25,6 +25,7 @@ use OCA\News\AppInfo\Application;
 use OCA\News\Service\FilterService;
 use OCA\News\Service\Exceptions\ServiceConflictException;
 use OCA\News\Service\Exceptions\ServiceNotFoundException;
+use OCA\News\Service\Exceptions\ServiceValidationException;
 use OCA\News\Utility\HtmlSanitizer;
 use OCA\News\Utility\AppData;
 use OCP\AppFramework\Db\Entity;
@@ -441,7 +442,6 @@ class FeedServiceV2 extends Service
                 'feedUrl' => $feed->getUrl(),
             ]);
         }
-
         // mark feed as successfully updated
         $feed->setUpdateErrorCount(0);
         $feed->setLastUpdateError(null);
@@ -461,6 +461,104 @@ class FeedServiceV2 extends Service
         }
 
         return $this->mapper->update($feed)->setUnreadCount($unreadCount);
+    }
+
+    /**
+     * Fetch and compare a feed without changing its stored feed or items.
+     *
+     * @return array<string, mixed>
+     */
+    public function diagnose(Entity $feed, bool $force = false): array
+    {
+        $location = $feed->getLocation() ?? $feed->getUrl();
+        $lastModified = $force ? null : $feed->getHttpLastModified();
+        $guidHashList = $feed->getFullTextEnabled()
+            ? $this->mapper->findItemGuidHashesByFeedId($feed->getId())
+            : null;
+
+        try {
+            /** @var Feed|null $fetchedFeed */
+            /** @var Item[] $items */
+            [$fetchedFeed, $items] = $this->feedFetcher->fetch(
+                $location,
+                $feed->getFullTextEnabled(),
+                $feed->getBasicAuthUser(),
+                $feed->getBasicAuthPassword(),
+                $lastModified,
+                $guidHashList
+            );
+        } catch (ReadErrorException | NoAccurateParserException $exception) {
+            throw new ServiceValidationException($exception->getMessage(), (int) $exception->getCode(), $exception);
+        }
+
+        if (!$fetchedFeed) {
+            return [
+                'feedId' => $feed->getId(),
+                'url' => $feed->getUrl(),
+                'location' => $location,
+                'status' => 'not-modified',
+                'storedHttpLastModified' => $feed->getHttpLastModified(),
+                'fetchedHttpLastModified' => null,
+                'items' => [],
+                'counts' => [
+                    'inserted' => 0,
+                    'updated' => 0,
+                    'unchanged' => 0,
+                    'filtered' => 0,
+                ],
+            ];
+        }
+
+        $filter = $this->filterService->findByFeedId($feed->getUserId(), $feed->getId());
+        $compiledFilter = $this->filterService->compileFilterMatcher($filter);
+        $counts = ['inserted' => 0, 'updated' => 0, 'unchanged' => 0, 'filtered' => 0];
+        $diagnosedItems = [];
+
+        foreach ($items as $item) {
+            $item->setFeedId($feed->getId())
+                ->setBody($this->purifier->purify($item->getBody()));
+
+            $filtered = $compiledFilter !== null
+                && $this->filterService->itemMatchesCompiledFilter($item, $compiledFilter);
+            if ($filtered) {
+                $item->setUnread(false);
+                $item->setFiltered(true);
+                $counts['filtered']++;
+            }
+
+            $result = $this->itemService->diagnoseItem($item, $feed->getUpdateMode());
+            $counts[$result['action']]++;
+            $diagnosedItems[] = [
+                'title' => $item->getTitle(),
+                'guid' => $item->getGuid(),
+                'guidHash' => $item->getGuidHash(),
+                'url' => $item->getUrl(),
+                'pubDate' => $item->getPubDate(),
+                'lastModified' => $item->getLastModified(),
+                'action' => $result['action'],
+                'previousUnread' => $result['previousUnread'],
+                'unread' => $result['unread'],
+                'filtered' => $filtered,
+                'fingerprintChanged' => $result['fingerprintChanged'],
+                'storedFingerprint' => $result['storedFingerprint'],
+                'fetchedFingerprint' => $result['fetchedFingerprint'],
+                'changedFields' => $result['changedFields'],
+            ];
+        }
+
+        return [
+            'feedId' => $feed->getId(),
+            'url' => $feed->getUrl(),
+            'location' => $fetchedFeed->getLocation(),
+            'status' => 'modified',
+            'storedHttpLastModified' => $feed->getHttpLastModified(),
+            'fetchedHttpLastModified' => $fetchedFeed->getHttpLastModified(),
+            'updateMode' => $feed->getUpdateMode(),
+            'articlesPerUpdate' => $feed->getArticlesPerUpdate(),
+            'nextUpdateTime' => $fetchedFeed->getNextUpdateTime(),
+            'items' => $diagnosedItems,
+            'counts' => $counts,
+        ];
     }
 
     /**

@@ -96,6 +96,7 @@ Report a [feed issue](https://github.com/nextcloud/news/discussions/new)
         <command>OCA\News\Command\Debug\ItemRead</command>
         <command>OCA\News\Command\Debug\FolderRead</command>
         <command>OCA\News\Command\Debug\FeedRead</command>
+        <command>OCA\News\Command\Debug\FeedDiagnose</command>
     </commands>
 
     <settings>

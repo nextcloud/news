@@ -252,6 +252,70 @@ class FeedServiceTest extends TestCase
         $this->assertEquals($feed->getBasicAuthPassword(), 'pass');
     }
 
+    public function testDiagnoseDoesNotPersistFetchedItems(): void
+    {
+        $feed = new Feed();
+        $feed->setId(7);
+        $feed->setUserId($this->uid);
+        $feed->setUrl('https://example.test/feed.xml');
+        $feed->setLocation('https://example.test/feed.xml');
+        $feed->setFullTextEnabled(false);
+        $feed->setUpdateMode(Feed::UPDATE_MODE_SILENT);
+
+        $fetchedFeed = new Feed();
+        $fetchedFeed->setLocation($feed->getUrl());
+        $fetchedFeed->setNextUpdateTime(1000);
+
+        $item = new Item();
+        $item->setTitle('Old article');
+        $item->setGuid('article-guid');
+        $item->setGuidHash(md5('article-guid'));
+        $item->setUrl('https://example.test/old');
+        $item->setBody('<p>Body</p>');
+        $item->setPubDate(1234);
+
+        $this->fetcher->expects($this->once())
+            ->method('fetch')
+            ->with($feed->getUrl(), false, null, null, null, null)
+            ->willReturn([$fetchedFeed, [$item]]);
+        $this->purifier->expects($this->once())
+            ->method('purify')
+            ->with('<p>Body</p>')
+            ->willReturn('<p>Body</p>');
+        $this->filterService->expects($this->once())
+            ->method('findByFeedId')
+            ->with($this->uid, 7)
+            ->willReturn(null);
+        $this->filterService->expects($this->once())
+            ->method('compileFilterMatcher')
+            ->with(null)
+            ->willReturn(null);
+        $this->itemService->expects($this->once())
+            ->method('diagnoseItem')
+            ->with($item, Feed::UPDATE_MODE_SILENT)
+            ->willReturn([
+                'action' => 'inserted',
+                'previousUnread' => null,
+                'unread' => true,
+                'fingerprintChanged' => true,
+                'storedFingerprint' => null,
+                'fetchedFingerprint' => 'new-fingerprint',
+                'changedFields' => [],
+            ]);
+        $this->itemService->expects($this->never())->method('insertOrUpdate');
+        $this->mapper->expects($this->never())->method('update');
+
+        $result = $this->class->diagnose($feed, true);
+
+        $this->assertSame('modified', $result['status']);
+        $this->assertNull($result['storedHttpLastModified']);
+        $this->assertNull($result['fetchedHttpLastModified']);
+        $this->assertSame(1, $result['counts']['inserted']);
+        $this->assertSame('Old article', $result['items'][0]['title']);
+        $this->assertNull($result['items'][0]['previousUnread']);
+        $this->assertSame([], $result['items'][0]['changedFields']);
+    }
+
     public function testCreateSetsTitle()
     {
         $url = 'http://test';
