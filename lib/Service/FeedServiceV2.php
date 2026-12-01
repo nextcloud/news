@@ -370,9 +370,26 @@ class FeedServiceV2 extends Service
             return $this->mapper->update($feed);
         }
 
-        // if there is no feed it means that no update took place
+        // A 304 still represents a successful refresh. Run maintenance and
+        // clear stale errors even though the publisher sent no items.
         if (!$fetchedFeed) {
-            return $feed;
+            $feed->setUpdateErrorCount(0);
+            $feed->setLastUpdateError(null);
+
+            $unreadCount = null;
+            $maxUnreadAge = $feed->getMaxUnreadAge();
+            if ($maxUnreadAge > 0) {
+                $unreadCount = $this->itemService->markOldUnreadAsRead(
+                    $feed->getId(),
+                    $maxUnreadAge
+                );
+            }
+
+            $updatedFeed = $this->mapper->update($feed);
+            if ($unreadCount !== null) {
+                $updatedFeed->setUnreadCount($unreadCount);
+            }
+            return $updatedFeed;
         }
 
         // update number of articles on every feed update
@@ -472,10 +489,7 @@ class FeedServiceV2 extends Service
     {
         $location = $feed->getLocation() ?? $feed->getUrl();
         $lastModified = $force ? null : $feed->getHttpLastModified();
-        $guidHashList = $feed->getFullTextEnabled()
-            ? $this->mapper->findItemGuidHashesByFeedId($feed->getId())
-            : null;
-
+        $guidHashList = $feed->getFullTextEnabled() ? [] : null;
         try {
             /** @var Feed|null $fetchedFeed */
             /** @var Item[] $items */
@@ -526,7 +540,11 @@ class FeedServiceV2 extends Service
                 $counts['filtered']++;
             }
 
-            $result = $this->itemService->diagnoseItem($item, $feed->getUpdateMode());
+            $result = $this->itemService->diagnoseItem(
+                $item,
+                $feed->getUpdateMode(),
+                $feed->getMaxUnreadAge()
+            );
             $counts[$result['action']]++;
             $diagnosedItems[] = [
                 'title' => $item->getTitle(),
@@ -537,6 +555,7 @@ class FeedServiceV2 extends Service
                 'lastModified' => $item->getLastModified(),
                 'action' => $result['action'],
                 'previousUnread' => $result['previousUnread'],
+                'fetchedUnread' => $result['fetchedUnread'],
                 'unread' => $result['unread'],
                 'filtered' => $filtered,
                 'fingerprintChanged' => $result['fingerprintChanged'],

@@ -34,27 +34,49 @@ class FeedDiagnose extends Command
         $userId = (string) $input->getArgument('user-id');
         $feedId = $input->getArgument('feed-id');
         $limit = $input->getOption('limit');
+        $feedIdText = (string) $feedId;
+        $limitText = (string) $limit;
+        $validatedFeedId = preg_match('/^[1-9][0-9]*$/', $feedIdText) === 1
+            ? filter_var($feedIdText, FILTER_VALIDATE_INT)
+            : false;
+        $validatedLimit = preg_match('/^(0|[1-9][0-9]*)$/', $limitText) === 1
+            ? filter_var($limitText, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]])
+            : false;
 
-        if (!is_numeric($feedId) || (int) $feedId < 1) {
+        if ($validatedFeedId === false) {
             $output->writeln('<error>Feed ID must be a positive integer.</error>');
             return Command::INVALID;
         }
-        if (!is_numeric($limit) || (int) $limit < 0) {
+        if ($validatedLimit === false) {
             $output->writeln('<error>Limit must be zero or a positive integer.</error>');
             return Command::INVALID;
         }
 
         try {
-            $feed = $this->feedService->find($userId, (int) $feedId);
+            $feed = $this->feedService->find($userId, $validatedFeedId);
             $diagnosis = $this->feedService->diagnose($feed, (bool) $input->getOption('force'));
         } catch (\Exception $exception) {
             $output->writeln('<error>Could not diagnose feed ' . $feedId . ': '
-                . $exception->getMessage() . '</error>');
+                . $this->removeUrlUserInfo($exception->getMessage()) . '</error>');
             return Command::FAILURE;
         }
 
-        $diagnosis['truncatedItems'] = max(0, count($diagnosis['items']) - (int) $limit);
-        $diagnosis['items'] = array_slice($diagnosis['items'], 0, (int) $limit);
+        foreach (['url', 'location'] as $field) {
+            if (isset($diagnosis[$field])) {
+                $diagnosis[$field] = $this->removeUrlUserInfo($diagnosis[$field]);
+            }
+        }
+        foreach ($diagnosis['items'] as &$item) {
+            foreach (['url', 'guid'] as $field) {
+                if (isset($item[$field])) {
+                    $item[$field] = $this->removeUrlUserInfo($item[$field]);
+                }
+            }
+        }
+        unset($item);
+
+        $diagnosis['truncatedItems'] = max(0, count($diagnosis['items']) - $validatedLimit);
+        $diagnosis['items'] = array_slice($diagnosis['items'], 0, $validatedLimit);
 
         if ((bool) $input->getOption('json')) {
             $output->writeln(
@@ -85,13 +107,14 @@ class FeedDiagnose extends Command
                 ? 'not stored'
                 : ($item['previousUnread'] === true ? 'yes' : 'no');
             $output->writeln(sprintf(
-                '[%s] %s | GUID %s | published %s | unread %s (previous %s) | changed %s',
+                '[%s] %s | GUID %s | published %s | unread %s (previous %s, fetched %s) | changed %s',
                 $item['action'],
                 $item['title'] ?? '(no title)',
                 $item['guidHash'],
                 $item['pubDate'] ?? 'unknown',
                 $item['unread'] === true ? 'yes' : 'no',
                 $previousUnread,
+                $item['fetchedUnread'] === true ? 'yes' : 'no',
                 $item['changedFields'] === [] ? 'none' : implode(', ', $item['changedFields'])
             ));
             if ($item['url'] !== null) {
@@ -116,5 +139,18 @@ class FeedDiagnose extends Command
         }
 
         return Command::SUCCESS;
+    }
+
+    private function removeUrlUserInfo(mixed $url): mixed
+    {
+        if (!is_string($url)) {
+            return $url;
+        }
+
+        return preg_replace(
+            '~([a-z][a-z0-9+.-]*://)[^/@\s<>"]*@~i',
+            '$1',
+            $url
+        ) ?? $url;
     }
 }

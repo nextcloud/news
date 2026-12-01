@@ -143,6 +143,7 @@ class ItemServiceV2 extends Service
      *     feedId: int,
      *     guidHash: string,
      *     previousUnread: bool|null,
+     *     fetchedUnread: bool,
      *     unread: bool,
      *     fingerprintChanged: bool,
      *     storedFingerprint: string|null,
@@ -159,6 +160,7 @@ class ItemServiceV2 extends Service
             /** @var Item $storedItem */
             $storedItem = $this->findByGuidHash($feedId, $guidHash);
         } catch (DoesNotExistException) {
+            $fetchedUnread = $item->isUnread();
             if ($maxUnreadAge > 0 && $this->isOlderThanUnreadAge($item, $maxUnreadAge)) {
                 $item->setUnread(false);
             }
@@ -171,6 +173,7 @@ class ItemServiceV2 extends Service
                 'feedId' => $feedId,
                 'guidHash' => $guidHash,
                 'previousUnread' => null,
+                'fetchedUnread' => $fetchedUnread,
                 'unread' => $item->isUnread(),
                 'fingerprintChanged' => true,
                 'storedFingerprint' => null,
@@ -180,6 +183,7 @@ class ItemServiceV2 extends Service
         }
 
         $previousUnread = $storedItem->isUnread();
+        $fetchedUnread = $item->isUnread();
         if ($updateMode === FEED::UPDATE_MODE_SILENT) {
             $item->setUnread($previousUnread);
         }
@@ -195,6 +199,16 @@ class ItemServiceV2 extends Service
         $storedFingerprint = $storedItem->getFingerprint();
         $fetchedFingerprint = $item->getFingerprint();
         $fingerprintChanged = $storedFingerprint !== $fetchedFingerprint;
+        $unread = $item->isUnread();
+        if (!$fingerprintChanged) {
+            $unread = $previousUnread;
+            if ($maxUnreadAge > 0 && !$storedItem->isStarred() && !$storedItem->isFiltered()
+                && $this->isOlderThanUnreadAge($storedItem, $maxUnreadAge)
+            ) {
+                $unread = false;
+            }
+        }
+        $item->setUnread($unread);
         $changedFields = [];
         if ($fingerprintChanged) {
             $fields = [
@@ -220,7 +234,8 @@ class ItemServiceV2 extends Service
             'feedId' => $feedId,
             'guidHash' => $guidHash,
             'previousUnread' => $previousUnread,
-            'unread' => $fingerprintChanged ? $item->isUnread() : $previousUnread,
+            'fetchedUnread' => $fetchedUnread,
+            'unread' => $unread,
             'fingerprintChanged' => $fingerprintChanged,
             'storedFingerprint' => $storedFingerprint,
             'fetchedFingerprint' => $fetchedFingerprint,

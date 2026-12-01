@@ -772,6 +772,7 @@ class ItemServiceTest extends TestCase
 
         $this->assertSame('inserted', $result['action']);
         $this->assertNull($result['previousUnread']);
+        $this->assertTrue($result['fetchedUnread']);
         $this->assertTrue($result['unread']);
         $this->assertTrue($result['fingerprintChanged']);
         $this->assertNull($result['storedFingerprint']);
@@ -841,6 +842,91 @@ class ItemServiceTest extends TestCase
         $this->assertSame([], $result['changedFields']);
         $this->assertSame(42, $item->getId());
         $this->assertTrue($item->isStarred());
+    }
+
+    public function testDiagnoseItemReportsFetchedUnreadStateForUnchangedItem(): void
+    {
+        $item = Item::fromParams([
+            'feedId' => 1,
+            'guidHash' => 'same-hash',
+            'title' => 'Same title',
+            'body' => 'Same body',
+            'url' => 'https://example.test/item',
+            'unread' => true,
+        ]);
+        $storedItem = Item::fromParams([
+            'feedId' => 1,
+            'guidHash' => 'same-hash',
+            'title' => 'Same title',
+            'body' => 'Same body',
+            'url' => 'https://example.test/item',
+            'unread' => false,
+        ]);
+        $storedItem->generateSearchIndex();
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->with(1, 'same-hash')
+            ->willReturn($storedItem);
+
+        $result = $this->class->diagnoseItem($item, FEED::UPDATE_MODE_NORMAL);
+
+        $this->assertSame('unchanged', $result['action']);
+        $this->assertFalse($result['previousUnread']);
+        $this->assertTrue($result['fetchedUnread']);
+        $this->assertFalse($result['unread']);
+    }
+
+    public function testDiagnoseNewItemKeepsFetchedUnreadBeforeAgePolicy(): void
+    {
+        $item = Item::fromParams([
+            'feedId' => 1,
+            'guidHash' => 'old-new-item',
+            'pubDate' => time() - (8 * 86400),
+            'unread' => true,
+        ]);
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->with(1, 'old-new-item')
+            ->willThrowException(new DoesNotExistException('missing'));
+
+        $result = $this->class->diagnoseItem($item, FEED::UPDATE_MODE_NORMAL, 7);
+
+        $this->assertTrue($result['fetchedUnread']);
+        $this->assertFalse($result['unread']);
+    }
+
+    public function testDiagnoseUnchangedItemUsesStoredPublicationDateForAgePolicy(): void
+    {
+        $item = Item::fromParams([
+            'feedId' => 1,
+            'guidHash' => 'same-hash',
+            'title' => 'Same title',
+            'body' => 'Same body',
+            'pubDate' => time() - (10 * 86400),
+            'unread' => true,
+        ]);
+        $storedItem = Item::fromParams([
+            'feedId' => 1,
+            'guidHash' => 'same-hash',
+            'title' => 'Same title',
+            'body' => 'Same body',
+            'pubDate' => time() - (1 * 86400),
+            'unread' => true,
+        ]);
+        $storedItem->generateSearchIndex();
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->with(1, 'same-hash')
+            ->willReturn($storedItem);
+
+        $result = $this->class->diagnoseItem($item, FEED::UPDATE_MODE_NORMAL, 7);
+
+        $this->assertSame('unchanged', $result['action']);
+        $this->assertTrue($result['fetchedUnread']);
+        $this->assertTrue($result['unread']);
     }
 
     public function testDiagnoseItemClassifiesUpdatedItem(): void
