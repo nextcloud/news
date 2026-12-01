@@ -162,6 +162,10 @@ class ItemServiceV2 extends Service
             if ($maxUnreadAge > 0 && $this->isOlderThanUnreadAge($item, $maxUnreadAge)) {
                 $item->setUnread(false);
             }
+            // The feed service sanitizes bodies after the fetcher first builds
+            // them. Recompute here so the stored fingerprint matches the
+            // persisted representation.
+            $item->generateSearchIndex();
             return [
                 'action' => 'inserted',
                 'feedId' => $feedId,
@@ -216,7 +220,7 @@ class ItemServiceV2 extends Service
             'feedId' => $feedId,
             'guidHash' => $guidHash,
             'previousUnread' => $previousUnread,
-            'unread' => $item->isUnread(),
+            'unread' => $fingerprintChanged ? $item->isUnread() : $previousUnread,
             'fingerprintChanged' => $fingerprintChanged,
             'storedFingerprint' => $storedFingerprint,
             'fetchedFingerprint' => $fetchedFingerprint,

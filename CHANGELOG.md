@@ -18,6 +18,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 - Add 'On/Off' filter icon to the redesigned feed list
 
 ### Fixed
+- Recalculate feed item fingerprints after content sanitization to avoid false updates (#4026).
 - Avoid a misleading error log when a user is deleted in debug mode (#4020).
 - Ignore XML comments and other non-element nodes when importing OPML instead of failing with a TypeError (#3953)
 - Avoid crashes when serializing feeds with malformed links that have no parseable host. (#3954)

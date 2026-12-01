@@ -780,6 +780,30 @@ class ItemServiceTest extends TestCase
         $this->assertSame([], $result['changedFields']);
     }
 
+    public function testDiagnoseItemRecomputesFingerprintAfterBodySanitization(): void
+    {
+        $item = Item::fromParams([
+            'feedId' => 1,
+            'guidHash' => 'new-hash',
+            'title' => 'Title',
+            'body' => '<p class="unsafe">Body</p>',
+            'url' => 'https://example.test/item',
+        ]);
+        $item->generateSearchIndex();
+        $unsanitizedFingerprint = $item->getFingerprint();
+        $item->setBody('<p>Body</p>');
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->with(1, 'new-hash')
+            ->willThrowException(new DoesNotExistException('missing'));
+
+        $result = $this->class->diagnoseItem($item, FEED::UPDATE_MODE_SILENT);
+
+        $this->assertNotSame($unsanitizedFingerprint, $result['fetchedFingerprint']);
+        $this->assertSame($item->getFingerprint(), $result['fetchedFingerprint']);
+    }
+
     public function testDiagnoseItemClassifiesUnchangedItem(): void
     {
         $item = Item::fromParams([
