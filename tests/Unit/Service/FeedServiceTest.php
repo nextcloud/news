@@ -802,8 +802,8 @@ class FeedServiceTest extends TestCase
             });
 
         $insertOrUpdateCalls = [
-            [$item2, FEED::UPDATE_MODE_NORMAL, 0],
-            [$item1, FEED::UPDATE_MODE_NORMAL, 0],
+            [$item2, FEED::UPDATE_MODE_NORMAL, 0, $feed->getUserId()],
+            [$item1, FEED::UPDATE_MODE_NORMAL, 0, $feed->getUserId()],
         ];
         $insertOrUpdateIndex = 0;
 
