@@ -29,8 +29,15 @@ OC.L10N.register(
     "Export" : "Eksporter",
     "Keyboard shortcuts" : "Tastatursnarvegar",
     "Refresh" : "Oppfrisk",
-    "Options" : "Alternativ",
+    "Cancel" : "Avbryt",
+    "Clear selection" : "Tøm utval",
+    "{count} selected" : "{count} valt",
+    "Enable" : "SLå på",
+    "Disable" : "Slå av",
+    "Move to folder" : "Flytt til mappe",
     "Folder" : "Mappe",
-    "Save" : "Lagre"
+    "Actions" : "Handlingar",
+    "Configure" : "Tilpasse",
+    "Save changes" : "Lagre endringar"
 },
 "nplurals=2; plural=(n != 1);");

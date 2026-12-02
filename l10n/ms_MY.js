@@ -17,7 +17,8 @@ OC.L10N.register(
     "Import" : "Import",
     "Export" : "Eksport",
     "Refresh" : "Refresh",
-    "Folder" : "Folder",
-    "Save" : "Simpan"
+    "Cancel" : "Cancel",
+    "Disable" : "Nyahaktif",
+    "Folder" : "Folder"
 },
 "nplurals=1; plural=0;");

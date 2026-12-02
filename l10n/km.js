@@ -22,8 +22,8 @@ OC.L10N.register(
     "Import" : "នាំយកចូល",
     "Export" : "នាំចេញ",
     "Subscriptions (OPML)" : "ការ​តាមដាន (OPML)",
-    "Options" : "ជម្រើស",
-    "Folder" : "ថត",
-    "Save" : "រក្សាទុក"
+    "Cancel" : "Cancel",
+    "Disable" : "បិទ",
+    "Folder" : "ថត"
 },
 "nplurals=1; plural=0;");

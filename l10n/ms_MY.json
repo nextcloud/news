@@ -15,7 +15,8 @@
     "Import" : "Import",
     "Export" : "Eksport",
     "Refresh" : "Refresh",
-    "Folder" : "Folder",
-    "Save" : "Simpan"
+    "Cancel" : "Cancel",
+    "Disable" : "Nyahaktif",
+    "Folder" : "Folder"
 },"pluralForm" :"nplurals=1; plural=0;"
 }

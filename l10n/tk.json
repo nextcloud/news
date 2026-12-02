@@ -17,6 +17,8 @@
     "Media" : "Mediýa",
     "Refresh" : "Täzelemek",
     "Not available" : "Elýeterli däl",
-    "Save" : "Saklamak"
+    "Cancel" : "Cancel",
+    "Disable" : "Öçürmek",
+    "Configure" : "Sazlamak"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

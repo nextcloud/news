@@ -91,10 +91,10 @@ OC.L10N.register(
     "Jump to next article" : "Отиди на следващата статия",
     "Open article in new tab" : "Отвори статия в нов таб",
     "Resources" : "Ресурси",
-    "Options" : "Опции",
+    "Disable" : "Изключване",
     "Title" : "Заглавие",
     "Folder" : "Папка",
-    "Save" : "Запиши",
+    "Delete feed" : "Изтрий емисията",
     "Clear" : "Изчистване",
     "Subscribe to" : "Абониране за"
 },

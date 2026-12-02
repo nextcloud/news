@@ -65,10 +65,18 @@
     "Jump to next article" : "Hidhu te artikulli pasues",
     "Open article in new tab" : "Hape artikullin në skedë të re",
     "Resources" : "Burimet",
-    "Options" : "Opsione",
+    "Cancel" : "Cancel",
+    "{count} selected" : "{count}i zgjedhur",
+    "Enable" : "Aktivizoje",
+    "Disable" : "Çaktivizoje",
     "Title" : "Titulli",
     "Folder" : "Dosje",
-    "Save" : "Ruaje",
+    "Actions" : "Veprimet",
+    "Configure" : "Konfiguro",
+    "1 day" : "1 ditë ",
+    "3 days" : "3 ditë ",
+    "7 days" : "7 ditë ",
+    "Delete feed" : "Fshije prurjen",
     "Clear" : "Pastro"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

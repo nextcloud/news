@@ -19,8 +19,11 @@ OC.L10N.register(
     "Export" : "ஏற்றுமதி",
     "Keyboard shortcuts" : "விசைப்பலகை குறுக்குவழிகள்",
     "Refresh" : "மீள் ஏற்றுக",
+    "Cancel" : "Cancel",
+    "Enable" : "இயலுமைப்படுத்துக",
+    "Disable" : "இயலுமைப்ப",
     "Title" : "தலைப்பு",
     "Folder" : "கோப்புறை",
-    "Save" : "சேமிக்க "
+    "Actions" : "செயல்கள்"
 },
 "nplurals=2; plural=(n != 1);");

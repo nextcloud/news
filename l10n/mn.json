@@ -43,11 +43,19 @@
     "Jump to previous article" : "”®–º–Ω”©—Ö –Ω–∏–π—Ç–ª—ç–ª —Ä“Ø“Ø –æ—á–∏—Ö",
     "Jump to next article" : "–î–∞—Ä–∞–∞–≥–∏–π–Ω ”©–≥“Ø“Ø–ª–ª–∏–π–≥ “Ø–∑—ç—ç—Ä—ç–π",
     "Resources" : "Нөөцүүд",
-    "Options" : "Сонголтууд",
+    "All folders" : "Бүх хавтас",
+    "Not available" : "Боломжгүй",
+    "Cancel" : "болиулах",
+    "Clear selection" : "Сонголтыг арилгах",
+    "{count} selected" : "{count} сонгогдсон",
+    "Enable" : "Идэвхжүүлэх",
+    "Disable" : "Идэвхгүй болгох",
     "Title" : "Гарчиг",
     "Folder" : "–•–∞–≤—Ç–∞—Å",
-    "Not available" : "Боломжгүй",
-    "Save" : "–•–∞–¥–≥–∞–ª–∞—Ö",
-    "Clear" : "Цэвэрлэх"
+    "1 day" : "1 өдөр",
+    "7 days" : "7 хоног",
+    "30 days" : "30 хоног",
+    "Clear" : "Цэвэрлэх",
+    "Save changes" : "Өөрчлөлтийг хадгалах"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

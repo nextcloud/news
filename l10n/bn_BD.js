@@ -28,7 +28,7 @@ OC.L10N.register(
     "Subscriptions (OPML)" : "সাবস্ক্রিপশন (OPML)",
     "Keyboard shortcuts" : "কী-বোর্ড শর্টকাট",
     "Refresh" : "নবোদ্যম",
-    "Folder" : "ফোল্ডার",
-    "Save" : "সংরক্ষণ"
+    "Disable" : "নিষ্ক্রিয়",
+    "Folder" : "ফোল্ডার"
 },
 "nplurals=2; plural=(n != 1);");

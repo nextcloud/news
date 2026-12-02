@@ -69,10 +69,14 @@ OC.L10N.register(
     "Jump to next article" : "קפיצה למאמר הבא",
     "Open article in new tab" : "פתיחת מאמר בכרטיסייה חדשה",
     "Resources" : "משאבים",
-    "Options" : "אפשרויות",
+    "All folders" : "כל התיקיות",
+    "Cancel" : "Cancel",
+    "Clear selection" : "נקה בחירה",
+    "Disable" : "השבתה",
     "Title" : "כותרת",
     "Folder" : "תיקייה",
-    "Save" : "שמירה",
+    "Configure" : "הגדרה",
+    "Delete feed" : "מחיקת ערוץ תוכן",
     "Clear" : "פינוי"
 },
 "nplurals=3; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % 1 == 0) ? 1: 2;");

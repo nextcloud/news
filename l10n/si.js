@@ -18,7 +18,12 @@ OC.L10N.register(
     "from" : "සිට",
     "Open website" : "වියමන අඩවිය විවෘත කරන්න",
     "General" : "සමාන්‍යය",
+    "Cancel" : "Cancel",
+    "{count} selected" : "{count} ක් තෝරා ඇත",
+    "Disable" : "අබල කරන්න",
     "Folder" : "බහාලුම",
-    "Save" : "Save"
+    "Actions" : "ක්‍රියාමාර්ග",
+    "Configure" : "වින්‍යාසගත කරන්න",
+    "Save changes" : "වෙනස්කම් සුරකින්න"
 },
 "nplurals=2; plural=(n != 1);");

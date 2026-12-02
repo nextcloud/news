@@ -53,10 +53,18 @@
     "Jump to previous article" : "Anar a l'article precedent",
     "Jump to next article" : "Anar al prochain article",
     "Open article in new tab" : "Dobrir l'article dins un nouvel onglet",
-    "Options" : "Opcions",
+    "Cancel" : "Cancel",
+    "{count} selected" : "{count} seleccionats",
+    "Enable" : "Activar",
+    "Disable" : "Desactivar",
     "Title" : "Títol",
     "Folder" : "Dorsièr",
-    "Save" : "Enregistrar",
-    "Clear" : "Escafar"
+    "Actions" : "Accions",
+    "1 day" : "1 jorn",
+    "3 days" : "3 jorns",
+    "7 days" : "7 jorns",
+    "Delete feed" : "Suprimir lo flux",
+    "Clear" : "Escafar",
+    "Save changes" : "Salvar modificacions"
 },"pluralForm" :"nplurals=2; plural=(n > 1);"
 }

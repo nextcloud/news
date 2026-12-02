@@ -87,11 +87,12 @@
     "Jump to next article" : "Ir al artículo siguiente ",
     "Open article in new tab" : "Abrir el artículo en una nueva pestaña",
     "Resources" : "Recursos",
-    "Options" : "Opciones",
+    "Not available" : "No disponible",
+    "Disable" : "Deshabilitar",
     "Title" : "Título",
     "Folder" : "Carpeta",
-    "Not available" : "No disponible",
-    "Save" : "Guardar",
+    "Errors" : "Errores",
+    "3 days" : "3 días",
     "Clear" : "Limpiar",
     "Subscribe to" : "Suscribirse a"
 },"pluralForm" :"nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;"

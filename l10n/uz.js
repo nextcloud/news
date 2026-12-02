@@ -25,12 +25,16 @@ OC.L10N.register(
     "Keyboard shortcuts" : "Klaviatura yorliqlari",
     "Refresh" : "Refresh",
     "Resources" : "Resurslar",
-    "Delete selected" : "Tanlangan oʻchirish",
-    "Options" : "Variantlar",
+    "Not available" : "Mavjud emas",
+    "Cancel" : "Bekor qilish",
+    "{count} selected" : "{count} tanlangan",
+    "Enable" : "Yoqish",
+    "Disable" : "Oʻchirish",
     "Title" : "Sarlavha",
     "Folder" : "Jild",
-    "Not available" : "Mavjud emas",
-    "Save" : "Saqlash",
-    "Clear" : "Toza"
+    "Actions" : "Faolliklar",
+    "1 day" : "1 kun",
+    "Clear" : "Toza",
+    "Save changes" : "Save changes"
 },
 "nplurals=1; plural=0;");

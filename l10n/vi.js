@@ -41,11 +41,19 @@ OC.L10N.register(
     "Keyboard shortcuts" : "Phím tắt",
     "Refresh" : "Làm mới",
     "Resources" : "Các nguồn lực",
-    "Options" : "Tùy chọn",
+    "All folders" : "Tất cả tệp tin",
+    "Not available" : "Không khả dụng",
+    "Cancel" : "Cancel",
+    "{count} selected" : "đã chọn {count} ",
+    "Enable" : "Bật",
+    "Disable" : "Tắt",
     "Title" : "Tên",
     "Folder" : "Thư mục",
-    "Not available" : "Không khả dụng",
-    "Save" : "Lưu",
-    "Clear" : "Xóa"
+    "Actions" : "Hành động",
+    "Configure" : "Thiết lập",
+    "1 day" : "1 ngày",
+    "Delete feed" : "Xóa feed",
+    "Clear" : "Xóa",
+    "Save changes" : "Lưu thay đổi"
 },
 "nplurals=1; plural=0;");

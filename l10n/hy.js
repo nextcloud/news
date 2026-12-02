@@ -17,7 +17,7 @@ OC.L10N.register(
     "Import" : "Ներմուծում",
     "Export" : "Արտահանում",
     "Refresh" : "Թարմացնել",
-    "Folder" : "Պանակ",
-    "Save" : "Պահպանել"
+    "Cancel" : "Cancel",
+    "Folder" : "Պանակ"
 },
 "nplurals=2; plural=(n != 1);");

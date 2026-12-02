@@ -39,9 +39,10 @@ OC.L10N.register(
     "Keyboard shortcuts" : "Fulmoklavoj",
     "Refresh" : "Refreŝigi",
     "Resources" : "Rimedoj",
-    "Folder" : "Dosierujo",
     "Not available" : "Ne disponeble",
-    "Save" : "Konservi",
+    "Disable" : "Malŝalti",
+    "Folder" : "Dosierujo",
+    "Delete feed" : "Forigi fluon",
     "Clear" : "Viŝi"
 },
 "nplurals=2; plural=(n != 1);");

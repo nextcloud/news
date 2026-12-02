@@ -19,6 +19,8 @@ OC.L10N.register(
     "Media" : "Mediýa",
     "Refresh" : "Täzelemek",
     "Not available" : "Elýeterli däl",
-    "Save" : "Saklamak"
+    "Cancel" : "Cancel",
+    "Disable" : "Öçürmek",
+    "Configure" : "Sazlamak"
 },
 "nplurals=2; plural=(n != 1);");

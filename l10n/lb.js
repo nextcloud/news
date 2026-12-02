@@ -41,8 +41,11 @@ OC.L10N.register(
     "Jump to next article" : "Op den nächsten Artikel sprangen",
     "Open article in new tab" : "Den Artikel an engem neien Tab opmaachen",
     "Resources" : "Ressourcen",
+    "Cancel" : "Cancel",
+    "Enable" : "Aktivéieren",
+    "Disable" : "Ofschalten",
     "Folder" : "Dossier",
-    "Save" : "Späicheren",
+    "Configure" : "Konfiguréieren",
     "Clear" : "Eidel maachen"
 },
 "nplurals=2; plural=(n != 1);");

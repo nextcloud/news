@@ -13,7 +13,8 @@ OC.L10N.register(
     "Delete" : "﻿ಅಳಿಸಿ",
     "Import" : "ಆಮದು",
     "Export" : "ರಫ್ತು",
-    "Folder" : "ಕೋಶ",
-    "Save" : "﻿ಉಳಿಸಿ"
+    "Cancel" : "Cancel",
+    "Disable" : "﻿ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ",
+    "Folder" : "ಕೋಶ"
 },
 "nplurals=2; plural=(n > 1);");

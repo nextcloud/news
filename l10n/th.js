@@ -58,9 +58,14 @@ OC.L10N.register(
     "Jump to next article" : "ข้ามไปยังบทความถัดไป",
     "Open article in new tab" : "เปิดบทความในแท็บใหม่",
     "Resources" : "ทรัพยากร",
-    "Options" : "ตัวเลือก",
+    "Cancel" : "Cancel",
+    "{count} selected" : "เลือก {count} รายการ",
+    "Disable" : "ปิดใช้งาน",
     "Folder" : "โฟลเดอร์",
-    "Save" : "บันทึก",
-    "Clear" : "ล้าง"
+    "Actions" : "การกระทำ",
+    "Configure" : "กำหนดค่า",
+    "Delete feed" : "ลบฟีด",
+    "Clear" : "ล้าง",
+    "Save changes" : "บันทึกการเปลี่ยนแปลง"
 },
 "nplurals=1; plural=0;");

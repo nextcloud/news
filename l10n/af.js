@@ -34,7 +34,6 @@ OC.L10N.register(
     "Jump to previous article" : "Spring na vorige artikel",
     "Jump to next article" : "Spring na volgende artikel",
     "Resources" : "Hulpbronne",
-    "Folder" : "Vouer",
-    "Save" : "Stoor"
+    "Folder" : "Vouer"
 },
 "nplurals=2; plural=(n != 1);");

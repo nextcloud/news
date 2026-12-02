@@ -41,7 +41,9 @@ OC.L10N.register(
     "Jump to previous article" : "Saltar al articulo previe",
     "Jump to next article" : "Saltar al articulo sequente",
     "Open article in new tab" : "Aperir articulo in nove scheda",
+    "Cancel" : "Cancel",
+    "Disable" : "Disactivar",
     "Folder" : "Dossier",
-    "Save" : "Salveguardar"
+    "Delete feed" : "Deler syndication"
 },
 "nplurals=2; plural=(n != 1);");

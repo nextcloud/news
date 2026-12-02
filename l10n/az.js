@@ -28,7 +28,6 @@ OC.L10N.register(
     "Subscriptions (OPML)" : "Abunəliklər(OPML)",
     "Refresh" : "Yenilə",
     "Resources" : "Resurslar",
-    "Folder" : "Qovluq",
-    "Save" : "Saxla"
+    "Folder" : "Qovluq"
 },
 "nplurals=2; plural=(n != 1);");
