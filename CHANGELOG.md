@@ -5,6 +5,9 @@ The format is mostly based on [Keep a Changelog](https://keepachangelog.com/en/1
 You can also check [on GitHub](https://github.com/nextcloud/news/releases), the release notes there are generated automatically and include every pull request.
 
 # Unreleased
+### Added
+- Dispatch webhook-compatible `ItemCreatedEvent` and `ItemUpdatedEvent` when feed items are added or their content changes, so they can drive webhook listeners and other apps.
+
 # Releases
 ## [30.0.0-beta.1] - 2026-12-05
 ### Added

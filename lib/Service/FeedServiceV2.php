@@ -450,7 +450,7 @@ class FeedServiceV2 extends Service
                 $filteredCount++;
             }
 
-            $item = $this->itemService->insertOrUpdate($item, $updateMode, $maxUnreadAge);
+            $item = $this->itemService->insertOrUpdate($item, $updateMode, $maxUnreadAge, $userId);
         }
 
         if ($filteredCount > 0) {

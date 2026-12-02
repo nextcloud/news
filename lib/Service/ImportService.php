@@ -129,7 +129,7 @@ class ImportService
             }
             $item->generateSearchIndex();
             try {
-                $this->itemService->insertOrUpdate($item, FEED::UPDATE_MODE_SILENT);
+                $this->itemService->insertOrUpdate($item, FEED::UPDATE_MODE_SILENT, userId: $userId);
             } catch (\Throwable $e) {
                 $error++;
                 $this->logger->error(
