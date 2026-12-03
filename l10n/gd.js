@@ -18,6 +18,8 @@ OC.L10N.register(
     "General" : "Coitcheann",
     "Media" : "Meadhanan",
     "Refresh" : "Ath-nuadhaich",
+    "Cancel" : "Cancel",
+    "{count} selected" : "Chaidh {count} a thaghadh",
     "Disable" : "Cuir à comas",
     "Configure" : "Rèitich"
 },

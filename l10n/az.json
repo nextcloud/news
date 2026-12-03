@@ -26,6 +26,10 @@
     "Subscriptions (OPML)" : "Abunəliklər(OPML)",
     "Refresh" : "Yenilə",
     "Resources" : "Resurslar",
-    "Folder" : "Qovluq"
+    "Cancel" : "Cancel",
+    "Disable" : "Dayandır",
+    "Folder" : "Qovluq",
+    "Actions" : "İşlər",
+    "Save changes" : "Dəyişiklikləri yaddaşa ver"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

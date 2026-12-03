@@ -43,7 +43,9 @@
     "Enable" : "Aktivéieren",
     "Disable" : "Ofschalten",
     "Folder" : "Dossier",
+    "Actions" : "Aktiounen",
     "Configure" : "Konfiguréieren",
-    "Clear" : "Eidel maachen"
+    "Clear" : "Eidel maachen",
+    "Save changes" : "Ännerunge späicheren"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

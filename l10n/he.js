@@ -72,11 +72,15 @@ OC.L10N.register(
     "All folders" : "כל התיקיות",
     "Cancel" : "Cancel",
     "Clear selection" : "נקה בחירה",
+    "{count} selected" : "נבחר {count}",
     "Disable" : "השבתה",
     "Title" : "כותרת",
     "Folder" : "תיקייה",
+    "Actions" : "פעולות",
     "Configure" : "הגדרה",
+    "1 day" : "יום",
     "Delete feed" : "מחיקת ערוץ תוכן",
-    "Clear" : "פינוי"
+    "Clear" : "פינוי",
+    "Save changes" : "שמירת השינויים"
 },
 "nplurals=3; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % 1 == 0) ? 1: 2;");

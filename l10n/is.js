@@ -82,15 +82,18 @@ OC.L10N.register(
     "All folders" : "Allar möppur",
     "Cancel" : "Hætta við",
     "Clear selection" : "Hreinsa valið",
+    "{count} selected" : "{count} valið",
     "Disable" : "Gera óvirkt",
     "Title" : "Titill",
     "Folder" : "Mappa",
+    "Actions" : "Aðgerðir",
     "Configure" : "Stilla",
     "1 day" : "1 dagur",
     "3 days" : "3 dagar",
     "7 days" : "7 dagar",
     "Delete feed" : "Eyða fréttastraumi",
     "Clear" : "Hreinsa",
+    "Save changes" : "Vista breytingar",
     "Subscribe to" : "Gerast áskrifandi að"
 },
 "nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);");

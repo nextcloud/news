@@ -89,11 +89,23 @@
     "Jump to next article" : "Отиди на следващата статия",
     "Open article in new tab" : "Отвори статия в нов таб",
     "Resources" : "Ресурси",
+    "All folders" : "Всички папки",
+    "Cancel" : "Отказ",
+    "Clear selection" : "Изчистване на селекцията",
+    "{count} selected" : "{count} избрани",
+    "Enable" : "Включена",
     "Disable" : "Изключване",
+    "Move to folder" : "Преместване в папка",
     "Title" : "Заглавие",
     "Folder" : "Папка",
+    "Actions" : "Действия",
+    "Configure" : "Настройки",
+    "1 day" : "1 ден",
+    "3 days" : "3 дни",
+    "7 days" : "7 дни",
     "Delete feed" : "Изтрий емисията",
     "Clear" : "Изчистване",
+    "Save changes" : "Запиши промените",
     "Subscribe to" : "Абониране за"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

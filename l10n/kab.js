@@ -38,15 +38,18 @@ OC.L10N.register(
     "All folders" : "Akk ikaramen",
     "Not available" : "Ulac",
     "Cancel" : "Semmet",
+    "{count} selected" : "{count} yettwafren",
     "Enable" : "Sermed",
     "Disable" : "Sens",
     "Title" : "Azwel",
     "Folder" : "Akaram",
+    "Actions" : "Tigawin",
     "Configure" : "Swel",
     "1 day" : "1 n wass",
     "3 days" : "3 n wussan",
     "7 days" : "7 n wussan",
     "30 days" : "30 n wussan",
-    "Clear" : "Ṣfeḍ"
+    "Clear" : "Ṣfeḍ",
+    "Save changes" : "Sekles asnifel"
 },
 "nplurals=2; plural=(n != 1);");

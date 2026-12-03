@@ -40,9 +40,15 @@ OC.L10N.register(
     "Refresh" : "Refreŝigi",
     "Resources" : "Rimedoj",
     "Not available" : "Ne disponeble",
+    "Cancel" : "Cancel",
+    "{count} selected" : "{count} elektitaj",
+    "Enable" : "Ŝalti",
     "Disable" : "Malŝalti",
     "Folder" : "Dosierujo",
+    "Actions" : "Agoj",
+    "Configure" : "Agordi",
     "Delete feed" : "Forigi fluon",
-    "Clear" : "Viŝi"
+    "Clear" : "Viŝi",
+    "Save changes" : "Konservi ŝanĝojn"
 },
 "nplurals=2; plural=(n != 1);");

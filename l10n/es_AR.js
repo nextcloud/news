@@ -68,8 +68,13 @@ OC.L10N.register(
     "Open article in new tab" : "Abrir el artículo en una nueva pestaña",
     "Resources" : "Recursos",
     "Not available" : "No disponible",
+    "Cancel" : "Cancel",
+    "{count} selected" : "{count} seleccionados",
+    "Enable" : "Activar",
     "Disable" : "Deshabilitar",
     "Folder" : "Carpeta",
+    "Actions" : "Acciones",
+    "Configure" : "Configurar",
     "Delete feed" : "Borrar fuente",
     "Clear" : "Borrar"
 },

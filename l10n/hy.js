@@ -18,6 +18,7 @@ OC.L10N.register(
     "Export" : "Արտահանում",
     "Refresh" : "Թարմացնել",
     "Cancel" : "Cancel",
+    "{count} selected" : "{count} ընտրված է",
     "Folder" : "Պանակ"
 },
 "nplurals=2; plural=(n != 1);");

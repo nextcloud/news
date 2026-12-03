@@ -34,6 +34,10 @@ OC.L10N.register(
     "Jump to previous article" : "Spring na vorige artikel",
     "Jump to next article" : "Spring na volgende artikel",
     "Resources" : "Hulpbronne",
-    "Folder" : "Vouer"
+    "Cancel" : "Cancel",
+    "{count} selected" : "{count} gekies",
+    "Disable" : "Deaktiveer",
+    "Folder" : "Vouer",
+    "Actions" : "Aksies"
 },
 "nplurals=2; plural=(n != 1);");

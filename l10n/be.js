@@ -48,8 +48,19 @@ OC.L10N.register(
     "Jump to previous article" : "Перайсці да папярэдняга артыкула",
     "Jump to next article" : "Перайсці да наступнага артыкула",
     "Resources" : "Рэсурсы",
+    "All folders" : "Усе папкі",
+    "Cancel" : "Cancel",
+    "{count} selected" : "Выбраны {count}",
+    "Enable" : "Уключыць",
+    "Disable" : "Адключыць",
     "Title" : "Загаловак",
     "Folder" : "Папка",
-    "Clear" : "Ачысціць"
+    "Actions" : "Дзеянні",
+    "1 day" : "1 дзень",
+    "3 days" : "3 дні",
+    "7 days" : "7 дзён",
+    "30 days" : "30 дзён",
+    "Clear" : "Ачысціць",
+    "Save changes" : "Захаваць змены"
 },
 "nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);");

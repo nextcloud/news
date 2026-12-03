@@ -45,7 +45,9 @@ OC.L10N.register(
     "Enable" : "Aktivéieren",
     "Disable" : "Ofschalten",
     "Folder" : "Dossier",
+    "Actions" : "Aktiounen",
     "Configure" : "Konfiguréieren",
-    "Clear" : "Eidel maachen"
+    "Clear" : "Eidel maachen",
+    "Save changes" : "Ännerunge späicheren"
 },
 "nplurals=2; plural=(n != 1);");

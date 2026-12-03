@@ -63,8 +63,11 @@ OC.L10N.register(
     "Jump to next article" : "Ir al artículo siguiente ",
     "Open article in new tab" : "Abrir el artículo en una nueva pestaña",
     "Resources" : "Recursos",
+    "Cancel" : "Cancel",
+    "{count} selected" : "{count} seleccionados",
     "Disable" : "Deshabilitar",
     "Title" : "Título",
-    "Folder" : "Carpeta"
+    "Folder" : "Carpeta",
+    "Actions" : "Acciones"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

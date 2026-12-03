@@ -66,9 +66,12 @@ OC.L10N.register(
     "Open article in new tab" : "არტიკლის ახალ ტაბში გახნსა",
     "Resources" : "რესურსები",
     "Cancel" : "Cancel",
+    "{count} selected" : "{count} არჩეულია",
     "Disable" : "გამორთვა",
     "Title" : "სათაური",
+    "Actions" : "მოქმედებები",
     "Delete feed" : "ფიდების წაშლა",
-    "Clear" : "გასუფთავება"
+    "Clear" : "გასუფთავება",
+    "Save changes" : "ცვილებების შენახვა"
 },
 "nplurals=2; plural=(n!=1);");
