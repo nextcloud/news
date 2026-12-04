@@ -197,6 +197,16 @@
 										<strong>{{ feed.title }}</strong>
 										<small>{{ displayFeedUrl(feed) }}</small>
 									</span>
+									<FilterIcon
+										v-if="feed.hasFilter"
+										:title="t('news', 'Keyword filters are configured')"
+										fillColor="var(--color-primary-element)"
+										:size="16" />
+									<FilterOffIcon
+										v-else
+										:title="t('news', 'No keyword filters configured')"
+										fillColor="var(--color-text-maxcontrast)"
+										:size="16" />
 								</button>
 							</td>
 							<td class="folder-column">
@@ -317,6 +327,8 @@ import NcTextField from '@nextcloud/vue/components/NcTextField'
 import AlertCircleIcon from 'vue-material-design-icons/AlertCircle.vue'
 import CloseIcon from 'vue-material-design-icons/Close.vue'
 import FileDocumentCheckIcon from 'vue-material-design-icons/FileDocumentCheck.vue'
+import FilterIcon from 'vue-material-design-icons/Filter.vue'
+import FilterOffIcon from 'vue-material-design-icons/FilterOff.vue'
 import FolderIcon from 'vue-material-design-icons/Folder.vue'
 import MagnifyIcon from 'vue-material-design-icons/Magnify.vue'
 import SortAscIcon from 'vue-material-design-icons/SortAscending.vue'
@@ -353,6 +365,8 @@ export default defineComponent({
 		AlertCircleIcon,
 		CloseIcon,
 		FileDocumentCheckIcon,
+		FilterIcon,
+		FilterOffIcon,
 		FolderIcon,
 		MagnifyIcon,
 		SortAscIcon,
@@ -855,6 +869,7 @@ export default defineComponent({
 .feed-title-text {
 	display: flex;
 	overflow: hidden;
+	flex: 1;
 	flex-direction: column;
 	min-width: 0;
 
