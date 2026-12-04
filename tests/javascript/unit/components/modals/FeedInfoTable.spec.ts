@@ -175,6 +175,22 @@ describe('FeedInfoTable.vue', () => {
 		expect(wrapper.vm.sortedFeeds).toEqual([feeds[0], feeds[1], feeds[2]])
 	})
 
+	it('renders an icon showing whether a filter is active or not', () => {
+		const filteredFeedsWrapper = mount(FeedInfoTable, {
+			global: {
+				plugins: [createStore()],
+				stubs: {
+					NcModal: {
+						template: '<div><slot /></div>',
+					},
+				},
+			},
+		})
+
+		expect(filteredFeedsWrapper.findAllComponents({ name: 'FilterIcon' })).toHaveLength(1)
+		expect(filteredFeedsWrapper.findAllComponents({ name: 'FilterOffIcon' })).toHaveLength(2)
+	})
+
 	it('returns descriptive labels for quick-toggle states', () => {
 		expect(wrapper.vm.updateToggleLabel(feeds[0])).toContain('disabled')
 		expect(wrapper.vm.updateToggleLabel(feeds[1])).toContain('enabled')

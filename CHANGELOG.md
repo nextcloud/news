@@ -14,6 +14,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 - Document how News identifies feed items and how administrators can debug old items that reappear.
 - Add Apps for Nextcloud to the list of sync clients (#4039)
 - Redesign feed settings with search and folder/error filters, concise quick controls, a responsive feed configuration dialog, and contextual bulk actions.
+- Add 'On/Off' filter icon to the redesigned feed list
 
 ### Fixed
 - Avoid a misleading error log when a user is deleted in debug mode (#4020).
