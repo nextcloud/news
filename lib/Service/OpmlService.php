@@ -60,11 +60,6 @@ class OpmlService
      */
     public function import(string $userId, string $data): bool
     {
-        // Purge feeds marked as deleted first, like the manual feed creation
-        // does, or re-importing a deleted feed is skipped because the soft
-        // deleted row still matches its URL.
-        $this->feedService->purgeDeleted($userId, null);
-
         list($folders, $feeds) = $this->importer->import($userId, $data);
 
         $error = 0;
@@ -86,14 +81,20 @@ class OpmlService
         }
 
         foreach ($feeds as $feed) {
-            if ($this->feedService->existsForUser($userId, $feed['url'])) {
+            $url = $feed['url'];
+            // The updater may remove a deleted feed between lookup and cleanup.
+            if ($this->feedService->existsForUser($userId, $url)
+                && !$this->feedService->purgeDeletedByUrl($userId, $url)
+                && $this->feedService->existsForUser($userId, $url)
+            ) {
                 continue;
             }
-            $parent = $folderEntities[$feed['folder']] ?? null;
+            $folder = $feed['folder'];
+            $parent = $folder !== null ? ($folderEntities[$folder] ?? null) : null;
             try {
                 $this->feedService->create(
                     $userId,
-                    $feed['url'],
+                    $url,
                     $parent?->getId(),
                     full_text: false,
                     title: $feed['title'],
