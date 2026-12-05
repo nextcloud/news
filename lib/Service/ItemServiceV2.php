@@ -208,7 +208,6 @@ class ItemServiceV2 extends Service
                 $unread = false;
             }
         }
-        $item->setUnread($unread);
         $changedFields = [];
         if ($fingerprintChanged) {
             $fields = [
