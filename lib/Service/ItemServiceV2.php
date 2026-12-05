@@ -127,7 +127,7 @@ class ItemServiceV2 extends Service
                 $item->resetUpdatedFields();
             }
 
-            if ($diagnosis['action'] === 'author-updated') {
+            if (isset($diagnosis['storedItem'])) {
                 return $this->mapper->update($diagnosis['storedItem']);
             }
 
@@ -200,6 +200,9 @@ class ItemServiceV2 extends Service
 
         $item->setStarred($storedItem->isStarred())
              ->setId($storedItem->getId());
+        if ($item->isMetadataOnly()) {
+            $item->setBody($storedItem->getBody());
+        }
         $item->generateSearchIndex();
         $storedFingerprint = $storedItem->getFingerprint();
         $fetchedFingerprint = $item->getFingerprint();
@@ -216,7 +219,7 @@ class ItemServiceV2 extends Service
                 $storedItem->setAuthor($item->getAuthor());
                 $storedItem->generateSearchIndex();
                 return [
-                    'action' => 'author-updated',
+                    'action' => 'unchanged',
                     'feedId' => $feedId,
                     'guidHash' => $guidHash,
                     'previousUnread' => $previousUnread,

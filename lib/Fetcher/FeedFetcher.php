@@ -232,6 +232,7 @@ class FeedFetcher implements IFeedFetcher
         foreach ($parsedFeed as $item) {
             $body = null;
             $currRTL = $RTL;
+            $metadataOnly = false;
 
             // Scrape new content if full-text is enabled and if the feed provides a URL
             if ($fullTextEnabled && isset($guidHashList)) {
@@ -246,8 +247,7 @@ class FeedFetcher implements IFeedFetcher
 
                     // skip items with no valid pub date or when up to date
                     if (is_null($newPubDateTimestamp) ||
-                        $newPubDateTimestamp === $feedTimestamp ||
-                        $oldPubDateTimestamp >= $newPubDateTimestamp) {
+                        $newPubDateTimestamp === $feedTimestamp) {
                         $this->logger->debug(
                             'Skipped fetching item {title} for feed {feed}, pub date not valid or item up to date',
                             [
@@ -257,27 +257,32 @@ class FeedFetcher implements IFeedFetcher
                         );
                         continue;
                     }
+                    if ($oldPubDateTimestamp >= $newPubDateTimestamp) {
+                        $metadataOnly = true;
+                    }
                 }
-                $itemLink = $item->getLink();
-                if ($itemLink !== null && $this->scraper->scrape($itemLink)) {
-                    $body = $this->scraper->getContent();
-                    $currRTL = $this->scraper->getRTL($currRTL);
-                    // Readability frequently drops the article's hero image. Inject the
-                    // RSS-provided lead image so clients that render only the body
-                    // still show it at the top of the article.
-                    $body = $this->prependLeadImageIfMissing($body, $item);
-                } else {
-                    $this->logger->debug(
-                        'Fetching full text item {title} for feed {feed} failed',
-                        [
-                        'title' => $item->getTitle(),
-                        'feed'  => $feedName,
-                        ]
-                    );
+                if (!$metadataOnly) {
+                    $itemLink = $item->getLink();
+                    if ($itemLink !== null && $this->scraper->scrape($itemLink)) {
+                        $body = $this->scraper->getContent();
+                        $currRTL = $this->scraper->getRTL($currRTL);
+                        // Readability frequently drops the article's hero image. Inject the
+                        // RSS-provided lead image so clients that render only the body
+                        // still show it at the top of the article.
+                        $body = $this->prependLeadImageIfMissing($body, $item);
+                    } else {
+                        $this->logger->debug(
+                            'Fetching full text item {title} for feed {feed} failed',
+                            [
+                                'title' => $item->getTitle(),
+                                'feed'  => $feedName,
+                            ]
+                        );
+                    }
                 }
             }
 
-            $builtItem = $this->buildItem($item, $body, $currRTL, $feedAuthor);
+            $builtItem = $this->buildItem($item, $body, $currRTL, $feedAuthor, $metadataOnly);
             $this->logger->debug(
                 'Added item {title} for feed {feed} lastmodified: {datetime}',
                 [
@@ -423,9 +428,11 @@ class FeedFetcher implements IFeedFetcher
         ItemInterface $parsedItem,
         ?string $body = null,
         bool $RTL = false,
-        ?string $feedAuthor = null
+        ?string $feedAuthor = null,
+        bool $metadataOnly = false
     ): Item {
         $item = new Item();
+        $item->setMetadataOnly($metadataOnly);
         $item->setUnread(true);
         $itemLink = $parsedItem->getLink();
         $itemTitle = $parsedItem->getTitle();
@@ -486,7 +493,7 @@ class FeedFetcher implements IFeedFetcher
         $item->setCategories($categories);
 
         // Use description from feed if body is not provided (by a scraper)
-        if ($body === null) {
+        if ($body === null && !$metadataOnly) {
             $body = $parsedItem->getValue('content:encoded')
                     ?? $parsedItem->getContent()
                     ?? $parsedItem->getSummary();
