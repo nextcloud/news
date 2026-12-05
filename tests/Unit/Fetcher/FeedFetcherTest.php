@@ -623,7 +623,7 @@ class FeedFetcherTest extends TestCase
 
         $result = $this->fetcher->fetch($this->url, true, null, null, null, $guidHashList);
 
-        $this->assertEquals([$feed, []], $result);
+        $this->assertEquals([$feed, [$item]], $result);
     }
 
     /**
@@ -1145,7 +1145,7 @@ class FeedFetcherTest extends TestCase
      */
     private function createFulltextItem(bool $itemExist, bool $itemInvalid)
     {
-        $this->item_mock->expects($this->exactly($itemExist ? 0 : 2))
+        $this->item_mock->expects($this->exactly($itemExist ? 1 : 2))
             ->method('getLink')
             ->will($this->returnValue($this->permalink));
         $this->item_mock->expects($this->any())
@@ -1160,10 +1160,10 @@ class FeedFetcherTest extends TestCase
         $this->item_mock->expects($this->any())
             ->method('getLastModified')
             ->will($this->returnValue($this->modified));
-        $this->item_mock->expects($this->exactly($itemExist ? 0 : 1))
+        $this->item_mock->expects($this->exactly(1))
             ->method('getAuthors')
             ->will($this->returnValue([$this->author]));
-        $this->item_mock->expects($this->exactly($itemExist ? 0 : 1))
+        $this->item_mock->expects($this->exactly(1))
             ->method('getCategories')
             ->will($this->returnValue($this->categories));
 
@@ -1174,12 +1174,13 @@ class FeedFetcherTest extends TestCase
             ->setTitle('my<\' title')
             ->setGuid($this->guid)
             ->setGuidHash($this->guid_hash)
-            ->setBody($itemInvalid ? $this->parsed_body : $this->fulltext_body)
+            ->setBody($itemExist ? null : ($itemInvalid ? $this->parsed_body : $this->fulltext_body))
             ->setRtl(false)
             ->setLastModified(3)
             ->setPubDate(3)
             ->setAuthor(html_entity_decode($this->author->getName()))
-            ->setCategoriesJson($this->categoriesJson);
+            ->setCategoriesJson($this->categoriesJson)
+            ->setMetadataOnly($itemExist);
 
         $item->generateSearchIndex();
 

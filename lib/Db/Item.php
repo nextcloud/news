@@ -69,6 +69,8 @@ class Item extends Entity implements IAPI, \JsonSerializable
     protected $filtered = false;
     /** @var string|null */
     protected $categoriesJson;
+    /** @var bool */
+    private bool $metadataOnly = false;
     /** @var string|null */
     protected $sharedBy;
     /** @var string|null */
@@ -264,6 +266,18 @@ class Item extends Entity implements IAPI, \JsonSerializable
         return $this->fingerprint;
     }
 
+    public function isMetadataOnly(): bool
+    {
+        return $this->metadataOnly;
+    }
+
+    public function setMetadataOnly(bool $metadataOnly): self
+    {
+        $this->metadataOnly = $metadataOnly;
+
+        return $this;
+    }
+
     public function getGuid(): string
     {
         return $this->guid;
@@ -420,7 +434,9 @@ class Item extends Entity implements IAPI, \JsonSerializable
     {
         // FIXME: this should not happen if the target="_blank" is already
         // on the link
-        $body = str_replace('<a ', '<a target="_blank" rel="noreferrer" ', $body);
+        $body = $body === null
+            ? null
+            : str_replace('<a ', '<a target="_blank" rel="noreferrer" ', $body);
 
         if ($this->body !== $body) {
             $this->body = $body;
