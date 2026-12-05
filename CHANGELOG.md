@@ -5,29 +5,30 @@ The format is mostly based on [Keep a Changelog](https://keepachangelog.com/en/1
 You can also check [on GitHub](https://github.com/nextcloud/news/releases), the release notes there are generated automatically and include every pull request.
 
 # Unreleased
+# Releases
+## [30.0.0-beta.1] - 2026-12-05
 ### Added
-- Add per-feed maximum ages for unread items.
-- Add `news:feed:diagnose` and per-item update decision logging to help diagnose unexpected feed items (#4026).
+- Add per-feed maximum ages for unread items. (#4032)
+- Add `news:feed:diagnose` and per-item update decision logging to help diagnose unexpected feed items (#4026). (#4046)
+- Add Apps for Nextcloud to the list of sync clients (#4039)
 
 ### Changed
-- Require PHP 8.4 or later.
-- Update article extraction to the latest Readability version, which may change the extracted full-text content.
-- Document how News identifies feed items and how administrators can debug old items that reappear.
-- Add Apps for Nextcloud to the list of sync clients (#4039)
-- Redesign feed settings with search and folder/error filters, concise quick controls, a responsive feed configuration dialog, and contextual bulk actions.
-- Add 'On/Off' filter icon to the redesigned feed list
+- Require PHP 8.4 or later. (#3997)
+- Update article extraction to the latest Readability version, which may change the extracted full-text content. (#3997)
+- Document how News identifies feed items and how administrators can debug old items that reappear. (#4030)
+- Redesign feed settings with search and folder/error filters, concise quick controls, a responsive feed configuration dialog, and contextual bulk actions. (#4032)
+- Add 'On/Off' filter icon to the redesigned feed list (#4060)
 
 ### Fixed
-- Recalculate feed item fingerprints after content sanitization to avoid false updates (#4026).
-- Avoid a misleading error log when a user is deleted in debug mode (#4020).
+- Recalculate feed item fingerprints after content sanitization to avoid false updates (#4026). (#4046)
+- Avoid a misleading error log when a user is deleted in debug mode (#4020). (#4038)
 - Display all feed and entry authors while preserving the existing item author field. (#3898)
 - Ignore XML comments and other non-element nodes when importing OPML instead of failing with a TypeError (#3953)
 - Avoid crashes when serializing feeds with malformed links that have no parseable host. (#3954)
 - Remove the unreachable `PUT /api/{v1-2,v1-3}/feeds/{feedId}` route and a duplicate `item#share` route entry (#3984)
-- Added dependencies to mbstring and fileinfo (suggested)
+- Added dependencies to mbstring and fileinfo (suggested) (#4017)
 - Return HTTP 404 from `GET /api/{v1-2,v1-3}/feeds/update` for a missing feed, as documented (#4000)
 
-# Releases
 ## [29.0.0] - 2026-10-10
 No notable changes since the beta.
 
