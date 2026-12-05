@@ -153,6 +153,20 @@ class FeedMapperV2 extends NewsMapperV2
     }
 
     /**
+     * Remove a matching feed only while it is still marked for deletion.
+     */
+    public function purgeDeletedByUrl(string $userId, string $url): bool
+    {
+        $builder = $this->db->getQueryBuilder();
+        return $builder->delete(static::TABLE_NAME)
+            ->where('user_id = :user_id')
+            ->andWhere('url = :url', 'deleted_at != 0')
+            ->setParameter('user_id', $userId)
+            ->setParameter('url', $url)
+            ->executeStatement() > 0;
+    }
+
+    /**
      * Find all feeds in a folder
      *
      * @param int|null $id ID of the folder

@@ -318,6 +318,40 @@ class FeedMapperTest extends MapperTestUtility
         $this->class->findFromUser('jack', 1);
     }
 
+    public function testPurgeDeletedByUrlIsScopedToUserAndFeed(): void
+    {
+        $url = 'https://example.test/feed.xml';
+        $this->db->expects($this->once())
+            ->method('getQueryBuilder')
+            ->willReturn($this->builder);
+        $this->builder->expects($this->once())
+            ->method('delete')
+            ->with('news_feeds')
+            ->willReturnSelf();
+        $this->builder->expects($this->once())
+            ->method('where')
+            ->with('user_id = :user_id')
+            ->willReturnSelf();
+        $this->builder->expects($this->once())
+            ->method('andWhere')
+            ->with('url = :url', 'deleted_at != 0')
+            ->willReturnSelf();
+        $parameters = ['user_id' => 'jack', 'url' => $url];
+        $this->builder->expects($this->exactly(2))
+            ->method('setParameter')
+            ->willReturnCallback(function (string $key, mixed $value) use (&$parameters) {
+                $this->assertArrayHasKey($key, $parameters);
+                $this->assertSame($parameters[$key], $value);
+                unset($parameters[$key]);
+                return $this->builder;
+            });
+        $this->builder->expects($this->once())
+            ->method('executeStatement')
+            ->willReturn(1);
+
+        $this->assertTrue($this->class->purgeDeletedByUrl('jack', $url));
+    }
+
     /**
      * @covers \OCA\News\Db\FeedMapperV2::findByURL
      */
