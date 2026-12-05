@@ -1158,10 +1158,21 @@ class ItemServiceTest extends TestCase
             ->method('setBody')
             ->with($purifiedBody);
 
+        $item->expects($this->once())
+            ->method('generateSearchIndex');
+
         $this->mapper->expects($this->once())
             ->method('update')
             ->with($item)
             ->willReturn($item);
+
+        $this->dispatcher->expects($this->once())
+            ->method('dispatchTyped')
+            ->with($this->callback(
+                fn ($event) => $event instanceof ItemUpdatedEvent
+                    && $event->getItem() === $item
+                    && $event->getUserId() === 'jack'
+            ));
 
         $result = $this->class->fetchFulltext('jack', 3);
 
@@ -1190,6 +1201,8 @@ class ItemServiceTest extends TestCase
 
         $this->mapper->expects($this->never())
             ->method('update');
+        $this->dispatcher->expects($this->never())
+            ->method('dispatchTyped');
 
         $result = $this->class->fetchFulltext('jack', 3);
 
@@ -1248,6 +1261,9 @@ class ItemServiceTest extends TestCase
         $item->expects($this->once())
             ->method('setBody')
             ->with($body);
+
+        $item->expects($this->once())
+            ->method('generateSearchIndex');
 
         $this->mapper->expects($this->once())
             ->method('update')

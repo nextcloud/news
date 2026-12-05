@@ -607,9 +607,7 @@ class ItemServiceV2 extends Service
         if (is_null($body) || $body == '') {
             return null;
         }
-        $item->setBody($this->purifier->purify($body));
-
-        return $this->mapper->update($item);
+        return $this->updateBody($item, $userId, $body);
     }
 
     /**
@@ -623,9 +621,18 @@ class ItemServiceV2 extends Service
      */
     public function updateBodyText(string $userId, int $id, string $body): Entity
     {
-        $item = $this->find($userId, $id);
-        $item->setBody($this->purifier->purify($body));
+        return $this->updateBody($this->find($userId, $id), $userId, $body);
+    }
 
+    /**
+     * Store a new body, refresh the derived hashes and dispatch ItemUpdatedEvent.
+     */
+    private function updateBody(Item $item, string $userId, string $body): Entity
+    {
+        $item->setBody($this->purifier->purify($body));
+        $item->generateSearchIndex(); // refresh fingerprint/contentHash for the new body
+
+        /** @var Item $updated */
         $updated = $this->mapper->update($item);
         $this->dispatcher->dispatchTyped(new ItemUpdatedEvent($updated, $userId));
         return $updated;
