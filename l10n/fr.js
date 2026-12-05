@@ -209,6 +209,7 @@ OC.L10N.register(
     "Unable to update keyword filters. Please try again." : "Impossible de mettre à jour les mots-clés de filtrage. Veuillez réessayer.",
     "Delete feed" : "Supprimer le flux",
     "Do not mark modified articles as unread" : "Ne pas marquer les articles modifiés comme non lus",
+    "Note: Web scraping may be blocked by some providers." : "Remarque : L'extraction web peut être bloquée par certains fournisseurs.",
     "Changes are applied to new and existing articles during the next feed update." : "Les modifications sont appliquées aux nouveaux articles et à ceux existants pendant la mise à jour des flux suivante.",
     "Keyword filters" : "Mots-clés de filtrage",
     "Matching is case-insensitive. Title and body keywords match whole words, while URL keywords match URL fragments." : "La correspondance ne tient pas compte de la casse. Les mots-clés du titre et du corps de l'article correspondent à des mots entiers, tandis que ceux de l'URL correspondent à des fragments de l'URL.",
