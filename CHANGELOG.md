@@ -5,6 +5,9 @@ The format is mostly based on [Keep a Changelog](https://keepachangelog.com/en/1
 You can also check [on GitHub](https://github.com/nextcloud/news/releases), the release notes there are generated automatically and include every pull request.
 
 # Unreleased
+### Fixed
+- Allow OPML import to re-add a deleted feed before the updater purges it. (#4057)
+
 # Releases
 ## [30.0.0-beta.1] - 2026-12-05
 ### Added
