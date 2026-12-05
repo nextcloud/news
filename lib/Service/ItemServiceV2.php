@@ -17,6 +17,8 @@ use OCA\News\Db\Feed;
 use OCA\News\Db\ListType;
 use OCA\News\Db\Item;
 use OCA\News\Db\ItemMapperV2;
+use OCA\News\Event\ItemCreatedEvent;
+use OCA\News\Event\ItemUpdatedEvent;
 use OCA\News\Scraper\Scraper;
 use OCA\News\Service\Exceptions\ServiceConflictException;
 use OCA\News\Service\Exceptions\ServiceNotFoundException;
@@ -25,6 +27,7 @@ use OCA\News\Utility\HtmlSanitizer;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IAppConfig;
 use Psr\Log\LoggerInterface;
 
@@ -44,13 +47,15 @@ class ItemServiceV2 extends Service
      * @param LoggerInterface $logger
      * @param Scraper         $scraper
      * @param HtmlSanitizer   $purifier
+     * @param IEventDispatcher $dispatcher
      */
     public function __construct(
         ItemMapperV2 $mapper,
         LoggerInterface $logger,
         protected IAppConfig $config,
         protected Scraper $scraper,
-        protected HtmlSanitizer $purifier
+        protected HtmlSanitizer $purifier,
+        protected IEventDispatcher $dispatcher
     ) {
         parent::__construct($mapper, $logger);
     }
@@ -100,13 +105,22 @@ class ItemServiceV2 extends Service
     /**
      * Insert an item or update.
      *
-     * @param Item $item
-     * @param int $updateMode
+     * Dispatches ItemCreatedEvent for a new item and ItemUpdatedEvent when an
+     * existing item's fingerprint changed, if the owner is known.
+     *
+     * @param Item        $item
+     * @param int         $updateMode
+     * @param int         $maxUnreadAge
+     * @param string|null $userId Owner of the item's feed, for the dispatched events
      *
      * @return Entity|Item The updated/inserted item
      */
-    public function insertOrUpdate(Item $item, int $updateMode, int $maxUnreadAge = 0): Entity
-    {
+    public function insertOrUpdate(
+        Item $item,
+        int $updateMode,
+        int $maxUnreadAge = 0,
+        ?string $userId = null
+    ): Entity {
         $diagnosis = $this->diagnoseItem($item, $updateMode, $maxUnreadAge);
         $this->logger->debug(
             'Feed item {action}: {title} (feed {feedId}, guid hash {guidHash}, '
@@ -131,10 +145,20 @@ class ItemServiceV2 extends Service
                 return $this->mapper->update($diagnosis['storedItem']);
             }
 
-            return $this->mapper->update($item);
+            /** @var Item $updated */
+            $updated = $this->mapper->update($item);
+            if ($diagnosis['action'] === 'updated' && $userId !== null) {
+                $this->dispatcher->dispatchTyped(new ItemUpdatedEvent($updated, $userId));
+            }
+            return $updated;
         }
 
-        return $this->mapper->insert($item);
+        /** @var Item $inserted */
+        $inserted = $this->mapper->insert($item);
+        if ($userId !== null) {
+            $this->dispatcher->dispatchTyped(new ItemCreatedEvent($inserted, $userId));
+        }
+        return $inserted;
     }
 
     /**
@@ -583,9 +607,7 @@ class ItemServiceV2 extends Service
         if (is_null($body) || $body == '') {
             return null;
         }
-        $item->setBody($this->purifier->purify($body));
-
-        return $this->mapper->update($item);
+        return $this->updateBody($item, $userId, $body);
     }
 
     /**
@@ -599,9 +621,20 @@ class ItemServiceV2 extends Service
      */
     public function updateBodyText(string $userId, int $id, string $body): Entity
     {
-        $item = $this->find($userId, $id);
-        $item->setBody($this->purifier->purify($body));
+        return $this->updateBody($this->find($userId, $id), $userId, $body);
+    }
 
-        return $this->mapper->update($item);
+    /**
+     * Store a new body, refresh the derived hashes and dispatch ItemUpdatedEvent.
+     */
+    private function updateBody(Item $item, string $userId, string $body): Entity
+    {
+        $item->setBody($this->purifier->purify($body));
+        $item->generateSearchIndex(); // refresh fingerprint/contentHash for the new body
+
+        /** @var Item $updated */
+        $updated = $this->mapper->update($item);
+        $this->dispatcher->dispatchTyped(new ItemUpdatedEvent($updated, $userId));
+        return $updated;
     }
 }

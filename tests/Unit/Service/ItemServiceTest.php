@@ -14,6 +14,8 @@
 namespace OCA\News\Tests\Unit\Service;
 
 use OCA\News\Db\ItemMapperV2;
+use OCA\News\Event\ItemCreatedEvent;
+use OCA\News\Event\ItemUpdatedEvent;
 use OCA\News\Scraper\Scraper;
 use OCA\News\Utility\HtmlSanitizer;
 use OCA\News\Service\Exceptions\ServiceConflictException;
@@ -26,6 +28,7 @@ use \OCA\News\Db\Feed;
 use \OCA\News\Db\Item;
 use \OCA\News\Db\ListType;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IAppConfig;
 
 use PHPUnit\Framework\MockObject\MockObject;
@@ -70,6 +73,11 @@ class ItemServiceTest extends TestCase
     private $purifier;
 
     /**
+     * @var MockObject|IEventDispatcher
+     */
+    private $dispatcher;
+
+    /**
      * @var int
      */
     private $newestItemId;
@@ -108,12 +116,16 @@ class ItemServiceTest extends TestCase
             ->disableOriginalConstructor()
             ->getMock();
 
+        $this->dispatcher = $this->getMockBuilder(IEventDispatcher::class)
+            ->getMock();
+
         $this->class = new ItemServiceV2(
             $this->mapper,
             $this->logger,
             $this->config,
             $this->scraper,
-            $this->purifier
+            $this->purifier,
+            $this->dispatcher
         );
         $this->user = 'jack';
         $this->id = 3;
@@ -1146,10 +1158,21 @@ class ItemServiceTest extends TestCase
             ->method('setBody')
             ->with($purifiedBody);
 
+        $item->expects($this->once())
+            ->method('generateSearchIndex');
+
         $this->mapper->expects($this->once())
             ->method('update')
             ->with($item)
             ->willReturn($item);
+
+        $this->dispatcher->expects($this->once())
+            ->method('dispatchTyped')
+            ->with($this->callback(
+                fn ($event) => $event instanceof ItemUpdatedEvent
+                    && $event->getItem() === $item
+                    && $event->getUserId() === 'jack'
+            ));
 
         $result = $this->class->fetchFulltext('jack', 3);
 
@@ -1178,6 +1201,8 @@ class ItemServiceTest extends TestCase
 
         $this->mapper->expects($this->never())
             ->method('update');
+        $this->dispatcher->expects($this->never())
+            ->method('dispatchTyped');
 
         $result = $this->class->fetchFulltext('jack', 3);
 
@@ -1237,12 +1262,108 @@ class ItemServiceTest extends TestCase
             ->method('setBody')
             ->with($body);
 
+        $item->expects($this->once())
+            ->method('generateSearchIndex');
+
         $this->mapper->expects($this->once())
             ->method('update')
             ->willReturn($item);
 
+        $this->dispatcher->expects($this->once())
+            ->method('dispatchTyped')
+            ->with($this->callback(
+                fn ($event) => $event instanceof ItemUpdatedEvent
+                    && $event->getItem() === $item
+                    && $event->getUserId() === 'jack'
+            ));
+
         $result = $this->class->updateBodyText('jack', 3, 'content');
 
         $this->assertNotNull($result);
+    }
+
+    public function testInsertOrUpdateDispatchesCreatedEvent()
+    {
+        $item = Item::fromParams(['feedId' => 1, 'guidHash' => 'hash', 'title' => 'new']);
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->with(1, 'hash')
+            ->will($this->throwException(new DoesNotExistException('exception')));
+        $this->mapper->expects($this->once())
+            ->method('insert')
+            ->willReturnArgument(0);
+
+        $this->dispatcher->expects($this->once())
+            ->method('dispatchTyped')
+            ->with($this->callback(
+                fn ($event) => $event instanceof ItemCreatedEvent
+                    && $event->getItem() === $item
+                    && $event->getUserId() === 'jack'
+            ));
+
+        $this->class->insertOrUpdate($item, FEED::UPDATE_MODE_NORMAL, 0, 'jack');
+    }
+
+    public function testInsertOrUpdateDispatchesUpdatedEventWhenContentChanged()
+    {
+        $item = Item::fromParams(['feedId' => 1, 'guidHash' => 'hash', 'body' => 'new body']);
+        $db_item = Item::fromParams(['id' => 7, 'feedId' => 1, 'guidHash' => 'hash', 'fingerprint' => 'old']);
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->will($this->returnValue($db_item));
+        $this->mapper->expects($this->once())
+            ->method('update')
+            ->willReturnArgument(0);
+
+        $this->dispatcher->expects($this->once())
+            ->method('dispatchTyped')
+            ->with($this->callback(
+                fn ($event) => $event instanceof ItemUpdatedEvent
+                    && $event->getItem()->getId() === 7
+                    && $event->getUserId() === 'jack'
+            ));
+
+        $this->class->insertOrUpdate($item, FEED::UPDATE_MODE_NORMAL, 0, 'jack');
+    }
+
+    public function testInsertOrUpdateDoesNotDispatchWhenContentUnchanged()
+    {
+        $item = Item::fromParams(['feedId' => 1, 'guidHash' => 'hash', 'body' => 'same body']);
+        $probe = clone $item;
+        $probe->generateSearchIndex();
+        $db_item = Item::fromParams(
+            ['id' => 7, 'feedId' => 1, 'guidHash' => 'hash', 'fingerprint' => $probe->getFingerprint()]
+        );
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->will($this->returnValue($db_item));
+        $this->mapper->expects($this->once())
+            ->method('update')
+            ->willReturnArgument(0);
+
+        $this->dispatcher->expects($this->never())
+            ->method('dispatchTyped');
+
+        $this->class->insertOrUpdate($item, FEED::UPDATE_MODE_NORMAL, 0, 'jack');
+    }
+
+    public function testInsertOrUpdateDoesNotDispatchWithoutOwner()
+    {
+        $item = Item::fromParams(['feedId' => 1, 'guidHash' => 'hash']);
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->will($this->throwException(new DoesNotExistException('exception')));
+        $this->mapper->expects($this->once())
+            ->method('insert')
+            ->willReturnArgument(0);
+
+        $this->dispatcher->expects($this->never())
+            ->method('dispatchTyped');
+
+        $this->class->insertOrUpdate($item, FEED::UPDATE_MODE_NORMAL);
     }
 }
