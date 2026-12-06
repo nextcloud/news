@@ -39,6 +39,12 @@ The feed will be displayed at the top of the list.
 Sets the sorting order for displaying this feed. The default order is set in the settings.
 **Note**: For technical reasons, the sorting is based on the date the article was added to the database, not the publication date.
 
+#### Why an old article may appear as new
+
+News identifies articles by the feed's stable item GUID, or by the item URL when no GUID is provided. Publication age alone does not make an item new or old. An article can appear as unread again when the publisher changes its GUID or URL, or after its old database record was removed by article purging and the feed includes it again.
+
+If old items repeatedly reappear, see [Old Items show up in the feed](troubleshooting.md#old-items-show-up-in-the-feed) for the possible causes and administrator diagnostic commands.
+
 #### Enable/Disable Full Text
 When enabled, articles will be fully retrieved from the website during the next fetch, instead of using the RSS feed.
 
