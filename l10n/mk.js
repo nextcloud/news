@@ -56,6 +56,7 @@ OC.L10N.register(
     "Move to folder" : "Помести во папка",
     "Title" : "Наслов",
     "Folder" : "Папка",
+    "Actions" : "Акции",
     "Configure" : "Конфигурирај",
     "1 day" : "1 ден",
     "7 days" : "7 дена",

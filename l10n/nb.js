@@ -109,6 +109,7 @@ OC.L10N.register(
     "Move to folder" : "Flytt til mappe",
     "Title" : "Navn",
     "Folder" : "Mappe",
+    "Actions" : "Handlinger",
     "Configure" : "Konfigurer",
     "1 day" : "1 dag",
     "3 days" : "3 dager",

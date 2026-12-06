@@ -57,11 +57,13 @@ OC.L10N.register(
     "Disable" : "Deaktivēt",
     "Title" : "Virsraksts",
     "Folder" : "Mape",
+    "Actions" : "Darbības",
     "Configure" : "Konfigurēt",
     "1 day" : "1 diena",
     "3 days" : "3 dienas",
     "7 days" : "7 dienas",
     "Delete feed" : "Dzēst plūsmu",
-    "Clear" : "Notīrīt"
+    "Clear" : "Notīrīt",
+    "Save changes" : "Saglabāt izmaiņas"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);");
