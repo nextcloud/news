@@ -208,6 +208,8 @@
     "Quick toggles" : "快速切換設定",
     "Actions" : "操作",
     "Select feed {feed}" : "選擇資訊來源 {feed}",
+    "Keyword filters are configured" : "已設定關鍵字篩選器",
+    "No keyword filters configured" : "尚未設定關鍵字篩選器",
     "Max articles per update: {count}" : "每次更新的文章數目上限：{count}",
     "Configure" : "設定",
     "No matching feeds found" : "找不到符合條件的訂閱來源",

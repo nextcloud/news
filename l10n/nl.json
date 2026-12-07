@@ -208,6 +208,8 @@
     "Quick toggles" : "Snelle instellingen",
     "Actions" : "Acties",
     "Select feed {feed}" : "Feed {feed} selecteren",
+    "Keyword filters are configured" : "Trefwoordfilters zijn ingesteld",
+    "No keyword filters configured" : "Geen trefwoordfilters ingesteld",
     "Max articles per update: {count}" : "Max. artikelen per update: {count}",
     "Configure" : "Configureren",
     "No matching feeds found" : "Geen overeenkomende feeds gevonden",

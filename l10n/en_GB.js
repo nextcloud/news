@@ -210,6 +210,8 @@ OC.L10N.register(
     "Quick toggles" : "Quick toggles",
     "Actions" : "Actions",
     "Select feed {feed}" : "Select feed {feed}",
+    "Keyword filters are configured" : "Keyword filters are configured",
+    "No keyword filters configured" : "No keyword filters configured",
     "Max articles per update: {count}" : "Max articles per update: {count}",
     "Configure" : "Configure",
     "No matching feeds found" : "No matching feeds found",

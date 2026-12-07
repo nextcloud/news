@@ -210,6 +210,8 @@ OC.L10N.register(
     "Quick toggles" : "Быстрые переключатели",
     "Actions" : "Действия",
     "Select feed {feed}" : "Выбрать ленту {feed}",
+    "Keyword filters are configured" : "Фильтры по ключевым словам настроены",
+    "No keyword filters configured" : "Фильтры по ключевым словам не настроены",
     "Max articles per update: {count}" : "Максимум статей за обновление: {count}",
     "Configure" : "Настроить",
     "No matching feeds found" : "Нет ни одной подходящей ленты",

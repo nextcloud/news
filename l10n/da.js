@@ -210,6 +210,8 @@ OC.L10N.register(
     "Quick toggles" : "Hurtige indstillinger",
     "Actions" : "Handlinger",
     "Select feed {feed}" : "Vælg feed {feed}",
+    "Keyword filters are configured" : "Der er konfigureret nøgleordsfiltre",
+    "No keyword filters configured" : "Ingen nøgleordsfiltre er konfigureret",
     "Max articles per update: {count}" : "Maksimalt antal artikler pr. opdatering: {count}",
     "Configure" : "Konfigurer",
     "No matching feeds found" : "Ingen feeds passer til filtrene",
