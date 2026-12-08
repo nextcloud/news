@@ -855,6 +855,10 @@ export default defineComponent({
 		inset-inline-end: 1rem;
 	}
 
+	.feed-item-display .action-bar .action-item {
+		display: flex;
+	}
+
 	.feed-item-display .action-bar .button-vue,
 	.feed-item-display .action-bar .button-vue .button-vue__wrapper
 	{
