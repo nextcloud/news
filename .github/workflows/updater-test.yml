@@ -57,7 +57,7 @@ jobs:
         run: make
 
       - name: Configure server with app
-        uses: SMillerDev/nextcloud-actions/setup-nextcloud-app@9088c021dc5f30e36dba59229d00f601cf35a07f # 2026.11.16.1
+        uses: SMillerDev/nextcloud-actions/setup-nextcloud-app@e427d8420bb0f61b33f103474ee2fc2b47a1c2db # 2026.12.08.1
         with:
           app: 'news'
           check-code: false
