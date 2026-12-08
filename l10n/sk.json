@@ -208,6 +208,8 @@
     "Quick toggles" : "Rýchle prepínače",
     "Actions" : "Akcie",
     "Select feed {feed}" : "Vybrať kanál {feed}",
+    "Keyword filters are configured" : "Filtre kľúčových slov sú nakonfigurované",
+    "No keyword filters configured" : "Nie sú nakonfigurované žiadne filtre kľúčových slov",
     "Max articles per update: {count}" : "Maximálny počet článkov na jednu aktualizáciu: {count}",
     "Configure" : "Nastaviť",
     "No matching feeds found" : "Nenašli sa žiadne zodpovedajúce kanály",
