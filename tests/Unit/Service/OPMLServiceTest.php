@@ -148,4 +148,35 @@ class OPMLServiceTest extends TestCase
 
         $this->assertEquals('doc', $this->class->export('jack'));
     }
+
+    public function testImportPurgesDeletedFeeds()
+    {
+        // Re-importing a feed the user deleted must not be blocked by the
+        // soft deleted row, so the import purges it like the manual feed
+        // creation does.
+        $feed = ['url' => 'http://example.com/feed', 'title' => 'Example', 'folder' => null];
+
+        $this->importer->expects($this->once())
+            ->method('import')
+            ->will($this->returnValue([[], [$feed]]));
+
+        $this->feedService->expects($this->once())
+            ->method('purgeDeleted')
+            ->with('jack', null);
+
+        $this->folderService->expects($this->once())
+            ->method('findAllForUser')
+            ->will($this->returnValue([]));
+
+        $this->feedService->expects($this->once())
+            ->method('existsForUser')
+            ->with('jack', $feed['url'])
+            ->will($this->returnValue(false));
+
+        $this->feedService->expects($this->once())
+            ->method('create')
+            ->will($this->returnValue(Feed::fromParams(['id' => 1])));
+
+        $this->assertTrue($this->class->import('jack', 'data'));
+    }
 }
