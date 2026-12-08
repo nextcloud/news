@@ -871,6 +871,98 @@ class FeedServiceTest extends TestCase
         $this->assertEquals(1, $feed->getUnreadCount());
     }
 
+    public function testFetchSkipsPurifyForItemWithoutBody()
+    {
+        $feed = Feed::fromParams([
+            'id'         => 1,
+            'location'   => 'url.com',
+            'updateMode' => FEED::UPDATE_MODE_NORMAL,
+        ]);
+
+        $new_feed = $this->getMockBuilder(Feed::class)
+            ->disableOriginalConstructor()
+            ->getMock();
+
+        // metadata-only items carry no body; the stored body is kept instead
+        $item = Item::fromParams(['id' => 1, 'unread' => true]);
+        $this->assertNull($item->getBody());
+
+        $this->fetcher->expects($this->once())
+                      ->method('fetch')
+                      ->will($this->returnValue([$new_feed, [$item]]));
+
+        $this->mapper->expects($this->exactly(1))
+            ->method('update')
+            ->with($feed)
+            ->will($this->returnValue($feed));
+
+        $this->purifier->expects($this->never())
+            ->method('purify');
+
+        $this->itemService->expects($this->once())
+            ->method('insertOrUpdate')
+            ->willReturn($item);
+
+        $this->assertSame($feed, $this->class->fetch($feed));
+        $this->assertNull($item->getBody());
+        $this->assertEquals(1, $feed->getUnreadCount());
+    }
+
+    public function testDiagnoseSkipsPurifyForItemWithoutBody(): void
+    {
+        $feed = new Feed();
+        $feed->setId(7);
+        $feed->setUserId($this->uid);
+        $feed->setUrl('https://example.test/feed.xml');
+        $feed->setLocation('https://example.test/feed.xml');
+        $feed->setFullTextEnabled(false);
+        $feed->setUpdateMode(Feed::UPDATE_MODE_SILENT);
+        $feed->setMaxUnreadAge(7);
+
+        $fetchedFeed = new Feed();
+        $fetchedFeed->setLocation($feed->getUrl());
+        $fetchedFeed->setNextUpdateTime(1000);
+
+        $item = new Item();
+        $item->setTitle('Bodyless article');
+        $item->setGuid('article-guid');
+        $item->setGuidHash(md5('article-guid'));
+        $item->setUrl('https://example.test/old');
+        $item->setPubDate(1234);
+
+        $this->fetcher->expects($this->once())
+            ->method('fetch')
+            ->willReturn([$fetchedFeed, [$item]]);
+        $this->purifier->expects($this->never())
+            ->method('purify');
+        $this->filterService->expects($this->once())
+            ->method('findByFeedId')
+            ->with($this->uid, 7)
+            ->willReturn(null);
+        $this->filterService->expects($this->once())
+            ->method('compileFilterMatcher')
+            ->with(null)
+            ->willReturn(null);
+        $this->itemService->expects($this->once())
+            ->method('diagnoseItem')
+            ->willReturn([
+                'action' => 'inserted',
+                'previousUnread' => null,
+                'fetchedUnread' => true,
+                'unread' => true,
+                'fingerprintChanged' => true,
+                'storedFingerprint' => null,
+                'fetchedFingerprint' => 'new-fingerprint',
+                'changedFields' => [],
+            ]);
+
+        $result = $this->class->diagnose($feed, true);
+
+        $this->assertSame('modified', $result['status']);
+        $this->assertSame(1, $result['counts']['inserted']);
+        $this->assertNull($item->getBody());
+    }
+
     public function testMarkDeleted()
     {
         $feed = Feed::fromParams(['id' => 3]);
