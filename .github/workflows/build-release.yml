@@ -51,7 +51,7 @@ jobs:
           coverage: none
 
       - name: Set up server non MySQL
-        uses: SMillerDev/nextcloud-actions/setup-nextcloud@9088c021dc5f30e36dba59229d00f601cf35a07f # 2026.11.16.1
+        uses: SMillerDev/nextcloud-actions/setup-nextcloud@e427d8420bb0f61b33f103474ee2fc2b47a1c2db # 2026.12.08.1
         with:
           cron: false
           version: ${{ matrix.nextcloud }}
