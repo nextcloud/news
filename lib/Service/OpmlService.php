@@ -60,6 +60,11 @@ class OpmlService
      */
     public function import(string $userId, string $data): bool
     {
+        // Purge feeds marked as deleted first, like the manual feed creation
+        // does, or re-importing a deleted feed is skipped because the soft
+        // deleted row still matches its URL.
+        $this->feedService->purgeDeleted($userId, null);
+
         list($folders, $feeds) = $this->importer->import($userId, $data);
 
         $error = 0;
