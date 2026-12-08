@@ -434,8 +434,13 @@ class FeedServiceV2 extends Service
         $filteredCount = 0;
         
         foreach (array_reverse($items) as &$item) {
-            $item->setFeedId($feedId)
-                ->setBody($this->purifier->purify($item->getBody()));
+            $item->setFeedId($feedId);
+
+            // items can have no body: metadata-only updates carry none because the
+            // stored body is kept, and a scraper or feed may simply provide no content
+            if ($item->getBody() !== null) {
+                $item->setBody($this->purifier->purify($item->getBody()));
+            }
 
             // sanitize media description if present
             $mediaDesc = $item->getMediaDescription();
@@ -529,8 +534,11 @@ class FeedServiceV2 extends Service
         $diagnosedItems = [];
 
         foreach ($items as $item) {
-            $item->setFeedId($feed->getId())
-                ->setBody($this->purifier->purify($item->getBody()));
+            $item->setFeedId($feed->getId());
+
+            if ($item->getBody() !== null) {
+                $item->setBody($this->purifier->purify($item->getBody()));
+            }
 
             $filtered = $compiledFilter !== null
                 && $this->filterService->itemMatchesCompiledFilter($item, $compiledFilter);

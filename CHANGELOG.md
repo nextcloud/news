@@ -5,6 +5,9 @@ The format is mostly based on [Keep a Changelog](https://keepachangelog.com/en/1
 You can also check [on GitHub](https://github.com/nextcloud/news/releases), the release notes there are generated automatically and include every pull request.
 
 # Unreleased
+### Fixed
+- Fix feed updates aborting with a TypeError when items carry no body, for example metadata-only refreshes of full text feeds or items without any content (#4070)
+
 ### Added
 - Dispatch webhook-compatible `ItemCreatedEvent` and `ItemUpdatedEvent` when feed items are added or their content changes, so they can drive webhook listeners and other apps.
 
