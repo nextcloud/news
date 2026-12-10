@@ -6,12 +6,21 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 
 # Unreleased
 ### Fixed
+
+### Added
+
+### Changed
+
+
+# Releases
+## [30.0.0-beta.2] - 2026-12-10
+### Fixed
 - Fix feed updates aborting with a TypeError when items carry no body, for example metadata-only refreshes of full text feeds or items without any content (#4070)
-- Fixed action button alignment on hover
+- Fixed action button alignment on hover (#4062)
 - Allow OPML import to re-add a deleted feed before the updater purges it. (#4057)
 
 ### Added
-- Dispatch webhook-compatible `ItemCreatedEvent` and `ItemUpdatedEvent` when feed items are added or their content changes, so they can drive webhook listeners and other apps.
+- Dispatch webhook-compatible `ItemCreatedEvent` and `ItemUpdatedEvent` when feed items are added or their content changes, so they can drive webhook listeners and other apps. (#4053)
 
 ### Changed
 - Explain in the user documentation why old articles can appear as new and link to the troubleshooting guide. (#3000)
