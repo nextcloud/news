@@ -210,6 +210,8 @@ OC.L10N.register(
     "Quick toggles" : "快速切換",
     "Actions" : "動作",
     "Select feed {feed}" : "選取 feed {feed}",
+    "Keyword filters are configured" : "已設定關鍵字篩選",
+    "No keyword filters configured" : "未設定關鍵字篩選",
     "Max articles per update: {count}" : "每次更新的最大文章數：{count}",
     "Configure" : "設定",
     "No matching feeds found" : "找不到相符的 feed",

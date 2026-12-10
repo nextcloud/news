@@ -44,6 +44,7 @@ OC.L10N.register(
     "{count} selected" : "{count} elektitaj",
     "Enable" : "Ŝalti",
     "Disable" : "Malŝalti",
+    "Title" : "Titolo",
     "Folder" : "Dosierujo",
     "Actions" : "Agoj",
     "Configure" : "Agordi",

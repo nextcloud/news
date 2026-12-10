@@ -35,9 +35,11 @@ OC.L10N.register(
     "Enable" : "SLå på",
     "Disable" : "Slå av",
     "Move to folder" : "Flytt til mappe",
+    "Title" : "Tittel",
     "Folder" : "Mappe",
     "Actions" : "Handlingar",
     "Configure" : "Tilpasse",
+    "Clear" : "Tøm",
     "Save changes" : "Lagre endringar"
 },
 "nplurals=2; plural=(n != 1);");
