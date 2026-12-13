@@ -210,6 +210,8 @@ OC.L10N.register(
     "Quick toggles" : "Lasca gasta",
     "Actions" : "Gníomhartha",
     "Select feed {feed}" : "Roghnaigh beatha {feed}",
+    "Keyword filters are configured" : "Tá scagairí eochairfhocal cumraithe",
+    "No keyword filters configured" : "Níl aon scagairí eochairfhocal cumraithe",
     "Max articles per update: {count}" : "Uasmhéid alt in aghaidh an nuashonraithe: {count}",
     "Configure" : "Cumraigh",
     "No matching feeds found" : "Níor aimsíodh aon fhothaí comhoiriúnacha",
