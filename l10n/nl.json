@@ -3,7 +3,7 @@
     "an article" : "een artikel",
     "Someone" : "Iemand",
     "%1$s shared \"%2$s\" with you" : "%1$s deelde \"%2$s\" met jou",
-    "{user} shared \"{article}\" with you" : "{user} heeft \"{article}\" met je gedeeld",
+    "{user} shared \"{article}\" with you" : "{user} deelde \"{article}\" met je",
     "News feeds" : "Nieuwsfeeds",
     "Unread articles" : "Ongelezen artikelen",
     "News folders" : "Nieuwsmappen",

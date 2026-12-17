@@ -130,6 +130,7 @@ OC.L10N.register(
     "1 day" : "Egun 1",
     "3 days" : "3 egun",
     "7 days" : "7 egun",
+    "30 days" : "30 egun",
     "Delete feed" : "Ezabatu iturburua",
     "Clear" : "Garbitu",
     "Save changes" : "Gorde aldaketak",
