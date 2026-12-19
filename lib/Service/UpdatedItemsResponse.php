@@ -12,12 +12,14 @@ use OCA\News\Db\ListType;
 use OCA\News\Service\Exceptions\ServiceValidationException;
 use OCP\AppFramework\Http\StreamResponse;
 use OCP\IDBConnection;
+use OCP\IRequest;
 
 class UpdatedItemsResponse
 {
     public function __construct(
         private ItemMapperV2 $mapper,
-        private IDBConnection $db
+        private IDBConnection $db,
+        private IRequest $request
     ) {
     }
 
@@ -78,20 +80,27 @@ class UpdatedItemsResponse
             if (!fflush($stream) || !rewind($stream)) {
                 throw new \RuntimeException('Could not finalize News response spool');
             }
+            $this->db->commit();
+            $ownsTransaction = false;
+            $headers = [
+                'Content-Type' => 'application/json; charset=utf-8',
+                'Cache-Control' => 'private, no-store',
+                'Vary' => 'Accept-Encoding',
+            ];
+            if ($this->acceptsGzip()) {
+                $compressed = $this->gzipSpool($stream);
+                fclose($stream);
+                $stream = $compressed;
+                $headers['Content-Encoding'] = 'gzip';
+            }
             $stat = fstat($stream);
             if ($stat === false) {
                 throw new \RuntimeException('Could not measure News response spool');
             }
-            $size = $stat['size'];
-            $this->db->commit();
-            $ownsTransaction = false;
+            $headers['Content-Length'] = (string)$stat['size'];
             // No body is transmitted until the complete JSON document is ready.
             // The resource is deleted automatically when its final handle closes.
-            return new StreamResponse($stream, 200, [
-                'Content-Type' => 'application/json; charset=utf-8',
-                'Content-Length' => (string)$size,
-                'Cache-Control' => 'private, no-store',
-            ]);
+            return new StreamResponse($stream, 200, $headers);
         } catch (\Throwable $e) {
             if ($ownsTransaction) {
                 try {
@@ -109,6 +118,72 @@ class UpdatedItemsResponse
     protected function createSpool()
     {
         return tmpfile();
+    }
+
+    private function acceptsGzip(): bool
+    {
+        $gzipQuality = null;
+        $wildcardQuality = null;
+        foreach (explode(',', $this->request->getHeader('Accept-Encoding')) as $entry) {
+            $parts = array_map('trim', explode(';', strtolower($entry)));
+            $encoding = array_shift($parts);
+            if ($encoding !== 'gzip' && $encoding !== '*') {
+                continue;
+            }
+            $quality = 1.0;
+            foreach ($parts as $parameter) {
+                if (str_starts_with($parameter, 'q=')) {
+                    $quality = (float)substr($parameter, 2);
+                }
+            }
+            if ($encoding === 'gzip') {
+                $gzipQuality = $quality;
+            } else {
+                $wildcardQuality = $quality;
+            }
+        }
+        return ($gzipQuality ?? $wildcardQuality ?? 0.0) > 0;
+    }
+
+    /** @param resource $source */
+    private function gzipSpool($source)
+    {
+        $compressed = $this->createSpool();
+        if ($compressed === false) {
+            throw new \RuntimeException('Could not create private compressed News response spool');
+        }
+        try {
+            $context = deflate_init(ZLIB_ENCODING_GZIP);
+            if ($context === false) {
+                throw new \RuntimeException('Could not initialize News response compression');
+            }
+            while (!feof($source)) {
+                $chunk = fread($source, 65536);
+                if ($chunk === false) {
+                    throw new \RuntimeException('Could not read News response spool');
+                }
+                if ($chunk === '') {
+                    break;
+                }
+                $data = deflate_add($context, $chunk, ZLIB_NO_FLUSH);
+                if ($data === false) {
+                    throw new \RuntimeException('Could not compress News response spool');
+                }
+                $this->writeAll($compressed, $data);
+            }
+            $data = deflate_add($context, '', ZLIB_FINISH);
+            if ($data === false) {
+                throw new \RuntimeException('Could not finalize compressed News response spool');
+            }
+            $this->writeAll($compressed, $data);
+            if (!fflush($compressed) || !rewind($compressed)) {
+                throw new \RuntimeException('Could not finalize compressed News response spool');
+            }
+            return $compressed;
+        } catch (\Throwable $e) {
+            fclose($compressed);
+            throw $e;
+        }
     }
 
     /** @param resource $stream */
