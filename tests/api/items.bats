@@ -74,3 +74,26 @@ teardown() {
 
   assert_equal ${#ID_LIST[@]} ${#UPDATED_ITEMS[@]}
 }
+
+@test "[$TESTSUITE] Check updated gzip" {
+  FEEDID=$(http --ignore-stdin -b -a ${user}:${APP_PASSWORD} POST ${BASE_URLv1}/feeds url=$NC_FEED | grep -Po '"id":\K([0-9]+)')
+  EXPECTED_COUNT=$(http --ignore-stdin -b -a ${user}:${APP_PASSWORD} GET ${BASE_URLv1}/items type=0 id=$FEEDID | jq '.items | length')
+  HEADERS="$BATS_TEST_TMPDIR/updated-items-headers"
+  BODY="$BATS_TEST_TMPDIR/updated-items.gz"
+
+  curl --fail --silent --show-error --user "${user}:${APP_PASSWORD}" \
+    --header 'Accept-Encoding: gzip' \
+    --dump-header "$HEADERS" \
+    --output "$BODY" \
+    --get \
+    --data-urlencode 'type=0' \
+    --data-urlencode "id=$FEEDID" \
+    --data-urlencode 'lastModified=0' \
+    "${BASE_URLv1}/items/updated"
+
+  tr -d '\r' < "$HEADERS" | grep -qi '^Content-Encoding: gzip$'
+  tr -d '\r' < "$HEADERS" | grep -qi '^Vary: .*Accept-Encoding'
+  assert_equal "$(wc -c < "$BODY")" "$(tr -d '\r' < "$HEADERS" | awk 'tolower($1) == "content-length:" { print $2 }')"
+  gzip --test "$BODY"
+  assert_equal "$EXPECTED_COUNT" "$(gzip --decompress --stdout "$BODY" | jq '.items | length')"
+}
