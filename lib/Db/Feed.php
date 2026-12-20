@@ -163,6 +163,16 @@ class Feed extends Entity implements IAPI, \JsonSerializable
     }
 
     /**
+     * Whether the feed is marked as deleted (deletedAt is set and not 0)
+     *
+     * @return bool
+     */
+    public function isMarkedDeleted(): bool
+    {
+        return ($this->deletedAt ?? 0) !== 0;
+    }
+
+    /**
      * @return string|null
      */
     public function getFaviconLink(): ?string

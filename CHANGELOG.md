@@ -6,6 +6,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 
 # Unreleased
 ### Fixed
+- Allow re-adding a feed via the API while it is still marked as deleted (#2957)
 
 ### Added
 

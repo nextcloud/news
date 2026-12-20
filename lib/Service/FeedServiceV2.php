@@ -210,7 +210,7 @@ class FeedServiceV2 extends Service
      *
      * @return Feed|Entity
      *
-     * @throws ServiceConflictException The feed already exists
+     * @throws ServiceConflictException The feed already exists and is not marked as deleted
      * @throws ServiceNotFoundException The url points to an invalid feed
      */
     public function create(
@@ -268,12 +268,14 @@ class FeedServiceV2 extends Service
             }
         }
 
-        if ($this->existsForUser($userId, $feedUrl)) {
-            throw new ServiceConflictException('Feed with this URL exists');
-        }
-
         if ($feed === null) {
             throw new ServiceNotFoundException('Failed to fetch feed');
+        }
+
+        // A feed only marked as deleted must not block re-adding it (#2957)
+        $this->mapper->purgeDeletedByUrl($userId, $feedUrl);
+        if ($this->existsForUser($userId, $feedUrl)) {
+            throw new ServiceConflictException('Feed with this URL exists');
         }
 
         $feed->setFolderId($folderId)
