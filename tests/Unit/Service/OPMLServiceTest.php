@@ -18,6 +18,8 @@ use OCA\News\Db\Folder;
 use OCA\News\Service\FeedServiceV2;
 use OCA\News\Service\FolderServiceV2;
 use OCA\News\Service\OpmlService;
+use OCA\News\Service\Exceptions\ServiceNotFoundException;
+use OCA\News\Service\Exceptions\ServiceValidationException;
 use OCA\News\Utility\OPMLExporter;
 use OCA\News\Utility\OPMLImporter;
 
@@ -153,10 +155,14 @@ class OPMLServiceTest extends TestCase
     {
         $deleted = 'https://example.test/deleted.xml';
         $existing = 'https://example.test/existing.xml';
+        $new = 'https://example.test/new.xml';
         $feeds = [
             ['url' => $deleted, 'title' => 'Deleted feed', 'folder' => null],
             ['url' => $existing, 'title' => 'Existing feed', 'folder' => null],
+            ['url' => $new, 'title' => 'New feed', 'folder' => null],
         ];
+        $deletedFeed = Feed::fromParams(['url' => $deleted, 'deletedAt' => 1234]);
+        $activeFeed = Feed::fromParams(['url' => $existing, 'deletedAt' => 0]);
 
         $this->importer->expects($this->once())
             ->method('import')
@@ -165,39 +171,51 @@ class OPMLServiceTest extends TestCase
         $this->folderService->method('findAllForUser')->with($this->uid)->willReturn([]);
         $this->feedService->expects($this->never())->method('purgeDeleted');
         $this->feedService->expects($this->exactly(3))
-            ->method('existsForUser')
-            ->willReturnMap([[$this->uid, $deleted, true], [$this->uid, $existing, true]]);
+            ->method('findByURL')
+            ->willReturnMap([
+                [$this->uid, $deleted, $deletedFeed],
+                [$this->uid, $existing, $activeFeed],
+                [$this->uid, $new, null],
+            ]);
+        $created = [];
         $this->feedService->expects($this->exactly(2))
-            ->method('purgeDeletedByUrl')
-            ->willReturnMap([[$this->uid, $deleted, true], [$this->uid, $existing, false]]);
+            ->method('create')
+            ->willReturnCallback(function (...$args) use (&$created) {
+                $created[] = array_slice($args, 0, 8);
+                return new Feed();
+            });
+
+        $this->assertTrue($this->class->import($this->uid, 'opml'));
+        $this->assertSame(
+            [
+                [$this->uid, $deleted, null, false, 'Deleted feed', null, null, false],
+                [$this->uid, $new, null, false, 'New feed', null, null, false],
+            ],
+            $created
+        );
+    }
+
+    public function testImportReportsErrorWhenRecreatingDeletedFeedFails(): void
+    {
+        $deleted = 'https://example.test/deleted.xml';
+        $this->importer->method('import')->willReturn([[], [
+            ['url' => $deleted, 'title' => 'Deleted feed', 'folder' => null],
+        ]]);
+        $this->folderService->method('findAllForUser')->willReturn([]);
+        $this->feedService->expects($this->once())
+            ->method('findByURL')
+            ->with($this->uid, $deleted)
+            ->willReturn(Feed::fromParams(['url' => $deleted, 'deletedAt' => 1234]));
         $this->feedService->expects($this->once())
             ->method('create')
             ->with($this->uid, $deleted, null, false, 'Deleted feed', null, null, false)
-            ->willReturn(new Feed());
+            ->willThrowException(new ServiceNotFoundException('Failed to fetch feed'));
+        $this->logger->expects($this->once())
+            ->method('warning')
+            ->with('Could not import feed ' . $deleted);
 
-        $this->assertTrue($this->class->import($this->uid, 'opml'));
-    }
-
-    public function testImportRecreatesFeedPurgedByUpdater(): void
-    {
-        $url = 'https://example.test/feed.xml';
-        $this->importer->method('import')->willReturn([[], [
-            ['url' => $url, 'title' => 'Restored feed', 'folder' => null],
-        ]]);
-        $this->folderService->method('findAllForUser')->willReturn([]);
-        $this->feedService->expects($this->exactly(2))
-            ->method('existsForUser')
-            ->with($this->uid, $url)
-            ->willReturnOnConsecutiveCalls(true, false);
-        $this->feedService->expects($this->once())
-            ->method('purgeDeletedByUrl')
-            ->with($this->uid, $url)
-            ->willReturn(false);
-        $this->feedService->expects($this->once())
-            ->method('create')
-            ->with($this->uid, $url, null, false, 'Restored feed', null, null, false)
-            ->willReturn(new Feed());
-
-        $this->assertTrue($this->class->import($this->uid, 'opml'));
+        $this->expectException(ServiceValidationException::class);
+        $this->expectExceptionMessage('Failed to import 1 feeds');
+        $this->class->import($this->uid, 'opml');
     }
 }

@@ -82,11 +82,9 @@ class OpmlService
 
         foreach ($feeds as $feed) {
             $url = $feed['url'];
-            // The updater may remove a deleted feed between lookup and cleanup.
-            if ($this->feedService->existsForUser($userId, $url)
-                && !$this->feedService->purgeDeletedByUrl($userId, $url)
-                && $this->feedService->existsForUser($userId, $url)
-            ) {
+            // Active feeds are skipped; feeds marked as deleted are re-created by create() (#2957).
+            $existing = $this->feedService->findByURL($userId, $url);
+            if ($existing !== null && !$existing->isMarkedDeleted()) {
                 continue;
             }
             $folder = $feed['folder'];
