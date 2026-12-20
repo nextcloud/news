@@ -29,6 +29,7 @@ use OCP\AppFramework\Db\Entity;
 class FeedMapperV2 extends NewsMapperV2
 {
     const TABLE_NAME = 'news_feeds';
+    public const DASHBOARD_LIMIT = 6;
 
     /**
      * FeedMapper constructor.
@@ -86,6 +87,78 @@ class FeedMapperV2 extends NewsMapperV2
             ->addOrderBy('feeds.title');
 
         return $this->findEntities($builder);
+    }
+
+    /**
+     * Check whether a user has any non-deleted feeds.
+     */
+    public function hasFeedsForUser(string $userId): bool
+    {
+        $builder = $this->db->getQueryBuilder();
+        $builder->select($builder->createFunction('COUNT(*)'))
+            ->from(static::TABLE_NAME, 'feeds')
+            ->where('feeds.user_id = :user_id')
+            ->andWhere('feeds.deleted_at = 0')
+            ->setParameter('user_id', $userId, IQueryBuilder::PARAM_STR);
+
+        $result = $builder->executeQuery();
+        $count = $result->fetchOne();
+        $result->closeCursor();
+
+        return (int)$count > 0;
+    }
+
+    /**
+     * Find unread feeds in compact dashboard order.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function findUnreadForDashboard(
+        string $userId,
+        int $lastViewedFeedId = 0,
+        int $limit = self::DASHBOARD_LIMIT
+    ): array {
+        $limit = min(max($limit, 0), self::DASHBOARD_LIMIT);
+        if ($limit === 0) {
+            return [];
+        }
+
+        $builder = $this->db->getQueryBuilder();
+        $latestActivity = $builder->createFunction('MAX(items.last_modified)');
+        $latestItemId = $builder->createFunction('MAX(items.id)');
+        $unreadCount = $builder->createFunction('COUNT(items.id)');
+
+        $builder->select('feeds.id', 'feeds.title', 'feeds.url_hash', 'feeds.pinned')
+            ->selectAlias($unreadCount, 'unread_count')
+            ->selectAlias($latestActivity, 'latest_activity')
+            ->selectAlias($latestItemId, 'latest_item_id')
+            ->from(static::TABLE_NAME, 'feeds')
+            ->innerJoin('feeds', ItemMapperV2::TABLE_NAME, 'items', 'items.feed_id = feeds.id')
+            ->where('feeds.user_id = :user_id')
+            ->andWhere('feeds.deleted_at = 0')
+            ->andWhere('items.unread = :unread')
+            ->setParameter('user_id', $userId, IQueryBuilder::PARAM_STR)
+            ->setParameter('unread', true, IQueryBuilder::PARAM_BOOL)
+            ->setParameter('pinned', true, IQueryBuilder::PARAM_BOOL)
+            ->setParameter('last_viewed_feed_id', $lastViewedFeedId, IQueryBuilder::PARAM_INT)
+            ->groupBy('feeds.id', 'feeds.title', 'feeds.url_hash', 'feeds.pinned')
+            ->addOrderBy(
+                $builder->createFunction(
+                    'CASE WHEN feeds.pinned = :pinned THEN 0 '
+                    . 'WHEN feeds.id = :last_viewed_feed_id THEN 1 ELSE 2 END'
+                ),
+                'ASC'
+            )
+            ->addOrderBy($builder->createFunction('MAX(items.last_modified)'), 'DESC')
+            ->addOrderBy($builder->createFunction('MAX(items.id)'), 'DESC')
+            ->addOrderBy('feeds.title', 'ASC')
+            ->setMaxResults($limit);
+
+        $result = $builder->executeQuery();
+        $rows = $result->fetchAll();
+        $result->closeCursor();
+
+        return $rows;
     }
 
     /**

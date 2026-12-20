@@ -64,6 +64,34 @@ class ItemMapperTest extends MapperTestUtility
         $this->assertEquals('news_items', $this->class->getTableName());
     }
 
+    public function testFindStarredForDashboardEnforcesLimitAndOwnership(): void
+    {
+        $this->db->expects($this->once())
+            ->method('getQueryBuilder')
+            ->willReturn($this->builder);
+
+        $this->builder->method('select')->willReturnSelf();
+        $this->builder->method('selectAlias')->willReturnSelf();
+        $this->builder->method('from')->willReturnSelf();
+        $this->builder->method('innerJoin')->willReturnSelf();
+        $this->builder->method('where')->willReturnSelf();
+        $this->builder->method('andWhere')->willReturnSelf();
+        $this->builder->method('setParameter')->willReturnSelf();
+        $this->builder->method('addOrderBy')->willReturnSelf();
+        $this->builder->method('setMaxResults')->with(6)->willReturnSelf();
+        $this->builder->method('executeQuery')->willReturn($this->cursor);
+        $this->cursor->method('fetchAll')->willReturn([
+            ['id' => 9, 'title' => 'Saved article', 'feed_title' => 'Feed',
+                'url_hash' => 'hash', 'last_modified' => '1700000000000000'],
+        ]);
+        $this->cursor->expects($this->once())->method('closeCursor');
+
+        $rows = $this->class->findStarredForDashboard('jack');
+
+        $this->assertCount(1, $rows);
+        $this->assertSame('Saved article', $rows[0]['title']);
+    }
+
     public function testMarkOldUnreadAsRead(): void
     {
         $countBuilder = $this->createMock(IQueryBuilder::class);
