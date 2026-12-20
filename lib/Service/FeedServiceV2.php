@@ -603,11 +603,6 @@ class FeedServiceV2 extends Service
         $this->mapper->purgeDeleted($userID, $minTimestamp);
     }
 
-    public function purgeDeletedByUrl(string $userId, string $url): bool
-    {
-        return $this->mapper->purgeDeletedByUrl($userId, $url);
-    }
-
     /**
      * Fetch all feeds.
      *
