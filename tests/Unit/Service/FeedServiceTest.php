@@ -19,6 +19,7 @@ use OCA\News\Vendor\FeedIo\Reader\ReadErrorException;
 
 use OCA\News\Db\FeedMapperV2;
 use OCA\News\Fetcher\FeedFetcher;
+use OCA\News\Service\Exceptions\ServiceConflictException;
 use OCA\News\Service\Exceptions\ServiceNotFoundException;
 use OCA\News\Service\FeedServiceV2;
 use OCA\News\Service\FilterService;
@@ -579,10 +580,13 @@ class FeedServiceTest extends TestCase
             ->with($url)
             ->willReturn([null, []]);
 
-        $this->mapper->expects($this->once())
-            ->method('findByURL')
-            ->with($this->uid, $url)
-            ->will($this->throwException(new DoesNotExistException('no')));
+        // Nothing may be purged unless a replacement feed is certain
+        $this->mapper->expects($this->never())
+            ->method('purgeDeletedByUrl');
+        $this->mapper->expects($this->never())
+            ->method('findByURL');
+        $this->mapper->expects($this->never())
+            ->method('insert');
 
         $this->expectException(ServiceNotFoundException::class);
         $this->expectExceptionMessage('Failed to fetch feed');
@@ -609,6 +613,78 @@ class FeedServiceTest extends TestCase
         $this->expectExceptionMessage('ERROR');
 
         $this->class->create($this->uid, $url, $folderId);
+    }
+
+    public function testCreateConflictsWithExistingFeed()
+    {
+        $url = 'http://test';
+        $createdFeed = new Feed();
+        $createdFeed->setUrl($url);
+
+        $this->fetcher->expects($this->once())
+            ->method('fetch')
+            ->with($url)
+            ->willReturn([$createdFeed, []]);
+        $this->mapper->expects($this->once())
+            ->method('findByURL')
+            ->with($this->uid, $url)
+            ->willReturn(Feed::fromRow(['id' => 3, 'pinned' => false]));
+        $this->mapper->expects($this->once())
+            ->method('purgeDeletedByUrl')
+            ->with($this->uid, $url)
+            ->willReturn(false);
+        $this->mapper->expects($this->never())
+            ->method('insert');
+
+        $this->expectException(ServiceConflictException::class);
+        $this->expectExceptionMessage('Feed with this URL exists');
+
+        $this->class->create($this->uid, $url, 10);
+    }
+
+    public function testCreateReAddsFeedMarkedAsDeleted()
+    {
+        $url = 'http://test';
+        $folderId = 10;
+        $createdFeed = new Feed();
+        $createdFeed->setUrl($url);
+        $createdFeed->setTitle('title');
+
+        $this->fetcher->expects($this->once())
+            ->method('fetch')
+            ->with($url)
+            ->willReturn([$createdFeed, []]);
+        // The feed marked as deleted is only "gone" once it has been purged,
+        // so this fails if the purge does not happen before the existence check.
+        $purged = false;
+        $this->mapper->expects($this->once())
+            ->method('purgeDeletedByUrl')
+            ->with($this->uid, $url)
+            ->willReturnCallback(function () use (&$purged) {
+                $purged = true;
+                return true;
+            });
+        $this->mapper->expects($this->once())
+            ->method('findByURL')
+            ->with($this->uid, $url)
+            ->willReturnCallback(function () use (&$purged) {
+                if (!$purged) {
+                    return Feed::fromParams(['id' => 3, 'deletedAt' => 1234]);
+                }
+                throw new DoesNotExistException('purged');
+            });
+        $this->mapper->expects($this->once())
+            ->method('insert')
+            ->with($createdFeed)
+            ->willReturnCallback(function () use ($createdFeed) {
+                $createdFeed->setId(4);
+                return $createdFeed;
+            });
+
+        $feed = $this->class->create($this->uid, $url, $folderId);
+
+        $this->assertSame(4, $feed->getId());
+        $this->assertSame($folderId, $feed->getFolderId());
     }
 
     public function testFetchReturnsOnBlock()
