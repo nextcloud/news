@@ -30,6 +30,7 @@ use OCP\IDBConnection;
 class ItemMapperV2 extends NewsMapperV2
 {
     const TABLE_NAME = 'news_items';
+    public const DASHBOARD_LIMIT = 6;
 
     /**
      * ItemMapper constructor.
@@ -92,6 +93,48 @@ class ItemMapperV2 extends NewsMapperV2
             ->andWhere('feeds.deleted_at = 0');
 
         return $this->findEntities($builder);
+    }
+
+    /**
+     * Find recently modified starred items for the dashboard.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function findStarredForDashboard(
+        string $userId,
+        int $limit = self::DASHBOARD_LIMIT
+    ): array {
+        $limit = min(max($limit, 0), self::DASHBOARD_LIMIT);
+        if ($limit === 0) {
+            return [];
+        }
+
+        $builder = $this->db->getQueryBuilder();
+        $builder->select(
+            'items.id',
+            'items.title',
+            'items.last_modified',
+            'items.feed_id',
+            'feeds.url_hash'
+        )
+            ->selectAlias('feeds.title', 'feed_title')
+            ->from($this->tableName, 'items')
+            ->innerJoin('items', FeedMapperV2::TABLE_NAME, 'feeds', 'items.feed_id = feeds.id')
+            ->where('feeds.user_id = :user_id')
+            ->andWhere('feeds.deleted_at = 0')
+            ->andWhere('items.starred = :starred')
+            ->setParameter('user_id', $userId, IQueryBuilder::PARAM_STR)
+            ->setParameter('starred', true, IQueryBuilder::PARAM_BOOL)
+            ->addOrderBy('items.last_modified', 'DESC')
+            ->addOrderBy('items.id', 'DESC')
+            ->addOrderBy('feeds.title', 'ASC')
+            ->setMaxResults($limit);
+
+        $result = $builder->executeQuery();
+        $rows = $result->fetchAll();
+        $result->closeCursor();
+
+        return $rows;
     }
 
     /**

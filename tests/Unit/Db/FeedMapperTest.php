@@ -58,6 +58,47 @@ class FeedMapperTest extends MapperTestUtility
         $this->assertEquals('news_feeds', $this->class->getTableName());
     }
 
+    public function testFindUnreadForDashboardEnforcesLimitAndOwnership(): void
+    {
+        $this->db->expects($this->once())
+            ->method('getQueryBuilder')
+            ->willReturn($this->builder);
+
+        $function = $this->createMock(IQueryFunction::class);
+        $expressions = [];
+        $this->builder->method('createFunction')
+            ->willReturnCallback(function (string $expression) use (&$expressions, $function) {
+                $expressions[] = $expression;
+                return $function;
+            });
+        $this->builder->method('select')->willReturnSelf();
+        $this->builder->method('selectAlias')->willReturnSelf();
+        $this->builder->method('from')->willReturnSelf();
+        $this->builder->method('innerJoin')->willReturnSelf();
+        $this->builder->method('where')->willReturnSelf();
+        $this->builder->method('andWhere')->willReturnSelf();
+        $this->builder->method('setParameter')->willReturnSelf();
+        $this->builder->method('groupBy')->willReturnSelf();
+        $this->builder->method('addOrderBy')->willReturnSelf();
+        $this->builder->method('setMaxResults')->with(6)->willReturnSelf();
+        $this->builder->method('executeQuery')->willReturn($this->cursor);
+        $this->cursor->method('fetchAll')->willReturn([
+            ['id' => 4, 'title' => 'Pinned', 'url_hash' => 'hash', 'pinned' => true,
+                'unread_count' => 3, 'latest_activity' => '1700000000000000', 'latest_item_id' => 12],
+        ]);
+        $this->cursor->expects($this->once())->method('closeCursor');
+
+        $rows = $this->class->findUnreadForDashboard('jack', 4);
+
+        $this->assertCount(1, $rows);
+        $this->assertSame(3, $rows[0]['unread_count']);
+        $this->assertContains(
+            'CASE WHEN feeds.pinned = :pinned THEN 0 '
+            . 'WHEN feeds.id = :last_viewed_feed_id THEN 1 ELSE 2 END',
+            $expressions
+        );
+    }
+
     /**
      * @covers \OCA\News\Db\FeedMapperV2::findAllFromUser
      */

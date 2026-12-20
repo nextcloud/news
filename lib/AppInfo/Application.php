@@ -19,6 +19,8 @@ use OCA\News\Vendor\FeedIo\FaviconIo\FaviconDiscovery;
 use OCA\News\Vendor\GuzzleHttp\Psr7\HttpFactory;
 
 use OCA\News\Config\FetcherConfig;
+use OCA\News\Dashboard\StarredItemsWidget;
+use OCA\News\Dashboard\UnreadFeedsWidget;
 use OCA\News\Hooks\UserDeleteHook;
 use OCA\News\Search\FeedSearchProvider;
 use OCA\News\Search\FolderSearchProvider;
@@ -84,6 +86,9 @@ class Application extends App implements IBootstrap
     public function register(IRegistrationContext $context): void
     {
         @include_once __DIR__ . '/../../vendor/autoload.php';
+
+        $context->registerDashboardWidget(UnreadFeedsWidget::class);
+        $context->registerDashboardWidget(StarredItemsWidget::class);
 
         $context->registerService(Fetcher::class, function (ContainerInterface $container): Fetcher {
             $fetcher = new Fetcher();
