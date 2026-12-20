@@ -19,6 +19,14 @@ Provide a username and password if required for a feed. Please note that the pas
 #### Auto discover Feed
 Check this option if you want the app to automatically detect the RSS feed from the entered URL. This is useful when you’re unsure of the exact feed URL, as the system will scan the provided website for RSS links.
 
+With auto discovery enabled, paste a public Tensorust watch link such as
+`https://tools.tensorust.com/research-watches?id=us-software-jobs&kind=new`.
+News subscribes to the same site's RSS feed and checks it with other feeds during background updates.
+Use `kind=new` for first sightings after the starting sample, or `kind=updated` for edits.
+Public history covers up to 24 hours and 500 events. An item missing from a sample does not imply deletion.
+Use these feeds for personal or internal monitoring. Commercial redistribution to others requires
+[a separate license and audience reporting](https://tools.tensorust.com/commercial).
+
 ### Feed settings
 Open **Feed settings** to search and filter subscriptions by folder or update errors. Select one or more rows to reveal bulk actions for enabling or disabling updates, moving feeds, changing their read policy, or deleting them.
 

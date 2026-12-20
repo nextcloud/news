@@ -126,6 +126,7 @@ import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcModal from '@nextcloud/vue/components/NcModal'
 import NcSelect from '@nextcloud/vue/components/NcSelect'
 import { ACTIONS } from '../store/index.ts'
+import { watchFeedUrl } from '../utils/watchFeedUrl.ts'
 
 type AddFeedState = {
 	folder?: Folder
@@ -190,6 +191,15 @@ export default defineComponent({
 			return this.$store.state.folders.folders
 		},
 
+		subscriptionUrl(): string {
+			const address = this.feedUrl ?? ''
+			if (!this.autoDiscover || this.withBasicAuth || this.feedUser || this.feedPassword) {
+				return address
+			}
+
+			return watchFeedUrl(address)
+		},
+
 		disableAddFeed(): boolean {
 			return (this.feedUrl === ''
 				|| this.feedUrlExists()
@@ -216,7 +226,7 @@ export default defineComponent({
 			this.addingFeedError = undefined
 			const response = await this.$store.dispatch(ACTIONS.ADD_FEED, {
 				feedReq: {
-					url: this.feedUrl,
+					url: this.subscriptionUrl,
 					folder: this.createNewFolder ? { name: this.newFolderName } : this.folder,
 					autoDiscover: this.autoDiscover,
 					user: this.feedUser === '' ? undefined : this.feedUser,
@@ -247,7 +257,7 @@ export default defineComponent({
 		 */
 		feedUrlExists(): boolean {
 			for (const feed of this.$store.state.feeds.feeds) {
-				if (feed.url === this.feedUrl) {
+				if (feed.url === this.subscriptionUrl || feed.url === this.feedUrl) {
 					return true
 				}
 			}

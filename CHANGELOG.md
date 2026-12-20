@@ -8,6 +8,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 ### Fixed
 
 ### Added
+- Subscribe to public Tensorust watch links with the change filters from the shared dashboard.
 
 ### Changed
 
