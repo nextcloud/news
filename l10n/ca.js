@@ -94,6 +94,7 @@ OC.L10N.register(
     "Vertical" : "Vertical",
     "Horizontal" : "Horitzontal",
     "Off" : "Apagat",
+    "Always" : "Sempre",
     "Never" : "Mai",
     "Please select a valid OPML file" : "Seleccioneu un fitxer OPML vàlid",
     "File successfully uploaded" : "El fitxer s'ha pujat correctament",
