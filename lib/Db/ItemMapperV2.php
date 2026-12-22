@@ -165,6 +165,58 @@ class ItemMapperV2 extends NewsMapperV2
     }
 
     /**
+     * Check whether the user already has the same article in another feed.
+     *
+     * Two items are the same article if both their GUID and their URL match.
+     *
+     * @param string      $userId
+     * @param int         $feedId   feed of the item that is being checked
+     * @param string      $guidHash
+     * @param string|null $url
+     * @param int|null    $beforeId only consider copies that were stored earlier
+     *                              than the item with this ID
+     *
+     * @return bool
+     */
+    public function existsInOtherFeed(
+        string $userId,
+        int $feedId,
+        string $guidHash,
+        ?string $url,
+        ?int $beforeId = null
+    ): bool {
+        $builder = $this->db->getQueryBuilder();
+        $builder->select('items.id', 'items.url')
+            ->from($this->tableName, 'items')
+            ->innerJoin('items', FeedMapperV2::TABLE_NAME, 'feeds', 'items.feed_id = feeds.id')
+            ->andWhere('feeds.user_id = :user_id')
+            ->andWhere('feeds.deleted_at = 0')
+            ->andWhere('feeds.id <> :feed_id')
+            ->andWhere('items.guid_hash = :guid_hash')
+            ->setParameter('user_id', $userId, IQueryBuilder::PARAM_STR)
+            ->setParameter('feed_id', $feedId, IQueryBuilder::PARAM_INT)
+            ->setParameter('guid_hash', $guidHash, IQueryBuilder::PARAM_STR);
+
+        if ($beforeId !== null) {
+            $builder->andWhere('items.id < :before_id')
+                ->setParameter('before_id', $beforeId, IQueryBuilder::PARAM_INT);
+        }
+
+        $result = $builder->executeQuery();
+        $rows = $result->fetchAll();
+        $result->closeCursor();
+
+        // compare the URL in PHP: it is a CLOB column on some databases
+        foreach ($rows as $row) {
+            if ($row['url'] === $url) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * @param int $feedId
      *
      * @return array
