@@ -90,7 +90,7 @@ OC.L10N.register(
     "Rename Feed" : "Feed hernoemen",
     "Open Feed URL" : "Feed-URL openen",
     "Unpin from top" : "Bovenaan losmaken",
-    "Pin to top" : "Bovenaan vastprikken",
+    "Pin to top" : "Bovenaan vastmaken",
     "Newest first" : "Nieuwste eerst",
     "Oldest first" : "Oudste eerst",
     "Default order" : "Standaardvolgorde",
