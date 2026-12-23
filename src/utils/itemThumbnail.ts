@@ -4,61 +4,67 @@ import { MEDIA_TYPE, SHOW_MEDIA } from '../enums/index.ts'
 
 type MediaOptions = Record<number, number>
 
-const IMG_TAG = /<img\b[^>]*>/gi
-const SRC_ATTR = /\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i
-const SIZE_ATTR = /\s(width|height)\s*=\s*["']?(\d+)/gi
+/** Images with a side shorter than this are icons, buttons or tracking pixels */
+const MIN_IMAGE_SIZE = 32
+
+/** How many images of one article are tried before the feed icon is used */
+const MAX_CANDIDATES = 5
 
 /**
- * Returns the src of the first image in an article body that is not a
- * tracking pixel or tiny icon
+ * Whether an image is too small to be a useful thumbnail
  *
- * @param body article html
- * @return image url or null
+ * @param width image width in pixels
+ * @param height image height in pixels
  */
-export function firstBodyImage(body?: string | null): string | null {
-	if (!body) {
-		return null
-	}
-	for (const tag of body.match(IMG_TAG) ?? []) {
-		const src = tag.match(SRC_ATTR)
-		const url = src?.[1] ?? src?.[2]
-		if (!url || !/^https?:\/\//i.test(url.trim())) {
-			continue
-		}
-		let tiny = false
-		for (const [, , size] of tag.matchAll(SIZE_ATTR)) {
-			if (Number(size) < 32) {
-				tiny = true
-			}
-		}
-		if (!tiny) {
-			return url.trim().replace(/&amp;/g, '&')
-		}
-	}
-	return null
+export function isTinyImage(width: number, height: number): boolean {
+	return width < MIN_IMAGE_SIZE || height < MIN_IMAGE_SIZE
 }
 
 /**
- * Picks the image shown next to an article in the roomy list: the feed's
- * thumbnail, then an image enclosure, then the first image in the text.
- * Only sources the user has set to "Always" in the media settings are used,
- * since the list has no place for a consent button.
+ * Returns the urls of the images in an article body, without those whose
+ * size attributes mark them as tracking pixels or icons
+ *
+ * @param body article html
+ */
+export function bodyImages(body?: string | null): string[] {
+	if (!body || !/<img\b/i.test(body)) {
+		return []
+	}
+	// documents made by DOMParser are inert, so nothing is loaded here
+	const images = new DOMParser().parseFromString(body, 'text/html').querySelectorAll('img')
+	return [...images]
+		.filter((img) => {
+			const [width, height] = ['width', 'height'].map((name) => parseInt(img.getAttribute(name) ?? '', 10))
+			return !isTinyImage(width, height)
+		})
+		.map((img) => (img.getAttribute('src') ?? '').trim())
+		.filter((url) => /^https?:\/\//i.test(url))
+}
+
+/**
+ * Lists the images that can be shown next to an article in the roomy list,
+ * best first: the feed's thumbnail, an image enclosure, then the images in
+ * the text. Only sources the user has set to "Always" in the media settings
+ * are used, since the list has no place for a consent button.
+ *
+ * Many feeds give no image sizes, so the caller has to check the size of a
+ * loaded image with isTinyImage and go on to the next one if needed.
  *
  * @param item feed item
  * @param mediaOptions the user's media settings
- * @return image url or null
  */
-export function itemThumbnail(item: FeedItem, mediaOptions: MediaOptions): string | null {
+export function itemThumbnails(item: FeedItem, mediaOptions: MediaOptions): string[] {
+	const urls: string[] = []
 	if (mediaOptions[MEDIA_TYPE.THUMBNAILS] === SHOW_MEDIA.ALWAYS) {
 		if (item.mediaThumbnail) {
-			return item.mediaThumbnail
+			urls.push(item.mediaThumbnail)
 		}
 		if (item.enclosureLink && item.enclosureMime?.startsWith('image/')) {
-			return item.enclosureLink
+			urls.push(item.enclosureLink)
 		}
 	}
 	if (mediaOptions[MEDIA_TYPE.IMAGES_BODY] === SHOW_MEDIA.ALWAYS) {
-		return firstBodyImage(item.body)
+		urls.push(...bodyImages(item.body))
 	}
-	return null
+	return [...new Set(urls)].slice(0, MAX_CANDIDATES)
 }
