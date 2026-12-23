@@ -6,14 +6,18 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 
 # Unreleased
 ### Fixed
-- Allow re-adding a feed via the API while it is still marked as deleted (#2957)
 
 ### Added
 
 ### Changed
 
-
 # Releases
+## [30.0.0] - 2026-12-23
+Includes all changes from 30.0.0-beta.1 and 30.0.0-beta.2 below.
+
+### Fixed
+- Allow re-adding a feed via the API while it is still marked as deleted (#2957)
+
 ## [30.0.0-beta.2] - 2026-12-10
 ### Fixed
 - Fix feed updates aborting with a TypeError when items carry no body, for example metadata-only refreshes of full text feeds or items without any content (#4070)
@@ -26,7 +30,6 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 ### Changed
 - Explain in the user documentation why old articles can appear as new and link to the troubleshooting guide. (#3000)
 
-# Releases
 ## [30.0.0-beta.1] - 2026-12-05
 ### Added
 - Add per-feed maximum ages for unread items. (#4032)
