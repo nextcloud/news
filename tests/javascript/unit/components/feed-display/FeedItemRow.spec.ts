@@ -188,6 +188,33 @@ describe('FeedItemRow.vue', () => {
 			expect(roomy.vm.iconSize).toBe(18)
 		})
 
+		it('skips images that turn out to be tiny or broken', async () => {
+			const roomy = mountRoomy({ ...mockItem, body: '<img src="https://example.com/tweet.png"><img src="https://example.com/gone.jpg"><img src="https://example.com/photo.jpg">' })
+			const load = async (naturalWidth: number, naturalHeight: number) => {
+				const img = roomy.find('img.thumbnail')
+				Object.defineProperties(img.element, { naturalWidth: { value: naturalWidth }, naturalHeight: { value: naturalHeight } })
+				await img.trigger('load')
+			}
+
+			await load(56, 20)
+			expect(roomy.find('img.thumbnail').attributes('src')).toBe('https://example.com/gone.jpg')
+			expect(roomy.find('.thumbnail-container .favicon').exists()).toBe(true)
+
+			await roomy.find('img.thumbnail').trigger('error')
+			expect(roomy.find('img.thumbnail').attributes('src')).toBe('https://example.com/photo.jpg')
+
+			await load(406, 232)
+			expect(roomy.find('img.thumbnail').classes()).toContain('loaded')
+			expect(roomy.find('.thumbnail-container .favicon').exists()).toBe(false)
+		})
+
+		it('uses the feed icon when every image is tiny', async () => {
+			const roomy = mountRoomy({ ...mockItem, body: '<img src="https://example.com/tweet.png">' })
+			await roomy.find('img.thumbnail').trigger('load')
+			expect(roomy.find('img.thumbnail').exists()).toBe(false)
+			expect(roomy.find('.thumbnail-container .favicon').exists()).toBe(true)
+		})
+
 		it('falls back to the feed icon when there is no image', async () => {
 			const roomy = mountRoomy({ ...mockItem, body: '<p>text</p>' })
 			expect(roomy.find('img.thumbnail').exists()).toBe(false)

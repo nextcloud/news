@@ -15,14 +15,17 @@
 		<div v-if="roomyMode" class="thumbnail-container">
 			<img
 				v-if="thumbnail"
+				:key="thumbnail"
 				class="thumbnail"
+				:class="{ loaded: thumbnailLoaded }"
 				:src="thumbnail"
 				alt=""
 				loading="lazy"
 				referrerpolicy="no-referrer"
-				@error="thumbnailFailed = true">
+				@load="checkThumbnail"
+				@error="nextThumbnail">
 			<span
-				v-else
+				v-if="!thumbnailLoaded"
 				class="favicon"
 				:style="{ backgroundImage: 'url(' + feedIcon + ')' }" />
 		</div>
@@ -160,7 +163,7 @@ import { DISPLAY_MODE, ITEM_HEIGHT, SPLIT_MODE } from '../../enums/index.ts'
 import { ACTIONS, MUTATIONS } from '../../store/index.ts'
 import { API_ROUTES } from '../../types/ApiRoutes.ts'
 import { formatDate, formatDateISO, formatDateRelative } from '../../utils/dateUtils.ts'
-import { itemThumbnail } from '../../utils/itemThumbnail.ts'
+import { isTinyImage, itemThumbnails } from '../../utils/itemThumbnail.ts'
 
 export default defineComponent({
 	name: 'FeedItemRow',
@@ -224,7 +227,8 @@ export default defineComponent({
 		return {
 			showShareMenu: false,
 			shareItem: undefined,
-			thumbnailFailed: false,
+			thumbnailIndex: 0,
+			thumbnailLoaded: false,
 		}
 	},
 
@@ -237,11 +241,12 @@ export default defineComponent({
 			return this.$store.getters.displaymode === DISPLAY_MODE.ROOMY
 		},
 
+		thumbnails() {
+			return this.roomyMode ? itemThumbnails(this.item, this.$store.getters.mediaOptions ?? {}) : []
+		},
+
 		thumbnail() {
-			if (this.thumbnailFailed) {
-				return null
-			}
-			return itemThumbnail(this.item, this.$store.getters.mediaOptions ?? {})
+			return this.thumbnails[this.thumbnailIndex]
 		},
 
 		iconSize() {
@@ -276,6 +281,20 @@ export default defineComponent({
 
 		getFeed(id: number): Feed {
 			return this.$store.getters.feeds.find((feed: Feed) => feed.id === id) || {}
+		},
+
+		checkThumbnail(event: Event): void {
+			const { naturalWidth, naturalHeight } = event.target as HTMLImageElement
+			if (isTinyImage(naturalWidth, naturalHeight)) {
+				this.nextThumbnail()
+			} else {
+				this.thumbnailLoaded = true
+			}
+		},
+
+		nextThumbnail(): void {
+			this.thumbnailLoaded = false
+			this.thumbnailIndex++
 		},
 
 		markRead(item: FeedItem): void {
@@ -479,6 +498,7 @@ export default defineComponent({
 	}
 
 	.feed-item-row.roomy .thumbnail-container {
+		position: relative;
 		flex: 0 0 128px;
 		height: 80px;
 		margin-top: 2px;
@@ -494,6 +514,13 @@ export default defineComponent({
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+	}
+
+	.feed-item-row.roomy .thumbnail.loaded {
+		opacity: 1;
 	}
 
 	.feed-item-row.roomy .thumbnail-container .favicon {
