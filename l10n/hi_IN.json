@@ -1,0 +1,26 @@
+{ "translations": {
+    "Download" : "डाउनलोड करें",
+    "Close" : "Close",
+    "Folder name" : "फ़ोल्डर का नाम",
+    "Password" : "पासवर्ड",
+    "New folder" : "नया फ़ोल्डर",
+    "Last job ran {relativeTime}." : "अंतिम जॉब {relativeTime} चला था।",
+    "Move" : "ले जाएँ",
+    "Share" : "साझा करें",
+    "Rename" : "नाम बदलें",
+    "Delete" : "Delete",
+    "Default" : "डिफ़ॉल्ट",
+    "Never" : "कभी नहीं",
+    "General" : "सामान्य",
+    "Appearance" : "दिखावट",
+    "Refresh" : "रीफ़्रेश करें",
+    "Resources" : "संसाधन",
+    "Cancel" : "Cancel",
+    "{count} selected" : "{count} चयनित",
+    "Enable" : "सक्षम करें",
+    "Disable" : "अक्षम करें",
+    "Folder" : "फ़ोल्डर",
+    "Actions" : "क्रियाएँ",
+    "Save changes" : "बदलाव सहेजें"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}
