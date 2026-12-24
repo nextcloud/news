@@ -69,6 +69,7 @@ OC.L10N.register(
     "Title" : "Título",
     "Folder" : "Carpeta",
     "Actions" : "Acciones",
-    "Configure" : "Configurar"
+    "Configure" : "Configurar",
+    "Clear" : "Limpiar"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

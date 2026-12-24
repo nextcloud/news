@@ -44,6 +44,7 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "Enable" : "Aktivéieren",
     "Disable" : "Ofschalten",
+    "Title" : "Titel",
     "Folder" : "Dossier",
     "Actions" : "Aktiounen",
     "Configure" : "Konfiguréieren",

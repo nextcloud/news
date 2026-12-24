@@ -67,6 +67,7 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "{count} selected" : "{count} seleccionados",
     "Disable" : "Deshabilitar",
+    "Title" : "Título",
     "Folder" : "Carpeta",
     "Actions" : "Acciones",
     "Clear" : "Limpiar"

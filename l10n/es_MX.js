@@ -102,6 +102,7 @@ OC.L10N.register(
     "{count} selected" : "{count} seleccionados",
     "Enable" : "Activar",
     "Disable" : "Deshabilitar",
+    "Title" : "Título",
     "Folder" : "Carpeta",
     "Actions" : "Acciones",
     "Configure" : "Configurar",
