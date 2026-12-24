@@ -51,7 +51,7 @@
     "ext-dom": "*",
     "ext-curl": "*",
     "ext-mbstring": "*",
-    "guzzlehttp/psr7": "^3.6",
+    "guzzlehttp/psr7": "^3.7",
     "php-http/guzzle7-adapter": "^1.0",
     "symfony/cache": "^8.1",
     "symfony/html-sanitizer": "^8.2",
