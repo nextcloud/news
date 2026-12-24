@@ -148,7 +148,7 @@ class FeedControllerTest extends TestCase
 
         $response = $this->class->index();
 
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -179,7 +179,7 @@ class FeedControllerTest extends TestCase
 
         $response = $this->class->index();
 
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -207,7 +207,7 @@ class FeedControllerTest extends TestCase
 
         $response = $this->class->create('hi', 4, 'yo');
 
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -235,7 +235,7 @@ class FeedControllerTest extends TestCase
 
         $response = $this->class->create('hi', 0, 'yo');
 
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -262,7 +262,7 @@ class FeedControllerTest extends TestCase
 
         $response = $this->class->create('hi', 4, 'yo');
 
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -367,7 +367,7 @@ class FeedControllerTest extends TestCase
 
         $response = $this->class->update(4);
 
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -402,7 +402,7 @@ class FeedControllerTest extends TestCase
             ->with($this->uid, 4, 5);
 
         $response = $this->class->read(4, 5);
-        $this->assertEquals($expected, $response);
+        $this->assertEquals($expected, $response->getData());
     }
 
 
@@ -648,7 +648,7 @@ class FeedControllerTest extends TestCase
                     'urlKeywords' => '',
                 ],
             ],
-            $response
+            $response->getData()
         );
     }
 
@@ -690,7 +690,7 @@ class FeedControllerTest extends TestCase
 
         $response = $this->class->deleteFilter(8);
 
-        $this->assertEquals([], $response);
+        $this->assertEquals([], $response->getData());
     }
 
     public function testSaveFilterWithEmptyPayloadDeletesExistingFilter()
@@ -727,7 +727,7 @@ class FeedControllerTest extends TestCase
                     'urlKeywords' => '',
                 ],
             ],
-            $response
+            $response->getData()
         );
     }
 

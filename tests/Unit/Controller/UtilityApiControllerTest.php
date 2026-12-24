@@ -110,7 +110,7 @@ class UtilityApiControllerTest extends TestCase
             ->willReturn('1.0');
 
         $response = $this->newsAPI->version();
-        $version = $response['version'];
+        $version = $response->getData()['version'];
 
         $this->assertEquals('1.0', $version);
     }
@@ -140,6 +140,6 @@ class UtilityApiControllerTest extends TestCase
             ->will($this->returnValue($in));
         $result = $this->newsAPI->status();
 
-        $this->assertEquals($in, $result);
+        $this->assertEquals($in, $result->getData());
     }
 }

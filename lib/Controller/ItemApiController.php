@@ -54,7 +54,7 @@ class ItemApiController extends ApiController
      * @param int  $batchSize
      * @param int  $offset
      * @param bool $oldestFirst
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -66,7 +66,7 @@ class ItemApiController extends ApiController
         int $batchSize = -1,
         int $offset = 0,
         bool $oldestFirst = false
-    ): array {
+    ): JSONResponse {
         switch ($type) {
             case ListType::FEED:
                 $items = $this->itemService->findAllInFeedWithFilters(
@@ -93,7 +93,9 @@ class ItemApiController extends ApiController
                 if ($getRead === false && $type === ListType::ALL_ITEMS) {
                     $type = ListType::UNREAD;
                 } elseif ($getRead === false) {
-                    return ['message' => 'Setting getRead on an already filtered list is not allowed!'];
+                    return new JSONResponse([
+                        'message' => 'Setting getRead on an already filtered list is not allowed!'
+                    ]);
                 }
 
                 $items = $this->itemService->findAllWithFilters(
@@ -106,7 +108,7 @@ class ItemApiController extends ApiController
                 break;
         }
 
-        return ['items' => $this->serialize($items)];
+        return new JSONResponse(['items' => $this->serialize($items)]);
     }
 
 
@@ -114,14 +116,14 @@ class ItemApiController extends ApiController
      * @param int $type
      * @param int $id
      * @param int $lastModified
-     * @return array|JSONResponse
+     * @return JSONResponse
      *
      * @throws ServiceValidationException
      */
     #[CORS]
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    public function updated(int $type = 3, int $id = 0, int $lastModified = 0): array
+    public function updated(int $type = 3, int $id = 0, int $lastModified = 0)
     {
         // needs to be turned into a millisecond timestamp to work properly
         if (strlen((string) $lastModified) <= 10) {
@@ -142,14 +144,14 @@ class ItemApiController extends ApiController
                 break;
         }
 
-        return ['items' => $this->serialize($items)];
+        return new JSONResponse(['items' => $this->serialize($items)]);
     }
 
     /**
      * @param int  $itemId
      * @param bool $isRead
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     private function setRead(int $itemId, bool $isRead)
@@ -160,14 +162,14 @@ class ItemApiController extends ApiController
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
     /**
      * @param int $itemId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     #[CORS]
@@ -182,7 +184,7 @@ class ItemApiController extends ApiController
     /**
      * @param int $itemId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     #[CORS]
@@ -198,7 +200,7 @@ class ItemApiController extends ApiController
      * @param string $guidHash
      * @param bool   $isStarred
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     private function setStarred(int $feedId, string $guidHash, bool $isStarred)
@@ -209,7 +211,7 @@ class ItemApiController extends ApiController
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
@@ -217,7 +219,7 @@ class ItemApiController extends ApiController
      * @param int  $itemId
      * @param bool $isStarred
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     private function setStarredByItemId(int $itemId, bool $isStarred)
@@ -228,7 +230,7 @@ class ItemApiController extends ApiController
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
@@ -236,7 +238,7 @@ class ItemApiController extends ApiController
      * @param int    $feedId
      * @param string $guidHash
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     #[CORS]
@@ -252,7 +254,7 @@ class ItemApiController extends ApiController
      * @param int    $feedId
      * @param string $guidHash
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     #[CORS]
@@ -267,7 +269,7 @@ class ItemApiController extends ApiController
     /**
      * @param int $itemId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     #[CORS]
@@ -282,7 +284,7 @@ class ItemApiController extends ApiController
     /**
      * @param int $itemId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      * @throws ServiceConflictException
      */
     #[CORS]

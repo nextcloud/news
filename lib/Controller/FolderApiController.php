@@ -44,10 +44,10 @@ class FolderApiController extends ApiController
     #[CORS]
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    public function index(): array
+    public function index(): JSONResponse
     {
         $folders = $this->folderService->findAllForUser($this->getUserId());
-        return ['folders' => $this->serialize($folders)];
+        return new JSONResponse(['folders' => $this->serialize($folders)]);
     }
 
 
@@ -64,7 +64,7 @@ class FolderApiController extends ApiController
         try {
             $this->folderService->purgeDeleted($this->getUserId(), time() - 600);
             $folder = $this->folderService->create($this->getUserId(), $name);
-            return ['folders' => $this->serialize($folder)];
+            return new JSONResponse(['folders' => $this->serialize($folder)]);
         } catch (ServiceValidationException $ex) {
             return $this->error($ex, Http::STATUS_UNPROCESSABLE_ENTITY);
         } catch (ServiceConflictException $ex) {
@@ -76,7 +76,7 @@ class FolderApiController extends ApiController
     /**
      * @param int|null $folderId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -93,7 +93,7 @@ class FolderApiController extends ApiController
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
@@ -101,7 +101,7 @@ class FolderApiController extends ApiController
      * @param int|null $folderId
      * @param string   $name
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -122,7 +122,7 @@ class FolderApiController extends ApiController
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 

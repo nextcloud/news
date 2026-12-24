@@ -43,10 +43,10 @@ class FolderController extends Controller
      * @psalm-return array{folders: array}
      */
     #[NoAdminRequired]
-    public function index(): array
+    public function index()
     {
         $folders = $this->folderService->findAllForUser($this->getUserId());
-        return ['folders' => $this->serialize($folders)];
+        return new JSONResponse(['folders' => $this->serialize($folders)]);
     }
 
 
@@ -54,7 +54,7 @@ class FolderController extends Controller
      * @param int|null $folderId
      * @param bool     $open
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function open(?int $folderId, bool $open)
@@ -67,7 +67,7 @@ class FolderController extends Controller
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
@@ -75,7 +75,7 @@ class FolderController extends Controller
      * @param string   $folderName
      * @param int|null $parent
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function create(string $folderName, ?int $parent = null)
@@ -83,14 +83,14 @@ class FolderController extends Controller
         $this->folderService->purgeDeleted($this->getUserId(), time() - 600);
         $folder = $this->folderService->create($this->getUserId(), $folderName, $parent);
 
-        return ['folders' => $this->serialize($folder)];
+        return new JSONResponse(['folders' => $this->serialize($folder)]);
     }
 
 
     /**
      * @param int|null $folderId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function delete(?int $folderId)
@@ -106,7 +106,7 @@ class FolderController extends Controller
             return $this->error($ex, Http::STATUS_CONFLICT);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
@@ -114,7 +114,7 @@ class FolderController extends Controller
      * @param int|null $folderId   The ID of the folder
      * @param string   $folderName The new name of the folder
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function rename(?int $folderId, string $folderName)
@@ -125,7 +125,7 @@ class FolderController extends Controller
         try {
             $folder = $this->folderService->rename($this->getUserId(), $folderId, $folderName);
 
-            return ['folders' => $this->serialize($folder)];
+            return new JSONResponse(['folders' => $this->serialize($folder)]);
         } catch (ServiceConflictException $ex) {
             return $this->error($ex, Http::STATUS_CONFLICT);
         } catch (ServiceNotFoundException $ex) {
@@ -154,7 +154,7 @@ class FolderController extends Controller
     /**
      * @param int|null $folderId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function restore(?int $folderId)
@@ -169,6 +169,6 @@ class FolderController extends Controller
             return $this->error($ex, Http::STATUS_CONFLICT);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 }

@@ -132,7 +132,7 @@ class FeedApiControllerTest extends TestCase
                 'starredCount' => 3,
                 'newestItemId' => 5
             ],
-            $response
+            $response->getData()
         );
     }
 
@@ -161,7 +161,7 @@ class FeedApiControllerTest extends TestCase
                 'feeds' => [$feeds[0]->toAPI()],
                 'starredCount' => 3,
             ],
-            $response
+            $response->getData()
         );
     }
 
@@ -223,7 +223,7 @@ class FeedApiControllerTest extends TestCase
                 'feeds' => [$feeds[0]->toAPI()],
                 'newestItemId' => 3
             ],
-            $response
+            $response->getData()
         );
     }
 
@@ -253,7 +253,7 @@ class FeedApiControllerTest extends TestCase
             [
                 'feeds' => [$feeds[0]->toAPI()]
             ],
-            $response
+            $response->getData()
         );
     }
 
@@ -387,8 +387,8 @@ class FeedApiControllerTest extends TestCase
         $this->feedService->expects($this->once())
             ->method('findAll')
             ->will($this->returnValue($feeds));
-        $response = json_encode($this->class->fromAllUsers());
-        $this->assertEquals('{"feeds":[{"id":1,"userId":"john"}]}', $response);
+        $response = $this->class->fromAllUsers();
+        $this->assertEquals(['feeds' => [['id' => 1, 'userId' => 'john']]], $response->getData());
     }
 
 
@@ -407,7 +407,7 @@ class FeedApiControllerTest extends TestCase
             ->method('fetch')
             ->with($feed);
 
-        $this->assertEquals([], $this->class->update($userId, $feedId));
+        $this->assertEquals([], $this->class->update($userId, $feedId)->getData());
     }
 
 
@@ -449,7 +449,7 @@ class FeedApiControllerTest extends TestCase
             ->method('debug')
             ->with('Could not update feed ' . $this->msg);
 
-        $this->assertEquals([], $this->class->update($userId, $feedId));
+        $this->assertEquals([], $this->class->update($userId, $feedId)->getData());
     }
 
     public function testGetFilterReturnsNotFoundForMissingFeed()
@@ -488,7 +488,7 @@ class FeedApiControllerTest extends TestCase
                     'urlKeywords' => '',
                 ],
             ],
-            $response
+            $response->getData()
         );
     }
 
@@ -530,7 +530,7 @@ class FeedApiControllerTest extends TestCase
 
         $response = $this->class->deleteFilter(5);
 
-        $this->assertEquals([], $response);
+        $this->assertEquals([], $response->getData());
     }
 
     public function testSaveFilterWithEmptyPayloadDeletesExistingFilter()
@@ -567,7 +567,7 @@ class FeedApiControllerTest extends TestCase
                     'urlKeywords' => '',
                 ],
             ],
-            $response
+            $response->getData()
         );
     }
 
