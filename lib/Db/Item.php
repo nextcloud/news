@@ -685,7 +685,7 @@ class Item extends Entity implements IAPI, \JsonSerializable
             'author' => $this->getAuthor(),
             'pubDate' => $this->getPubDate(),
             'updatedDate' => null,
-            'body' => $this->getBody(),
+            'body' => $this->getBody() ?? '',
             'enclosureMime' => $this->getEnclosureMime(),
             'enclosureLink' => $this->getEnclosureLink(),
             'mediaThumbnail' => $this->getMediaThumbnail(),
@@ -723,7 +723,7 @@ class Item extends Entity implements IAPI, \JsonSerializable
                 'mimeType' => $this->getEnclosureMime(),
                 'url' => $this->getEnclosureLink()
             ],
-            'body' => $this->getBody(),
+            'body' => $this->getBody() ?? '',
             'feedId' => $this->getFeedId(),
             'isUnread' => $this->isUnread(),
             'isStarred' => $this->isStarred(),
