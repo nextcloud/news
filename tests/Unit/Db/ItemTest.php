@@ -181,6 +181,33 @@ class ItemTest extends TestCase
     }
 
 
+    public function testToAPIWithoutBody()
+    {
+        $item = new Item();
+        $item->setId(3);
+        $item->setGuid('guid');
+        $item->setGuidHash('hash');
+        $item->setFeedId(1);
+        $item->setLastModified('1111111111234567');
+
+        $this->assertNull($item->getBody());
+        $this->assertSame('', $item->toAPI()['body']);
+    }
+
+
+    public function testToAPI2WithoutBody()
+    {
+        $item = new Item();
+        $item->setId(3);
+        $item->setPubDate(123);
+        $item->setFeedId(1);
+        $item->setLastModified('1111111111234567');
+
+        $this->assertNull($item->getBody());
+        $this->assertSame('', $item->toAPI2()['body']);
+    }
+
+
     public function testJSONSerialize()
     {
         $item = new Item();
