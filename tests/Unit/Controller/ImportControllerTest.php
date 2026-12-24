@@ -87,8 +87,8 @@ class ImportControllerTest extends TestCase
 
         $response = $this->controller->articles();
 
-        $this->assertEquals('ok', $response['status']);
-        $this->assertEquals('', $response['message']);
+        $this->assertEquals('ok', $response->getData()['status']);
+        $this->assertEquals('', $response->getData()['message']);
 
         unlink($tmpFile);
     }
@@ -110,8 +110,8 @@ class ImportControllerTest extends TestCase
 
         $response = $this->controller->articles();
 
-        $this->assertEquals('error', $response['status']);
-        $this->assertEquals('Invalid data', $response['message']);
+        $this->assertEquals('error', $response->getData()['status']);
+        $this->assertEquals('Invalid data', $response->getData()['message']);
 
         unlink($tmpFile);
     }
@@ -132,7 +132,7 @@ class ImportControllerTest extends TestCase
 
         $response = $this->controller->articles();
 
-        $this->assertEquals('error', $response['status']);
+        $this->assertEquals('error', $response->getData()['status']);
 
         unlink($tmpFile);
     }
@@ -150,6 +150,6 @@ class ImportControllerTest extends TestCase
 
         $response = $this->controller->articles();
 
-        $this->assertEquals('error', $response['status']);
+        $this->assertEquals('error', $response->getData()['status']);
     }
 }

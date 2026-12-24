@@ -47,7 +47,7 @@ class FeedController extends Controller
 
 
     #[NoAdminRequired]
-    public function index(): array
+    public function index()
     {
 
         // this method is also used to update the interface
@@ -70,7 +70,7 @@ class FeedController extends Controller
             //NO-OP
         }
 
-        return $params;
+        return new JSONResponse($params);
     }
 
 
@@ -81,7 +81,7 @@ class FeedController extends Controller
      * @param string|null $user
      * @param string|null $password
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function create(
@@ -123,7 +123,7 @@ class FeedController extends Controller
                 //NO-OP
             }
 
-            return $params;
+            return new JSONResponse($params);
         } catch (ServiceConflictException $ex) {
             return $this->error($ex, Http::STATUS_CONFLICT);
         } catch (ServiceNotFoundException $ex) {
@@ -135,7 +135,7 @@ class FeedController extends Controller
     /**
      * @param int $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function delete(int $feedId)
@@ -148,14 +148,14 @@ class FeedController extends Controller
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
     /**
      * @param int $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function update(int $feedId)
@@ -164,7 +164,7 @@ class FeedController extends Controller
             $old_feed = $this->feedService->find($this->getUserId(), $feedId);
             $feed     = $this->feedService->fetch($old_feed);
 
-            return [
+            return new JSONResponse([
                 'feeds' => [
                     // only pass unread count to not accidentally read
                     // the feed again
@@ -173,7 +173,7 @@ class FeedController extends Controller
                         'unreadCount' => $feed->getUnreadCount()
                     ]
                 ]
-            ];
+            ]);
         } catch (ServiceNotFoundException $ex) {
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
@@ -183,28 +183,28 @@ class FeedController extends Controller
     /**
      * @param int $feedId
      * @param int $highestItemId
-     * @return array
+     * @return JSONResponse
      */
     #[NoAdminRequired]
-    public function read(int $feedId, int $highestItemId): array
+    public function read(int $feedId, int $highestItemId)
     {
         $this->feedService->read($this->getUserId(), $feedId, $highestItemId);
 
-        return [
+        return new JSONResponse([
             'feeds' => [
                 [
                     'id' => $feedId,
                     'unreadCount' => 0
                 ]
             ]
-        ];
+        ]);
     }
 
 
     /**
      * @param int $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function restore(int $feedId)
@@ -217,7 +217,7 @@ class FeedController extends Controller
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
     /**
@@ -230,7 +230,7 @@ class FeedController extends Controller
      * @param string|null $title
      * @param bool        $preventUpdate
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function patch(
@@ -282,7 +282,7 @@ class FeedController extends Controller
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
     /**
@@ -290,7 +290,7 @@ class FeedController extends Controller
      *
      * @param int $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function getFilter(int $feedId)
@@ -303,17 +303,17 @@ class FeedController extends Controller
         }
 
         if ($filter === null) {
-            return [
+            return new JSONResponse([
                 'filter' => [
                     'feedId'        => $feedId,
                     'titleKeywords' => '',
                     'bodyKeywords'  => '',
                     'urlKeywords'   => '',
                 ]
-            ];
+            ]);
         }
 
-        return ['filter' => $filter->toAPI()];
+        return new JSONResponse(['filter' => $filter->toAPI()]);
     }
 
     /**
@@ -324,7 +324,7 @@ class FeedController extends Controller
      * @param string|null $bodyKeywords
      * @param string|null $urlKeywords
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function saveFilter(
@@ -362,14 +362,14 @@ class FeedController extends Controller
 
                 $this->filterService->clearAndReapplyFilter($this->getUserId(), $feedId);
 
-                return [
+                return new JSONResponse([
                     'filter' => [
                         'feedId' => $feedId,
                         'titleKeywords' => '',
                         'bodyKeywords' => '',
                         'urlKeywords' => '',
                     ]
-                ];
+                ]);
             }
 
             if ($filter->getId() === null) {
@@ -380,7 +380,7 @@ class FeedController extends Controller
 
             $this->filterService->clearAndReapplyFilter($this->getUserId(), $feedId);
 
-            return ['filter' => $filter->toAPI()];
+            return new JSONResponse(['filter' => $filter->toAPI()]);
         } catch (ServiceValidationException $ex) {
             return $this->error($ex, Http::STATUS_UNPROCESSABLE_ENTITY);
         } catch (ServiceNotFoundException $ex) {
@@ -393,7 +393,7 @@ class FeedController extends Controller
      *
      * @param int $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function deleteFilter(int $feedId)
@@ -408,7 +408,7 @@ class FeedController extends Controller
 
             $this->filterService->clearAndReapplyFilter($this->getUserId(), $feedId);
 
-            return [];
+            return new JSONResponse([]);
         } catch (ServiceNotFoundException $ex) {
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }

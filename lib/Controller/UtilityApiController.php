@@ -19,6 +19,7 @@ use OCA\News\Service\UpdaterService;
 use \OCP\IRequest;
 use \OCP\IAppConfig;
 use \OCP\IUserSession;
+use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\CORS;
@@ -42,13 +43,13 @@ class UtilityApiController extends ApiController
     #[CORS]
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    public function version(): array
+    public function version()
     {
         $version = $this->settings->getValueString(
             $this->appName,
             'installed_version'
         );
-        return ['version' => $version];
+        return new JSONResponse(['version' => $version]);
     }
 
 
@@ -69,8 +70,8 @@ class UtilityApiController extends ApiController
     #[CORS]
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    public function status(): array
+    public function status()
     {
-        return $this->statusService->getStatus();
+        return new JSONResponse($this->statusService->getStatus());
     }
 }

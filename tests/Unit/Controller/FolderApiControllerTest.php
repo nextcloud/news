@@ -89,7 +89,7 @@ class FolderApiControllerTest extends TestCase
             [
             'folders' => [$folders[0]->toAPI()]
             ],
-            $response
+            $response->getData()
         );
     }
 
@@ -114,7 +114,7 @@ class FolderApiControllerTest extends TestCase
             [
             'folders' => [$folder->toAPI()]
             ],
-            $response
+            $response->getData()
         );
     }
 

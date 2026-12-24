@@ -61,7 +61,7 @@ class ItemController extends Controller
      * @param bool   $showAll
      * @param bool   $oldestFirst
      * @param string $search
-     * @return array
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function index(
@@ -72,7 +72,7 @@ class ItemController extends Controller
         ?bool $showAll = null,
         ?bool $oldestFirst = null,
         string $search = ''
-    ): array {
+    ) {
 
         // in case this is called directly and not from the website use the
         // internal state
@@ -166,15 +166,15 @@ class ItemController extends Controller
             // this gets thrown if there are no items
             // in that case just return an empty response
         } catch (ServiceException $ex) {
-            return [
+            return new JSONResponse([
                 'items' => [],
                 'feeds' => [],
                 'newestItemId' => null,
                 'starred' => 0,
-            ];
+            ]);
         }
 
-        return $return;
+        return new JSONResponse($return);
     }
 
 
@@ -182,10 +182,10 @@ class ItemController extends Controller
      * @param int $type
      * @param int $id
      * @param int $lastModified
-     * @return array
+     * @return JSONResponse
      */
     #[NoAdminRequired]
-    public function newItems(int $type, int $id, $lastModified = 0): array
+    public function newItems(int $type, int $id, $lastModified = 0)
     {
         $showAll = $this->userConfig->getValueString(
             $this->getUserId(),
@@ -234,7 +234,7 @@ class ItemController extends Controller
             //NO-OP
         }
 
-        return $return;
+        return new JSONResponse($return);
     }
 
 
@@ -243,7 +243,7 @@ class ItemController extends Controller
      * @param string $guidHash
      * @param bool   $isStarred
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function star(int $feedId, string $guidHash, bool $isStarred)
@@ -259,7 +259,7 @@ class ItemController extends Controller
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
@@ -267,7 +267,7 @@ class ItemController extends Controller
      * @param int  $itemId
      * @param bool $isRead
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function read(int $itemId, $isRead = true)
@@ -278,20 +278,20 @@ class ItemController extends Controller
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
     /**
      * @param int $highestItemId
      *
-     * @return array
+     * @return JSONResponse
      */
     #[NoAdminRequired]
-    public function readAll(int $highestItemId): array
+    public function readAll(int $highestItemId)
     {
         $this->itemService->readAll($this->getUserId(), $highestItemId);
-        return ['feeds' => $this->feedService->findAllForUser($this->getUserId())];
+        return new JSONResponse(['feeds' => $this->feedService->findAllForUser($this->getUserId())]);
     }
 
 
@@ -330,13 +330,13 @@ class ItemController extends Controller
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
     /**
      * @param int $itemId              Item to fetch
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function fulltext(int $itemId)
@@ -352,14 +352,14 @@ class ItemController extends Controller
             return new JSONResponse([], Http::STATUS_NO_CONTENT);
         }
 
-        return [$item];
+        return new JSONResponse([$item]);
     }
 
     /**
      * @param int $itemId              Item to update
      * @param string $body             New content
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoAdminRequired]
     public function body(int $itemId, string $body)
@@ -374,6 +374,6 @@ class ItemController extends Controller
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 }

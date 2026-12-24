@@ -95,7 +95,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->index(0, 2, true, 30, 20, true);
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
 
@@ -114,7 +114,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->index(1, 2, true, 30, 20, true);
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
 
@@ -133,7 +133,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->index(3, 2, true, 30, 20, true);
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
 
@@ -152,7 +152,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->index(1, 2, false);
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
 
@@ -171,7 +171,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->index(3, 0, false);
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
 
@@ -188,7 +188,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->index(6, 0, false);
 
-        $this->assertEquals(['message' => 'Setting getRead on an already filtered list is not allowed!'], $response);
+        $this->assertEquals(['message' => 'Setting getRead on an already filtered list is not allowed!'], $response->getData());
     }
 
 
@@ -207,7 +207,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->updated(0, 2, 30);
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
 
@@ -226,7 +226,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->updated(1, 2, 30);
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
 
@@ -245,7 +245,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->updated(3, 2, 30);
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
     public function testUpdatedFeedFullTimestamp()
@@ -263,7 +263,7 @@ class ItemApiControllerTest extends TestCase
 
         $response = $this->class->updated(0, 2, '1609598359000000');
 
-        $this->assertEquals(['items' => [$item->toApi()]], $response);
+        $this->assertEquals(['items' => [$item->toApi()]], $response->getData());
     }
 
 

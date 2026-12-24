@@ -53,7 +53,7 @@ class FeedApiController extends ApiController
     #[CORS]
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    public function index(): array
+    public function index(): JSONResponse
     {
 
         $result = [
@@ -67,7 +67,7 @@ class FeedApiController extends ApiController
             // in case there are no items, ignore
         }
 
-        return $result;
+        return new JSONResponse($result);
     }
 
 
@@ -99,7 +99,7 @@ class FeedApiController extends ApiController
                 // in case there are no items, ignore
             }
 
-            return $result;
+            return new JSONResponse($result);
         } catch (ServiceConflictException $ex) {
             return $this->error($ex, Http::STATUS_CONFLICT);
         } catch (ServiceNotFoundException $ex) {
@@ -112,7 +112,7 @@ class FeedApiController extends ApiController
      * Delete a feed
      * @param int $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -125,7 +125,7 @@ class FeedApiController extends ApiController
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
@@ -148,7 +148,7 @@ class FeedApiController extends ApiController
      * @param int      $feedId
      * @param int|null $folderId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -166,7 +166,7 @@ class FeedApiController extends ApiController
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
 
@@ -175,7 +175,7 @@ class FeedApiController extends ApiController
      * @param int    $feedId
      * @param string $feedTitle
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -191,12 +191,12 @@ class FeedApiController extends ApiController
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
     #[CORS]
     #[NoCSRFRequired]
-    public function fromAllUsers(): array
+    public function fromAllUsers()
     {
         $feeds = $this->feedService->findAll();
         $result = ['feeds' => []];
@@ -208,7 +208,7 @@ class FeedApiController extends ApiController
             ];
         }
 
-        return $result;
+        return new JSONResponse($result);
     }
 
 
@@ -218,7 +218,7 @@ class FeedApiController extends ApiController
      * @param string $userId
      * @param int    $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[NoCSRFRequired]
     public function update(string $userId, int $feedId)
@@ -236,7 +236,7 @@ class FeedApiController extends ApiController
             $this->logger->debug('Could not update feed ' . $ex->getMessage());
         }
 
-        return [];
+        return new JSONResponse([]);
     }
 
     /**
@@ -244,7 +244,7 @@ class FeedApiController extends ApiController
      *
      * @param int $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -259,17 +259,17 @@ class FeedApiController extends ApiController
         }
 
         if ($filter === null) {
-            return [
+            return new JSONResponse([
                 'filter' => [
                     'feedId'        => $feedId,
                     'titleKeywords' => '',
                     'bodyKeywords'  => '',
                     'urlKeywords'   => '',
                 ]
-            ];
+            ]);
         }
 
-        return ['filter' => $filter->toAPI()];
+        return new JSONResponse(['filter' => $filter->toAPI()]);
     }
 
     /**
@@ -280,7 +280,7 @@ class FeedApiController extends ApiController
      * @param string|null $bodyKeywords
      * @param string|null $urlKeywords
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -320,14 +320,14 @@ class FeedApiController extends ApiController
 
                 $this->filterService->clearAndReapplyFilter($this->getUserId(), $feedId);
 
-                return [
+                return new JSONResponse([
                     'filter' => [
                         'feedId' => $feedId,
                         'titleKeywords' => '',
                         'bodyKeywords' => '',
                         'urlKeywords' => '',
                     ]
-                ];
+                ]);
             }
 
             if ($filter->getId() === null) {
@@ -338,7 +338,7 @@ class FeedApiController extends ApiController
 
             $this->filterService->clearAndReapplyFilter($this->getUserId(), $feedId);
 
-            return ['filter' => $filter->toAPI()];
+            return new JSONResponse(['filter' => $filter->toAPI()]);
         } catch (ServiceValidationException $ex) {
             return $this->error($ex, Http::STATUS_UNPROCESSABLE_ENTITY);
         } catch (ServiceNotFoundException $ex) {
@@ -351,7 +351,7 @@ class FeedApiController extends ApiController
      *
      * @param int $feedId
      *
-     * @return array|JSONResponse
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
@@ -368,7 +368,7 @@ class FeedApiController extends ApiController
 
             $this->filterService->clearAndReapplyFilter($this->getUserId(), $feedId);
 
-            return [];
+            return new JSONResponse([]);
         } catch (ServiceNotFoundException $ex) {
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }

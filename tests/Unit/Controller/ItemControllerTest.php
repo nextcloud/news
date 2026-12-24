@@ -248,7 +248,7 @@ class ItemControllerTest extends TestCase
             ->will($this->returnValue([$feed]));
 
         $response = $this->controller->readAll(5);
-        $this->assertEquals($expected, $response);
+        $this->assertEquals($expected, $response->getData());
     }
 
     /**
@@ -328,7 +328,7 @@ class ItemControllerTest extends TestCase
             ->will($this->returnValue($result['items']));
 
         $response = $this->controller->index(ListType::FEED, 2, 3);
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -370,7 +370,7 @@ class ItemControllerTest extends TestCase
             ->will($this->returnValue($result['items']));
 
         $response = $this->controller->index(ListType::FOLDER, 2, 3);
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -412,7 +412,7 @@ class ItemControllerTest extends TestCase
             ->will($this->returnValue($result['items']));
 
         $response = $this->controller->index(ListType::STARRED, 2, 3);
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -454,7 +454,7 @@ class ItemControllerTest extends TestCase
             ->will($this->returnValue($result['items']));
 
         $response = $this->controller->index(ListType::FEED, 2, 3, 0, null, null, 'test%20%20search%20');
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -478,7 +478,7 @@ class ItemControllerTest extends TestCase
             ->method('findAllForUser');
 
         $response = $this->controller->index(ListType::FEED, 2, 3, 10);
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -499,7 +499,7 @@ class ItemControllerTest extends TestCase
             ->will($this->throwException(new ServiceNotFoundException('')));
 
         $response = $this->controller->index(ListType::FEED, 2, 3);
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -544,7 +544,7 @@ class ItemControllerTest extends TestCase
             ->will($this->returnValue($result['items']));
 
         $response = $this->controller->newItems(ListType::FEED, 2, 3);
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -589,7 +589,7 @@ class ItemControllerTest extends TestCase
             ->will($this->returnValue($result['items']));
 
         $response = $this->controller->newItems(ListType::FOLDER, 2, 3);
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -634,7 +634,7 @@ class ItemControllerTest extends TestCase
             ->will($this->returnValue($result['items']));
 
         $response = $this->controller->newItems(ListType::UNREAD, 2, 3);
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
 
@@ -651,7 +651,7 @@ class ItemControllerTest extends TestCase
             ->will($this->throwException(new ServiceNotFoundException('')));
 
         $response = $this->controller->newItems(ListType::FEED, 2, 3);
-        $this->assertEquals([], $response);
+        $this->assertEquals([], $response->getData());
     }
 
 
@@ -664,7 +664,7 @@ class ItemControllerTest extends TestCase
             ->willReturn($item);
 
         $response = $this->controller->fulltext(10);
-        $this->assertEquals([$item], $response);
+        $this->assertEquals([$item], $response->getData());
     }
 
 
@@ -693,7 +693,7 @@ class ItemControllerTest extends TestCase
             ->willReturn($item);
 
         $response = $this->controller->body(10, 'content');
-        $this->assertEquals([], $response);
+        $this->assertEquals([], $response->getData());
     }
 
 

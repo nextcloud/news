@@ -24,6 +24,7 @@ use \OCP\IRequest;
 use \OCP\IUserSession;
 use \OCP\AppFramework\ApiController as BaseApiController;
 use OCP\AppFramework\Http\Attribute\CORS;
+use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
 
@@ -70,15 +71,15 @@ class ApiController extends BaseApiController
     /**
      * Indication of the API levels
      *
-     * @return array<string, string[]>
+     * @return JSONResponse
      */
     #[CORS]
     #[NoCSRFRequired]
     #[PublicPage]
-    public function index(): array
+    public function index(): JSONResponse
     {
-        return [
+        return new JSONResponse([
             'apiLevels' => ['v1-2', 'v1-3', 'v2']
-        ];
+        ]);
     }
 }

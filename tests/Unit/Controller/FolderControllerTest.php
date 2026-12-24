@@ -98,7 +98,7 @@ class FolderControllerTest extends TestCase
 
         $response = $this->class->index();
         $expected = ['folders' => [$return[0]->toAPI(), $return[1]->toAPI()]];
-        $this->assertEquals($expected, $response);
+        $this->assertEquals($expected, $response->getData());
     }
 
     public function testOpen()
@@ -148,7 +148,7 @@ class FolderControllerTest extends TestCase
 
         $response = $this->class->create('tech');
 
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
     public function testDelete()
@@ -210,7 +210,7 @@ class FolderControllerTest extends TestCase
 
         $response = $this->class->rename(4, 'tech');
 
-        $this->assertEquals($result, $response);
+        $this->assertEquals($result, $response->getData());
     }
 
     public function testRenameRoot()

@@ -18,6 +18,7 @@ use OCA\News\Service\OpmlService;
 use OCA\News\Service\Exceptions\ServiceValidationException;
 use \OCP\IRequest;
 use OCP\IUserSession;
+use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 
@@ -41,7 +42,7 @@ class ImportController extends Controller
 
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    public function opml(): array
+    public function opml()
     {
         $data = '';
         if (isset($this->request->getUploadedFile('file')['tmp_name'])) {
@@ -67,12 +68,12 @@ class ImportController extends Controller
             'message' => $message,
         ];
 
-        return $response;
+        return new JSONResponse($response);
     }
 
     #[NoCSRFRequired]
     #[NoAdminRequired]
-    public function articles(): array
+    public function articles()
     {
         $data = '';
         if (isset($this->request->getUploadedFile('file')['tmp_name'])) {
@@ -85,10 +86,10 @@ class ImportController extends Controller
         $message = '';
 
         if (!json_validate($data)) {
-            return [
+            return new JSONResponse([
                 'status'  => 'error',
                 'message' => 'Invalid json file.',
-            ];
+            ]);
         }
 
         try {
@@ -104,6 +105,6 @@ class ImportController extends Controller
             'message' => $message,
         ];
 
-        return $response;
+        return new JSONResponse($response);
     }
 }
