@@ -5,6 +5,12 @@ The format is mostly based on [Keep a Changelog](https://keepachangelog.com/en/1
 You can also check [on GitHub](https://github.com/nextcloud/news/releases), the release notes there are generated automatically and include every pull request.
 
 # Unreleased
+### Fixed
+- Show the button back to the article list when split mode is off, it was hidden below the navigation toggle.
+- Preserve the read/unread state of existing articles when their content fingerprint changes.
+- Return an empty string as the body of items without content in the API again, as before 30.0.0. The `null` returned since then breaks the sync of the Android app.
+- Wrap controller return values in JSONResponse to fix "returned raw data" warnings
+
 ### Added
 - Add unread-feeds and starred-articles widgets to the Nextcloud dashboard.
 - Add a mark all as read button to the header of the feed, folder and unread lists.
