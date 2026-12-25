@@ -12,9 +12,9 @@
 				class="header-button"
 				:title="t('news', 'Show read articles')"
 				:aria-label="t('news', 'Show read articles')"
-				:pressed="showAll"
-				variant="tertiary"
-				@update:pressed="setShowAll">
+				:aria-pressed="showAll"
+				:variant="showAll ? 'secondary' : 'tertiary'"
+				@click="setShowAll(!showAll)">
 				<template #icon>
 					<EyeCheckIcon :size="20" />
 				</template>

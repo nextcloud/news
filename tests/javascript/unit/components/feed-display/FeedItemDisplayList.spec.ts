@@ -391,9 +391,10 @@ describe('FeedItemDisplayList.vue', () => {
 			await wrapper.setProps({ showReadToggle: true })
 			const pressed = wrapper.vm.showAll
 			const button = wrapper.findAllComponents({ name: 'NcButton' }).find((b: any) => b.attributes('title') === 'Show read articles')
-			expect(button.props('pressed')).toBe(pressed)
+			expect(button.attributes('aria-pressed')).toBe(String(pressed))
+			expect(button.props('variant')).toBe(pressed ? 'secondary' : 'tertiary')
 
-			await button.vm.$emit('update:pressed', !pressed)
+			await button.trigger('click')
 			expect(commitStub).toBeCalledWith(MUTATIONS.RESET_ITEM_STATES)
 			expect(commitStub).toBeCalledWith('showAll', { value: !pressed })
 			expect(post).toBeCalledWith(expect.stringContaining('/news/showAll'), { configValue: pressed ? '0' : '1' })
