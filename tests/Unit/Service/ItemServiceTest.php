@@ -780,7 +780,7 @@ class ItemServiceTest extends TestCase
         $this->assertFalse($result->isUnread());
     }
 
-    public function testInsertOrUpdateUpdatesUnread()
+    public function testInsertOrUpdatePreservesReadStateInNormalMode()
     {
         $item = Item::fromParams(['id' => 1, 'feedId' => '1', 'guidHash' => 'hash', 'unread' => true]);
         $db_item = Item::fromParams(['id' => 1, 'feedId' => '1', 'guidHash' => 'hash', 'unread' => false]);
@@ -797,7 +797,7 @@ class ItemServiceTest extends TestCase
 
         $result = $this->class->insertOrUpdate($item, FEED::UPDATE_MODE_NORMAL);
 
-        $this->assertTrue($result->isUnread());
+        $this->assertFalse($result->isUnread());
     }
 
     public function testDiagnoseItemClassifiesNewItem(): void
@@ -1002,7 +1002,7 @@ class ItemServiceTest extends TestCase
 
         $this->assertSame('updated', $result['action']);
         $this->assertFalse($result['previousUnread']);
-        $this->assertTrue($result['unread']);
+        $this->assertFalse($result['unread']);
         $this->assertTrue($result['fingerprintChanged']);
         $this->assertNotSame($result['storedFingerprint'], $result['fetchedFingerprint']);
         $this->assertSame(['title'], $result['changedFields']);

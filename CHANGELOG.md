@@ -6,6 +6,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 
 # Unreleased
 ### Fixed
+- Preserve the read/unread state of existing articles when their content fingerprint changes.
 - Return an empty string as the body of items without content in the API again, as before 30.0.0. The `null` returned since then breaks the sync of the Android app.
 - Wrap controller return values in JSONResponse to fix "returned raw data" warnings
 
