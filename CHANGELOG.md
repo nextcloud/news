@@ -9,6 +9,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 - Add unread-feeds and starred-articles widgets to the Nextcloud dashboard.
 - Add a mark all as read button to the header of the feed, folder and unread lists.
 - Add a Roomy display mode with thumbnails, two line titles and excerpts.
+- Add a button to show or hide read articles to the header of the feed and folder lists.
 
 ### Changed
 

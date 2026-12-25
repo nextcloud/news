@@ -8,6 +8,18 @@
 				<NcCounterBubble v-if="listCount > 0" class="header-counter" :count="listCount" />
 			</div>
 			<NcButton
+				v-if="showReadToggle"
+				class="header-button"
+				:title="t('news', 'Show read articles')"
+				:aria-label="t('news', 'Show read articles')"
+				:pressed="showAll"
+				variant="tertiary"
+				@update:pressed="setShowAll">
+				<template #icon>
+					<BookOpenIcon :size="20" />
+				</template>
+			</NcButton>
+			<NcButton
 				v-if="showMarkRead && listCount > 0"
 				class="header-button"
 				:title="t('news', 'Mark all as read')"
@@ -65,12 +77,14 @@
 <script lang="ts">
 import type { FeedItem } from '../../types/FeedItem.ts'
 
+import { showError } from '@nextcloud/dialogs'
 import { useHotKey } from '@nextcloud/vue/composables/useHotKey'
 import { useIsMobile } from '@nextcloud/vue/composables/useIsMobile'
 import { useSwipe } from '@vueuse/core'
 import { defineComponent } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble'
+import BookOpenIcon from 'vue-material-design-icons/BookOpenVariantOutline.vue'
 import CheckAllIcon from 'vue-material-design-icons/CheckAll.vue'
 import RefreshIcon from 'vue-material-design-icons/Refresh.vue'
 import FeedItemDisplay from './FeedItemDisplay.vue'
@@ -78,6 +92,7 @@ import FeedItemRow from './FeedItemRow.vue'
 import VirtualScroll from './VirtualScroll.vue'
 import { DISPLAY_MODE, SPLIT_MODE } from '../../enums/index.ts'
 import { ACTIONS, MUTATIONS } from '../../store/index.ts'
+import { saveUserSetting } from '../../utils/userSetting.ts'
 
 export default defineComponent({
 	components: {
@@ -86,6 +101,7 @@ export default defineComponent({
 		FeedItemRow,
 		NcButton,
 		NcCounterBubble,
+		BookOpenIcon,
 		CheckAllIcon,
 		RefreshIcon,
 	},
@@ -131,6 +147,15 @@ export default defineComponent({
 			required: false,
 			default: false,
 		},
+
+		/**
+		 * Show a button in the header that shows or hides read articles
+		 */
+		showReadToggle: {
+			type: Boolean,
+			required: false,
+			default: false,
+		},
 	},
 
 	emits: {
@@ -171,6 +196,10 @@ export default defineComponent({
 
 		screenReaderMode() {
 			return this.$store.getters.displaymode === DISPLAY_MODE.SCREENREADER
+		},
+
+		showAll() {
+			return this.$store.getters.showAll
 		},
 
 		splitModeOff() {
@@ -244,6 +273,21 @@ export default defineComponent({
 			this.$store.commit(MUTATIONS.RESET_ITEM_STATES)
 			// refetch feeds
 			await this.$store.dispatch(ACTIONS.FETCH_FEEDS)
+		},
+
+		/**
+		 * show or hide read articles and remember the choice
+		 *
+		 * @param {boolean} value True to show read articles
+		 */
+		async setShowAll(value) {
+			this.$store.commit(MUTATIONS.RESET_ITEM_STATES)
+			this.$store.commit('showAll', { value })
+			try {
+				await saveUserSetting('showAll', value)
+			} catch {
+				showError(t('news', 'Unable to update news config'))
+			}
 		},
 
 		fetchMore() {

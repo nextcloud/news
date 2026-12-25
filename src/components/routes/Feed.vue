@@ -7,6 +7,7 @@
 		:listCount="feed ? feed.unreadCount : 0"
 		:fetchKey="'feed-' + feedId"
 		showMarkRead
+		showReadToggle
 		@markRead="markRead()"
 		@loadMore="fetchMore()" />
 </template>

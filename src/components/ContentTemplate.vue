@@ -13,6 +13,7 @@
 					:listName="listName"
 					:listCount="listCount"
 					:showMarkRead="showMarkRead"
+					:showReadToggle="showReadToggle"
 					:fetchKey="fetchKey"
 					role="region"
 					:aria-label="t('news', 'Article list')"
@@ -134,6 +135,15 @@ const props = defineProps({
 	 * Show a mark all as read button in the list header
 	 */
 	showMarkRead: {
+		type: Boolean,
+		required: false,
+		default: false,
+	},
+
+	/**
+	 * Show a button in the list header that shows or hides read articles
+	 */
+	showReadToggle: {
 		type: Boolean,
 		required: false,
 		default: false,

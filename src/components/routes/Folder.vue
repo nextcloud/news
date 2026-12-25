@@ -7,6 +7,7 @@
 		:listCount="folder ? unreadCount : 0"
 		:fetchKey="'folder-' + folderId"
 		showMarkRead
+		showReadToggle
 		@markRead="markRead()"
 		@loadMore="fetchMore()" />
 </template>
