@@ -16,7 +16,7 @@
 				variant="tertiary"
 				@update:pressed="setShowAll">
 				<template #icon>
-					<BookOpenIcon :size="20" />
+					<EyeCheckIcon :size="20" />
 				</template>
 			</NcButton>
 			<NcButton
@@ -84,8 +84,8 @@ import { useSwipe } from '@vueuse/core'
 import { defineComponent } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble'
-import BookOpenIcon from 'vue-material-design-icons/BookOpenVariantOutline.vue'
 import CheckAllIcon from 'vue-material-design-icons/CheckAll.vue'
+import EyeCheckIcon from 'vue-material-design-icons/EyeCheck.vue'
 import RefreshIcon from 'vue-material-design-icons/Refresh.vue'
 import FeedItemDisplay from './FeedItemDisplay.vue'
 import FeedItemRow from './FeedItemRow.vue'
@@ -101,8 +101,8 @@ export default defineComponent({
 		FeedItemRow,
 		NcButton,
 		NcCounterBubble,
-		BookOpenIcon,
 		CheckAllIcon,
+		EyeCheckIcon,
 		RefreshIcon,
 	},
 
