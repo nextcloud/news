@@ -5,18 +5,24 @@ The format is mostly based on [Keep a Changelog](https://keepachangelog.com/en/1
 You can also check [on GitHub](https://github.com/nextcloud/news/releases), the release notes there are generated automatically and include every pull request.
 
 # Unreleased
-### Fixed
-- Preserve the read/unread state of existing articles when their content fingerprint changes.
-- Return an empty string as the body of items without content in the API again, as before 30.0.0. The `null` returned since then breaks the sync of the Android app.
-- Wrap controller return values in JSONResponse to fix "returned raw data" warnings
-- Avoid exhausting PHP memory during large updated-item API syncs while preserving the complete response.
-
 ### Added
-- Add a mark all as read button to the header of the feed, folder and unread lists.
 
 ### Changed
 
+### Fixed
+
+
 # Releases
+## [30.1.0-beta.1] - 2026-12-25
+### Added
+- (Web-UI) Add a mark all as read button to the header of the feed, folder and unread lists. (#4108)
+
+### Fixed
+- Preserve the read/unread state of existing articles when their content fingerprint changes. (#4115)
+- Return an empty string as the body of items without content in the API again, as before 30.0.0. The `null` returned since then breaks the sync of the Android app. (#4113)
+- Wrap controller return values in JSONResponse to fix "returned raw data" warnings (#4114)
+- Avoid exhausting PHP memory during large updated-item API syncs while preserving the complete response. (#4034)
+
 ## [30.0.0] - 2026-12-23
 Includes all changes from 30.0.0-beta.1 and 30.0.0-beta.2 below.
 
