@@ -46,13 +46,6 @@
 		</div>
 
 		<div class="main-container" :class="{ compact: compactMode }">
-			<h1
-				class="title-container"
-				:class="{ compact: compactMode, mobile: isMobile, unread: item.unread }"
-				:dir="item.rtl && 'rtl'">
-				{{ item.title }}
-			</h1>
-
 			<div v-if="roomyMode" class="meta-container">
 				<a
 					class="external"
@@ -74,6 +67,13 @@
 				</time>
 			</div>
 
+			<h1
+				class="title-container"
+				:class="{ compact: compactMode, mobile: isMobile, unread: item.unread }"
+				:dir="item.rtl && 'rtl'">
+				{{ item.title }}
+			</h1>
+
 			<div class="intro-container" :class="{ compact: compactMode }">
 				<!-- eslint-disable vue/no-v-html -->
 				<span class="intro" v-html="item.intro" />
@@ -87,14 +87,14 @@
 			</div>
 		</div>
 
-		<div class="button-container" :class="{ roomy: roomyMode }" @click="$event.stopPropagation()">
+		<div class="button-container" @click="$event.stopPropagation()">
 			<NcActions :inline="isMobile ? 0 : 3">
 				<NcActionButton
 					:title="t('news', 'Toggle star article')"
 					@click="toggleStarred(item)">
 					{{ t('news', 'Toggle star article') }}
 					<template #icon>
-						<StarIcon :class="{ starred: item.starred }" :size="iconSize" />
+						<StarIcon :class="{ starred: item.starred }" :size="24" />
 					</template>
 				</NcActionButton>
 				<NcActionButton
@@ -103,7 +103,7 @@
 					@click="toggleKeepUnread(item)">
 					{{ t('news', 'Keep article unread') }}
 					<template #icon>
-						<EyeIcon :size="iconSize" />
+						<EyeIcon :size="24" />
 					</template>
 				</NcActionButton>
 				<NcActionButton
@@ -112,7 +112,7 @@
 					@click="toggleKeepUnread(item)">
 					{{ t('news', 'Keep article unread (auto-filtered)') }}
 					<template #icon>
-						<FilterIcon :size="iconSize" :style="{ color: 'var(--color-placeholder-dark)' }" />
+						<FilterIcon :size="24" :style="{ color: 'var(--color-placeholder-dark)' }" />
 					</template>
 				</NcActionButton>
 				<NcActionButton
@@ -121,7 +121,7 @@
 					@click="toggleKeepUnread(item)">
 					{{ t('news', 'Toggle keep current article unread') }}
 					<template #icon>
-						<EyeCheckIcon :size="iconSize" />
+						<EyeCheckIcon :size="24" />
 					</template>
 				</NcActionButton>
 				<NcActionButton
@@ -130,13 +130,13 @@
 					@click="toggleKeepUnread(item)">
 					{{ t('news', 'Remove keep article unread') }}
 					<template #icon>
-						<EyeLockIcon :size="iconSize" />
+						<EyeLockIcon :size="24" />
 					</template>
 				</NcActionButton>
 				<NcActionButton :title="t('news', 'Share within Instance')" @click="shareItem = item.id; showShareMenu = true">
 					{{ t('news', 'Share within Instance') }}
 					<template #icon>
-						<ShareVariant :size="iconSize" />
+						<ShareVariant />
 					</template>
 				</NcActionButton>
 			</NcActions>
@@ -247,10 +247,6 @@ export default defineComponent({
 
 		thumbnail() {
 			return this.thumbnails[this.thumbnailIndex]
-		},
-
-		iconSize() {
-			return this.roomyMode ? 18 : 24
 		},
 
 		verticalSplit() {
@@ -487,22 +483,30 @@ export default defineComponent({
 		color: var(--color-placeholder-dark);
 	}
 
-	/* Roomy: thumbnail, two line title, source line, two line excerpt */
+	/* Roomy: thumbnail, source line with the actions, two line title, two line excerpt */
 	.feed-item-row.roomy {
 		container-type: inline-size;
-		box-sizing: border-box;
-		align-items: flex-start;
-		gap: 16px;
-		padding: 14px 12px 14px 16px;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-rows: 24px auto auto;
+		align-content: start;
+		column-gap: 12px;
+		row-gap: 2px;
 		border-bottom: 1px solid var(--color-border);
 	}
 
+	/* The parts of the text are placed in the grid of the row */
+	.feed-item-row.roomy .main-container {
+		display: contents;
+	}
+
 	.feed-item-row.roomy .thumbnail-container {
+		grid-row: 1 / -1;
 		position: relative;
-		flex: 0 0 128px;
+		width: 128px;
 		height: 80px;
-		margin-top: 2px;
-		border-radius: var(--border-radius-large, 8px);
+		margin-top: 4px;
+		border-radius: var(--border-radius-element);
 		overflow: hidden;
 		background-color: var(--color-background-dark);
 		display: flex;
@@ -523,35 +527,13 @@ export default defineComponent({
 		opacity: 1;
 	}
 
-	.feed-item-row.roomy .thumbnail-container .favicon {
-		opacity: 0.5;
-	}
-
-	.feed-item-row.roomy .main-container {
-		display: flex;
-		flex-direction: column;
-		gap: 3px;
-	}
-
-	.feed-item-row.roomy .title-container {
-		margin: 0;
-		font-size: 16px;
-		line-height: 21px;
-		white-space: normal;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		-webkit-box-orient: vertical;
-	}
-
 	.feed-item-row.roomy .meta-container {
+		grid-area: 1 / 2;
 		display: flex;
 		align-items: center;
 		gap: 6px;
-		min-width: 0;
-		font-size: 13px;
-		line-height: 18px;
-		color: var(--color-text-maxcontrast);
+		font-size: small;
+		color: var(--color-text-lighter);
 		white-space: nowrap;
 	}
 
@@ -560,74 +542,38 @@ export default defineComponent({
 	}
 
 	.feed-item-row.roomy .meta-container .favicon {
-		width: 14px;
-		height: 14px;
+		width: 16px;
+		height: 16px;
 	}
 
 	.feed-item-row.roomy .feed-title {
 		overflow: hidden;
 		text-overflow: ellipsis;
-		min-width: 0;
 	}
 
+	.feed-item-row.roomy .button-container {
+		grid-area: 1 / 3;
+	}
+
+	.feed-item-row.roomy .title-container,
 	.feed-item-row.roomy .intro-container {
-		height: 36px;
-		line-height: 18px;
+		grid-column: 2 / -1;
+		height: auto;
+		white-space: normal;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
 		-webkit-box-orient: vertical;
 	}
 
-	.feed-item-row.roomy .intro {
-		font-size: 13px;
+	.feed-item-row.roomy .title-container {
+		margin: 0;
+		line-height: 1.35;
 	}
 
-	/* The actions float over the top right corner so the text gets the full width */
-	.feed-item-row.roomy {
-		position: relative;
-	}
-
-	.feed-item-row .button-container.roomy {
-		position: absolute;
-		top: 8px;
-		inset-inline-end: 8px;
-		padding: 2px;
-		border-radius: var(--border-radius-element, 8px);
-		background-color: var(--color-main-background);
-		box-shadow: 0 0 6px var(--color-box-shadow);
-	}
-
-	@media (hover: hover) {
-		.feed-item-row .button-container.roomy {
-			opacity: 0;
-			transition: opacity 0.1s ease-in-out;
-		}
-
-		.feed-item-row.roomy:hover .button-container.roomy,
-		.feed-item-row.roomy:focus-within .button-container.roomy {
-			opacity: 1;
-		}
-	}
-
-	.feed-item-row .button-container.roomy .button-vue,
-	.feed-item-row .button-container.roomy .button-vue .button-vue__wrapper {
-		width: 28px !important;
-		min-width: 28px;
-		min-height: 28px;
-		height: 28px;
-	}
-
-	.feed-item-row .button-container.roomy .material-design-icon {
-		width: 18px !important;
-		min-width: 18px;
-		min-height: 18px;
-		height: 18px;
-	}
-
-	@container (max-width: 480px) {
+	@container (max-width: 499px) {
 		.feed-item-row.roomy .thumbnail-container {
-			flex-basis: 72px;
+			width: 72px;
 			height: 72px;
 		}
 	}

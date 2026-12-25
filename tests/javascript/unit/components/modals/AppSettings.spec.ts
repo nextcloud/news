@@ -46,6 +46,12 @@ describe('AppSettingsDialog.vue', () => {
 		})
 	})
 
+	it('explains which thumbnails are loaded only in roomy display mode', () => {
+		const description = (displaymode: string) => AppSettingsDialog.computed.displaymodeDescription.call({ displaymode })
+		expect(description(DISPLAY_MODE.ROOMY)).toContain('Media section')
+		expect(description(DISPLAY_MODE.DEFAULT)).toBeUndefined()
+	})
+
 	describe('updates settings via v-model when user click on a switch', () => {
 		it('enable preventReadOnScroll', async () => {
 			vi.spyOn(axios, 'post').mockResolvedValue({ data: { ocs: { meta: { status: 'ok' } } } })

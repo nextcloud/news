@@ -66,7 +66,8 @@
 		<NcAppSettingsSection id="settings-display" :name="t('news', 'Appearance')">
 			<NcRadioGroup
 				v-model="displaymode"
-				:label="t('news', 'Display mode')">
+				:label="t('news', 'Display mode')"
+				:description="displaymodeDescription">
 				<NcRadioGroupButton
 					v-for="displayMode in displayModeOptions"
 					:key="displayMode.id"
@@ -357,6 +358,12 @@ export default defineComponent({
 			set(newValue) {
 				this.saveSetting('displaymode', newValue)
 			},
+		},
+
+		displaymodeDescription() {
+			return this.displaymode === DISPLAY_MODE.ROOMY
+				? t('news', 'Thumbnails are only loaded for the media types set to "Always" in the Media section.')
+				: undefined
 		},
 
 		splitmode: {
