@@ -213,14 +213,7 @@ class ItemServiceV2 extends Service
 
         $previousUnread = $storedItem->isUnread();
         $fetchedUnread = $item->isUnread();
-        if ($updateMode === FEED::UPDATE_MODE_SILENT) {
-            $item->setUnread($previousUnread);
-        }
-        if ($maxUnreadAge > 0 && !$storedItem->isStarred() && !$storedItem->isFiltered()
-            && $this->isOlderThanUnreadAge($item, $maxUnreadAge)
-        ) {
-            $item->setUnread(false);
-        }
+        $item->setUnread($previousUnread);
 
         $item->setStarred($storedItem->isStarred())
              ->setId($storedItem->getId());
@@ -231,14 +224,13 @@ class ItemServiceV2 extends Service
         $storedFingerprint = $storedItem->getFingerprint();
         $fetchedFingerprint = $item->getFingerprint();
         $fingerprintChanged = $storedFingerprint !== $fetchedFingerprint;
-        $unread = $item->isUnread();
+        $unread = $previousUnread;
+        if ($maxUnreadAge > 0 && !$storedItem->isStarred() && !$storedItem->isFiltered()
+            && $this->isOlderThanUnreadAge($storedItem, $maxUnreadAge)
+        ) {
+            $unread = false;
+        }
         if (!$fingerprintChanged) {
-            $unread = $previousUnread;
-            if ($maxUnreadAge > 0 && !$storedItem->isStarred() && !$storedItem->isFiltered()
-                && $this->isOlderThanUnreadAge($storedItem, $maxUnreadAge)
-            ) {
-                $unread = false;
-            }
             if ($storedItem->getAuthor() !== $item->getAuthor()) {
                 $storedItem->setAuthor($item->getAuthor());
                 $storedItem->generateSearchIndex();
