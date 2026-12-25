@@ -54,9 +54,9 @@
     "@nextcloud/vue": "^9.15.0",
     "@vueuse/core": "^15.1.0",
     "lodash": "^4.17.23",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-material-design-icons": "^5.4.0",
-    "vue-router": "^5.7.2",
+    "vue-router": "^5.7.5",
     "vuex": "^4.1.0"
   },
   "browserslist": [
