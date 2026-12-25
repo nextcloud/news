@@ -42,6 +42,12 @@ describe('itemThumbnails', () => {
 		expect(itemThumbnails({ enclosureLink: 'https://example.com/e.mp3', enclosureMime: 'audio/mpeg', body } as any, always)).toEqual(['https://example.com/body.jpg'])
 	})
 
+	it('follows the enclosure image setting for enclosures', () => {
+		const item = { mediaThumbnail: 'https://example.com/t.jpg', enclosureLink: 'https://example.com/e.jpg', enclosureMime: 'image/jpeg' } as any
+		expect(itemThumbnails(item, { ...always, [MEDIA_TYPE.IMAGES]: SHOW_MEDIA.NEVER })).toEqual(['https://example.com/t.jpg'])
+		expect(itemThumbnails(item, { ...always, [MEDIA_TYPE.THUMBNAILS]: SHOW_MEDIA.NEVER })).toEqual(['https://example.com/e.jpg'])
+	})
+
 	it('only uses sources set to always', () => {
 		const item = { mediaThumbnail: 'https://example.com/t.jpg', body } as any
 		expect(itemThumbnails(item, { ...always, [MEDIA_TYPE.THUMBNAILS]: SHOW_MEDIA.ASK })).toEqual(['https://example.com/body.jpg'])

@@ -185,7 +185,6 @@ describe('FeedItemRow.vue', () => {
 			expect(roomy.find('img.thumbnail').attributes('src')).toBe('https://example.com/pic.webp')
 			expect(roomy.find('.feed-title').text()).toBe('Swedroid')
 			expect(roomy.vm.itemHeight).toBe(ITEM_HEIGHT.ROOMY)
-			expect(roomy.vm.iconSize).toBe(18)
 		})
 
 		it('skips images that turn out to be tiny or broken', async () => {

@@ -59,6 +59,8 @@ export function itemThumbnails(item: FeedItem, mediaOptions: MediaOptions): stri
 		if (item.mediaThumbnail) {
 			urls.push(item.mediaThumbnail)
 		}
+	}
+	if (mediaOptions[MEDIA_TYPE.IMAGES] === SHOW_MEDIA.ALWAYS) {
 		if (item.enclosureLink && item.enclosureMime?.startsWith('image/')) {
 			urls.push(item.enclosureLink)
 		}
