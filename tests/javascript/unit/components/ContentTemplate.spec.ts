@@ -260,6 +260,22 @@ describe('ContentTemplate.vue', () => {
 		})
 	})
 
+	it('goes back to the list when the layout changes', async () => {
+		wrapper = shallowMount(ContentTemplate, {
+			props: { items: [mockItem1], fetchKey: 'unread' },
+			global: { plugins: [store] },
+		})
+		wrapper.vm.itemListElement = { getScrollTop: () => 900, setScrollTop: vi.fn(), scrollToItem: vi.fn() }
+		wrapper.vm.showDetails = true
+		const before = store.state.app.splitmode
+		store.state.app.splitmode = before === SPLIT_MODE.OFF ? SPLIT_MODE.VERTICAL : SPLIT_MODE.OFF
+		await nextTick()
+
+		expect(wrapper.vm.showDetails).toBe(false)
+		store.state.app.splitmode = before
+		wrapper.unmount()
+	})
+
 	describe('displayMode watcher', () => {
 		beforeEach(() => {
 			wrapper = shallowMount(ContentTemplate, {
