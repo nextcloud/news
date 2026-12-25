@@ -483,13 +483,12 @@ export default defineComponent({
 		color: var(--color-placeholder-dark);
 	}
 
-	/* Roomy: thumbnail, source line with the actions, two line title, two line excerpt */
+	/* Roomy: thumbnail, source line with the actions, title and excerpt filling the row */
 	.feed-item-row.roomy {
 		container-type: inline-size;
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
-		grid-template-rows: 24px auto auto;
-		align-content: start;
+		grid-template-rows: 24px auto minmax(0, 1fr);
 		column-gap: 12px;
 		row-gap: 2px;
 		border-bottom: 1px solid var(--color-border);
@@ -503,9 +502,7 @@ export default defineComponent({
 	.feed-item-row.roomy .thumbnail-container {
 		grid-row: 1 / -1;
 		position: relative;
-		width: 128px;
-		height: 80px;
-		margin-top: 4px;
+		width: 150px;
 		border-radius: var(--border-radius-element);
 		overflow: hidden;
 		background-color: var(--color-background-dark);
@@ -558,7 +555,11 @@ export default defineComponent({
 	.feed-item-row.roomy .title-container,
 	.feed-item-row.roomy .intro-container {
 		grid-column: 2 / -1;
-		height: auto;
+	}
+
+	.feed-item-row.roomy .title-container,
+	.feed-item-row.roomy .intro {
+		overflow: hidden;
 		white-space: normal;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
@@ -571,10 +572,28 @@ export default defineComponent({
 		line-height: 1.35;
 	}
 
+	/* The excerpt gets the height the title leaves, so its lines depend on that */
+	.feed-item-row.roomy .intro-container {
+		container: roomy-intro / size;
+		height: auto;
+	}
+
+	.feed-item-row.roomy .intro {
+		line-height: 1.4;
+	}
+
+	@container roomy-intro (min-height: 56px) {
+		.feed-item-row.roomy .intro {
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+		}
+	}
+
 	@container (max-width: 499px) {
 		.feed-item-row.roomy .thumbnail-container {
 			width: 72px;
 			height: 72px;
+			margin-top: 4px;
 		}
 	}
 
