@@ -243,7 +243,7 @@
 
 import axios from '@nextcloud/axios'
 import { showError, showSuccess } from '@nextcloud/dialogs'
-import { generateOcsUrl, generateUrl } from '@nextcloud/router'
+import { generateUrl } from '@nextcloud/router'
 import { defineComponent } from 'vue'
 import NcAppSettingsDialog from '@nextcloud/vue/components/NcAppSettingsDialog'
 import NcAppSettingsSection from '@nextcloud/vue/components/NcAppSettingsSection'
@@ -263,6 +263,7 @@ import DownloadIcon from 'vue-material-design-icons/Download.vue'
 import UploadIcon from 'vue-material-design-icons/Upload.vue'
 import { DISPLAY_MODE, MEDIA_TYPE, SHOW_MEDIA, SPLIT_MODE } from '../../enums/index.ts'
 import { ACTIONS, MUTATIONS } from '../../store/index.ts'
+import { saveUserSetting } from '../../utils/userSetting.ts'
 
 export default defineComponent({
 	name: 'AppSettingsDialog',
@@ -493,20 +494,8 @@ export default defineComponent({
 	methods: {
 		async saveSetting(key, value) {
 			this.$store.commit(key, { value })
-			const url = generateOcsUrl(
-				'/apps/provisioning_api/api/v1/config/users/{appId}/{key}',
-				{
-					appId: 'news',
-					key,
-				},
-			)
-			if (typeof value === 'boolean') {
-				value = value ? '1' : '0'
-			}
 			try {
-				const { data } = await axios.post(url, {
-					configValue: value,
-				})
+				const { data } = await saveUserSetting(key, value)
 				this.handleResponse({
 					status: data.ocs?.meta?.status,
 				})

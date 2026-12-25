@@ -1,5 +1,6 @@
 import type { Store } from 'vuex'
 
+import axios from '@nextcloud/axios'
 import { mount, shallowMount } from '@vue/test-utils'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
@@ -375,6 +376,27 @@ describe('FeedItemDisplayList.vue', () => {
 		it('is hidden when nothing is unread', async () => {
 			await wrapper.setProps({ showMarkRead: true, listCount: 0 })
 			expect(markAllButton(wrapper).exists()).toBe(false)
+		})
+	})
+
+	describe('show read articles button', () => {
+		const readButton = (w: any) => w.find('[title="Show read articles"]')
+
+		it('is hidden unless the view asks for it', () => {
+			expect(readButton(wrapper).exists()).toBe(false)
+		})
+
+		it('switches the setting, reloads the list and saves the choice', async () => {
+			const post = vi.spyOn(axios, 'post').mockResolvedValue({})
+			await wrapper.setProps({ showReadToggle: true })
+			const pressed = wrapper.vm.showAll
+			const button = wrapper.findAllComponents({ name: 'NcButton' }).find((b: any) => b.attributes('title') === 'Show read articles')
+			expect(button.props('pressed')).toBe(pressed)
+
+			await button.vm.$emit('update:pressed', !pressed)
+			expect(commitStub).toBeCalledWith(MUTATIONS.RESET_ITEM_STATES)
+			expect(commitStub).toBeCalledWith('showAll', { value: !pressed })
+			expect(post).toBeCalledWith(expect.stringContaining('/news/showAll'), { configValue: pressed ? '0' : '1' })
 		})
 	})
 
