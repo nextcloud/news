@@ -25,7 +25,7 @@ export enum SPLIT_MODE {
 export enum ITEM_HEIGHT {
 	DEFAULT = '111',
 	COMPACT = '44',
-	ROOMY = '132',
+	ROOMY = '148',
 }
 
 export enum SHOW_MEDIA {
