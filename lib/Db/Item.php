@@ -697,6 +697,7 @@ class Item extends Entity implements IAPI, \JsonSerializable
             'lastModified' => $this->cropApiLastModified(),
             'rtl' => $this->getRtl(),
             'fingerprint' => $this->getFingerprint(),
+            'categories' => $this->getCategories(),
             'contentHash' => $this->getContentHash()
         ];
     }
