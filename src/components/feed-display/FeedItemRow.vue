@@ -46,9 +46,16 @@
 		</div>
 
 		<div class="main-container" :class="{ compact: compactMode }">
+			<h1
+				class="title-container"
+				:class="{ compact: compactMode, mobile: isMobile, unread: item.unread }"
+				:dir="item.rtl && 'rtl'">
+				{{ item.title }}
+			</h1>
+
 			<div v-if="roomyMode" class="meta-container">
 				<a
-					class="external"
+					class="external feed-title"
 					target="_blank"
 					rel="noreferrer"
 					:href="item.url"
@@ -56,23 +63,13 @@
 					:aria-label="`${t('news', 'Open website')} ${item.url}`"
 					@click.middle="markRead(item); $event.stopPropagation();"
 					@click="markRead(item); $event.stopPropagation();">
-					<span
-						class="favicon"
-						:style="{ backgroundImage: 'url(' + feedIcon + ')' }" />
+					{{ getFeed(item.feedId).title }}
 				</a>
-				<span class="feed-title">{{ getFeed(item.feedId).title }}</span>
-				<span aria-hidden="true">·</span>
+				<span aria-hidden="true">/</span>
 				<time class="date" :title="formatDate(item.pubDate)" :datetime="formatDateISO(item.pubDate)">
 					{{ formatDateRelative(item.pubDate) }}
 				</time>
 			</div>
-
-			<h1
-				class="title-container"
-				:class="{ compact: compactMode, mobile: isMobile, unread: item.unread }"
-				:dir="item.rtl && 'rtl'">
-				{{ item.title }}
-			</h1>
 
 			<div class="intro-container" :class="{ compact: compactMode }">
 				<!-- eslint-disable vue/no-v-html -->
@@ -87,7 +84,7 @@
 			</div>
 		</div>
 
-		<div class="button-container" @click="$event.stopPropagation()">
+		<div class="button-container" :class="{ marked: item.starred || item.keepUnread }" @click="$event.stopPropagation()">
 			<NcActions :inline="isMobile ? 0 : 3">
 				<NcActionButton
 					:title="t('news', 'Toggle star article')"
@@ -483,15 +480,15 @@ export default defineComponent({
 		color: var(--color-placeholder-dark);
 	}
 
-	/* Roomy: thumbnail, source line with the actions, title and excerpt filling the row */
+	/* Roomy: thumbnail, then title, source line and excerpt, in a column of readable width */
 	.feed-item-row.roomy {
 		container-type: inline-size;
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
-		grid-template-rows: 24px auto minmax(0, 1fr);
-		column-gap: 12px;
+		grid-template-rows: auto auto minmax(0, 1fr);
+		column-gap: 16px;
 		row-gap: 2px;
-		border-bottom: 1px solid var(--color-border);
+		padding: 16px max(12px, (100% - 760px) / 2);
 	}
 
 	/* The parts of the text are placed in the grid of the row */
@@ -502,7 +499,9 @@ export default defineComponent({
 	.feed-item-row.roomy .thumbnail-container {
 		grid-row: 1 / -1;
 		position: relative;
-		width: 150px;
+		width: 136px;
+		height: 82px;
+		margin-top: 2px;
 		border-radius: var(--border-radius-element);
 		overflow: hidden;
 		background-color: var(--color-background-dark);
@@ -524,39 +523,6 @@ export default defineComponent({
 		opacity: 1;
 	}
 
-	.feed-item-row.roomy .meta-container {
-		grid-area: 1 / 2;
-		display: flex;
-		align-items: center;
-		gap: 6px;
-		font-size: small;
-		color: var(--color-text-lighter);
-		white-space: nowrap;
-	}
-
-	.feed-item-row.roomy .meta-container a.external {
-		line-height: 0;
-	}
-
-	.feed-item-row.roomy .meta-container .favicon {
-		width: 16px;
-		height: 16px;
-	}
-
-	.feed-item-row.roomy .feed-title {
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.feed-item-row.roomy .button-container {
-		grid-area: 1 / 3;
-	}
-
-	.feed-item-row.roomy .title-container,
-	.feed-item-row.roomy .intro-container {
-		grid-column: 2 / -1;
-	}
-
 	.feed-item-row.roomy .title-container,
 	.feed-item-row.roomy .intro {
 		overflow: hidden;
@@ -568,12 +534,36 @@ export default defineComponent({
 	}
 
 	.feed-item-row.roomy .title-container {
+		grid-area: 1 / 2;
 		margin: 0;
-		line-height: 1.35;
+		font-size: 16px;
+		line-height: 1.3;
+	}
+
+	.feed-item-row.roomy .meta-container {
+		grid-area: 2 / 2 / auto / -1;
+		display: flex;
+		gap: 4px;
+		font-size: small;
+		color: var(--color-text-maxcontrast);
+		white-space: nowrap;
+	}
+
+	.feed-item-row.roomy .feed-title {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		margin: 0;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.feed-item-row.roomy .feed-title:hover {
+		text-decoration: underline;
 	}
 
 	/* The excerpt gets the height the title leaves, so its lines depend on that */
 	.feed-item-row.roomy .intro-container {
+		grid-area: 3 / 2 / auto / -1;
 		container: roomy-intro / size;
 		height: auto;
 	}
@@ -589,15 +579,49 @@ export default defineComponent({
 		}
 	}
 
-	@container (max-width: 499px) {
+	/* The actions have their own place next to the title, so they never cover it */
+	.feed-item-row.roomy .button-container {
+		grid-area: 1 / 3;
+		align-self: start;
+	}
+
+	@media (hover: hover) {
+		.feed-item-row.roomy .button-container:not(.marked) {
+			opacity: 0;
+		}
+
+		.feed-item-row.roomy:is(:hover, :focus-visible, :has(:focus-visible)) .button-container {
+			opacity: 1;
+		}
+	}
+
+	/* Narrow lists: the title gets the full width and the actions go to the source line */
+	@container (max-width: 599px) {
 		.feed-item-row.roomy .thumbnail-container {
-			width: 72px;
+			width: 96px;
 			height: 72px;
-			margin-top: 4px;
+		}
+
+		.feed-item-row.roomy .title-container {
+			grid-column: 2 / -1;
+		}
+
+		.feed-item-row.roomy .meta-container {
+			grid-column: 2;
+		}
+
+		.feed-item-row.roomy .button-container {
+			grid-row: 2;
+			height: 20px;
+			align-items: center;
 		}
 	}
 
 	.active, .active:hover {
 		background-color: var(--color-background-darker);
+	}
+
+	.feed-item-row.roomy.active {
+		background-color: var(--color-background-hover);
 	}
 </style>
