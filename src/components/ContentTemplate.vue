@@ -359,6 +359,17 @@ watch(displayMode, (newDisplayMode) => {
 	browserStorage.removeItem('news.show-details')
 })
 
+/*
+ * The list is mounted again in the new layout, so go back to
+ * the list and to the position it had before
+ */
+watch(layout, () => {
+	const scrollTop = itemListElement.value?.getScrollTop()
+	showDetails.value = false
+	browserStorage.removeItem('news.show-details')
+	nextTick(() => itemListElement.value?.setScrollTop(scrollTop ?? 0))
+})
+
 onBeforeMount(() => {
 	store.commit(MUTATIONS.SET_SELECTED_ITEM, { id: undefined })
 })

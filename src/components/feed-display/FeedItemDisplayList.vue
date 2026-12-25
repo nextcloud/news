@@ -40,6 +40,18 @@
 					<RefreshIcon :size="20" />
 				</template>
 			</NcButton>
+			<NcButton
+				v-if="!isMobile && !screenReaderMode"
+				class="header-button"
+				:title="splitModeOff ? t('news', 'Open article pane') : t('news', 'Close article pane')"
+				:aria-label="splitModeOff ? t('news', 'Open article pane') : t('news', 'Close article pane')"
+				variant="tertiary"
+				@click="toggleArticlePane">
+				<template #icon>
+					<DockBottomIcon v-if="paneSplitMode === SPLIT_MODE.HORIZONTAL" :size="20" />
+					<DockRightIcon v-else :size="20" />
+				</template>
+			</NcButton>
 		</div>
 		<div class="feed-item-display-container">
 			<VirtualScroll
@@ -77,6 +89,7 @@
 <script lang="ts">
 import type { FeedItem } from '../../types/FeedItem.ts'
 
+import { getBuilder } from '@nextcloud/browser-storage'
 import { showError } from '@nextcloud/dialogs'
 import { useHotKey } from '@nextcloud/vue/composables/useHotKey'
 import { useIsMobile } from '@nextcloud/vue/composables/useIsMobile'
@@ -85,6 +98,8 @@ import { defineComponent } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble'
 import CheckAllIcon from 'vue-material-design-icons/CheckAll.vue'
+import DockBottomIcon from 'vue-material-design-icons/DockBottom.vue'
+import DockRightIcon from 'vue-material-design-icons/DockRight.vue'
 import EyeCheckIcon from 'vue-material-design-icons/EyeCheck.vue'
 import RefreshIcon from 'vue-material-design-icons/Refresh.vue'
 import FeedItemDisplay from './FeedItemDisplay.vue'
@@ -94,6 +109,8 @@ import { DISPLAY_MODE, SPLIT_MODE } from '../../enums/index.ts'
 import { ACTIONS, MUTATIONS } from '../../store/index.ts'
 import { saveUserSetting } from '../../utils/userSetting.ts'
 
+const browserStorage = getBuilder('nextcloud-news').persist().build()
+
 export default defineComponent({
 	components: {
 		VirtualScroll,
@@ -102,6 +119,8 @@ export default defineComponent({
 		NcButton,
 		NcCounterBubble,
 		CheckAllIcon,
+		DockBottomIcon,
+		DockRightIcon,
 		EyeCheckIcon,
 		RefreshIcon,
 	},
@@ -174,6 +193,7 @@ export default defineComponent({
 		return {
 			selectedItem: undefined as FeedItem | undefined,
 			swiping: {},
+			SPLIT_MODE,
 		}
 	},
 
@@ -204,6 +224,16 @@ export default defineComponent({
 
 		splitModeOff() {
 			return this.$store.getters.splitmode === SPLIT_MODE.OFF
+		},
+
+		// the split mode in use, or the one to go back to while the pane is closed
+		paneSplitMode() {
+			if (!this.splitModeOff) {
+				return this.$store.getters.splitmode
+			}
+			return browserStorage.getItem('news.pane-split-mode') === SPLIT_MODE.HORIZONTAL
+				? SPLIT_MODE.HORIZONTAL
+				: SPLIT_MODE.VERTICAL
 		},
 	},
 
@@ -282,12 +312,7 @@ export default defineComponent({
 		 */
 		async setShowAll(value) {
 			this.$store.commit(MUTATIONS.RESET_ITEM_STATES)
-			this.$store.commit('showAll', { value })
-			try {
-				await saveUserSetting('showAll', value)
-			} catch {
-				showError(t('news', 'Unable to update news config'))
-			}
+			await this.changeSetting('showAll', value)
 		},
 
 		fetchMore() {
@@ -300,6 +325,34 @@ export default defineComponent({
 
 		showDetails() {
 			this.$emit('showDetails')
+		},
+
+		getScrollTop(): number {
+			return this.$refs.virtualScroll.scrollTop
+		},
+
+		setScrollTop(scrollTop: number) {
+			this.$refs.virtualScroll.scrollTop = scrollTop
+		},
+
+		/**
+		 * close the article pane, or open it where it was before
+		 */
+		async toggleArticlePane() {
+			const splitMode = this.paneSplitMode
+			if (!this.splitModeOff) {
+				browserStorage.setItem('news.pane-split-mode', splitMode)
+			}
+			await this.changeSetting('splitmode', this.splitModeOff ? splitMode : SPLIT_MODE.OFF)
+		},
+
+		async changeSetting(key, value) {
+			this.$store.commit(key, { value })
+			try {
+				await saveUserSetting(key, value)
+			} catch {
+				showError(t('news', 'Unable to update news config'))
+			}
 		},
 
 		scrollToItem(currentIndex) {
