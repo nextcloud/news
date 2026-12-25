@@ -208,7 +208,7 @@ class PageControllerTest extends TestCase
 
         $out = $this->controller->explore('en');
 
-        $this->assertEquals($in, $out);
+        $this->assertEquals($in, $out->getData());
     }
 
     public function testExploreError()

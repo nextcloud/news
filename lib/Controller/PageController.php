@@ -23,6 +23,7 @@ use OCP\IURLGenerator;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\ContentSecurityPolicy;
+use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
@@ -149,7 +150,7 @@ class PageController extends Controller
     /**
      * @param string $lang
      *
-     * @return Http\JSONResponse|array
+     * @return Http\JSONResponse
      */
     #[NoAdminRequired]
     public function explore(string $lang)
@@ -168,7 +169,7 @@ class PageController extends Controller
         );
 
         try {
-            return $this->recommendedSites->forLanguage($lang);
+            return new JSONResponse($this->recommendedSites->forLanguage($lang));
         } catch (RecommendedSiteNotFoundException $ex) {
             return $this->error($ex, Http::STATUS_NOT_FOUND);
         }
