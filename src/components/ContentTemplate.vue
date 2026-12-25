@@ -408,4 +408,9 @@ onUpdated(() => {
 	height: 100%;
 	overflow-y: scroll;
 }
+
+/* Without split the button back to the list would be hidden below the navigation toggle */
+:deep(.app-details-toggle:not(.app-details-toggle--mobile)) {
+	margin-inline-start: calc(var(--default-clickable-area) + 3 * var(--default-grid-baseline));
+}
 </style>
