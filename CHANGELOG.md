@@ -6,7 +6,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 
 # Unreleased
 ### Added
-- Return the `categories` of an item in the API v1-2 and v1-3
+- Return the `categories` of an item in the API v1-2 and v1-3 (#4120)
 
 ### Changed
 
