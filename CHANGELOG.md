@@ -10,6 +10,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 ### Added
 - Add initial Nextcloud activity events for adding, deleting and moving feeds.
 - Add copy article link option to share menu.
+- Open the website of an article in a new tab with a middle click or Ctrl and click anywhere on its row in the list.
 
 ### Changed
 
