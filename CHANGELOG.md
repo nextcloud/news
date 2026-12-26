@@ -13,6 +13,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 ### Changed
 
 ### Fixed
+- Show the icons of the dashboard widgets when the app is not installed in the `apps` folder.
 
 # Releases
 ## [30.1.0.beta.2] - 2026-12-26

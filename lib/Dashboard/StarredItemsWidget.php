@@ -60,7 +60,9 @@ class StarredItemsWidget implements
 
     public function getIconUrl(): string
     {
-        return $this->urlGenerator->getAbsoluteURL('/apps/news/img/app-dark.svg');
+        return $this->urlGenerator->getAbsoluteURL(
+            $this->urlGenerator->imagePath('news', 'app-dark.svg')
+        );
     }
 
     public function getUrl(): ?string
