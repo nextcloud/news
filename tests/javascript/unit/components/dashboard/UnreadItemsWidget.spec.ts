@@ -1,36 +1,61 @@
 import axios from '@nextcloud/axios'
-import { flushPromises, shallowMount } from '@vue/test-utils'
+import { flushPromises, mount, shallowMount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import UnreadItemsWidget, { WIDGET_ID } from '../../../../../src/components/dashboard/UnreadItemsWidget.vue'
+import UnreadItemsWidget from '../../../../../src/components/dashboard/UnreadItemsWidget.vue'
 
 describe('UnreadItemsWidget.vue', () => {
 	'use strict'
 
-	const items = [
-		{ title: 'Newest', subtitle: 'Swedroid · 1 hour ago', link: '/apps/news/item/12', iconUrl: '/apps/news/favicon/abc', sinceId: '12' },
-		{ title: 'Older', subtitle: 'SweClockers · 2 hours ago', link: '/apps/news/item/11', iconUrl: '', sinceId: '11' },
+	const rows = [
+		{ id: 12, title: 'Newest', url: 'https://example.com/newest', urlHash: 'abc' },
+		{ id: 11, title: '', url: '', urlHash: 'def' },
 	]
 
 	beforeEach(() => {
 		vi.useFakeTimers()
 		axios.get.mockReset()
-		axios.get.mockResolvedValue({ data: { ocs: { data: { [WIDGET_ID]: items } } } })
+		axios.get.mockResolvedValue({ data: rows })
 	})
 
 	afterEach(() => {
 		vi.useRealTimers()
 	})
 
-	it('loads the widget items from the dashboard api', async () => {
+	it('loads the newest unread articles', async () => {
 		const wrapper = shallowMount(UnreadItemsWidget)
 		await flushPromises()
 
-		expect(axios.get).toHaveBeenCalledWith(
-			expect.stringContaining('apps/dashboard/api/v1/widget-items'),
-			{ params: { widgets: [WIDGET_ID], limit: 7 } },
-		)
-		expect(wrapper.vm.items).toEqual(items)
+		expect(axios.get).toHaveBeenCalledWith(expect.stringContaining('/apps/news/dashboard/unread'))
 		expect(wrapper.vm.loading).toBe(false)
+		const [newest, untitled] = wrapper.vm.items
+		expect(newest).toMatchObject({ id: 12, title: 'Newest', url: 'https://example.com/newest', read: false })
+		expect(newest.link).toContain('/apps/news/item/')
+		expect(newest.iconUrl).toContain('/apps/news/favicon/abc')
+		expect(untitled.title).toBe('Untitled article')
+		expect(untitled.url).toBe(untitled.link)
+	})
+
+	it('leaves middle click and ctrl and click to the browser and marks the article as read', async () => {
+		const post = vi.spyOn(axios, 'post').mockResolvedValue({})
+		const wrapper = mount(UnreadItemsWidget, { global: { mocks: { t: (app: string, text: string) => text } } })
+		await flushPromises()
+		const links = wrapper.findAll('.news-widget-item')
+		expect(links[0].attributes('href')).toBe('https://example.com/newest')
+
+		await links[0].trigger('mouseup', { button: 1 })
+		expect(post).toHaveBeenLastCalledWith(expect.stringContaining('/apps/news/items/12/read'), { isRead: true })
+		expect(links[0].classes()).toContain('read')
+
+		const event = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true })
+		// jsdom cannot open tabs, so stop the event after the widget has seen it
+		let prevented
+		wrapper.element.addEventListener('click', (e: Event) => {
+			prevented = e.defaultPrevented
+			e.preventDefault()
+		})
+		links[1].element.dispatchEvent(event)
+		expect(prevented).toBe(false)
+		expect(post).toHaveBeenLastCalledWith(expect.stringContaining('/apps/news/items/11/read'), { isRead: true })
 	})
 
 	it('shows no items when loading fails', async () => {

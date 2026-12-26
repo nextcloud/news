@@ -55,6 +55,7 @@ return ['routes' => [
 
 // items
 ['name' => 'item#index', 'url' => '/items', 'verb' => 'GET'],
+['name' => 'dashboard#unread', 'url' => '/dashboard/unread', 'verb' => 'GET'],
 ['name' => 'item#body', 'url' => '/items/{itemId}/body', 'verb' => 'POST'],
 ['name' => 'item#fulltext', 'url' => '/items/{itemId}/fulltext', 'verb' => 'GET'],
 ['name' => 'item#new_items', 'url' => '/items/new', 'verb' => 'GET'],

@@ -6,9 +6,16 @@
 		:showMoreLabel="t('news', 'Show all unread articles')"
 		:emptyContentMessage="t('news', 'No unread articles')">
 		<template #default="{ item }">
-			<a class="news-widget-item" :href="item.link" :title="item.title">
+			<a
+				class="news-widget-item"
+				:class="{ read: item.read }"
+				target="_blank"
+				rel="noreferrer"
+				:href="item.url"
+				:title="item.title"
+				@click.middle="markRead(item)"
+				@click="open($event, item)">
 				<img
-					v-if="item.iconUrl"
 					class="news-widget-item__icon"
 					:src="item.iconUrl"
 					alt=""
@@ -21,20 +28,23 @@
 
 <script lang="ts">
 import axios from '@nextcloud/axios'
-import { generateOcsUrl, generateUrl } from '@nextcloud/router'
+import { translate as t } from '@nextcloud/l10n'
+import { generateUrl } from '@nextcloud/router'
 import { defineComponent } from 'vue'
 import NcDashboardWidget from '@nextcloud/vue/components/NcDashboardWidget'
+import { API_ROUTES } from '../../types/ApiRoutes.ts'
 
 export const WIDGET_ID = 'news-unread-articles'
 
 const RELOAD_INTERVAL = 5 * 60 * 1000
 
 type WidgetItem = {
+	id: number
 	title: string
-	subtitle: string
 	link: string
+	url: string
 	iconUrl: string
-	sinceId: string
+	read: boolean
 }
 
 export default defineComponent({
@@ -69,16 +79,47 @@ export default defineComponent({
 	methods: {
 		async fetchItems(): Promise<void> {
 			try {
-				// Same data the dashboard API serves to other clients
-				const url = generateOcsUrl('apps/dashboard/api/v1/widget-items')
-				const response = await axios.get(url, { params: { widgets: [WIDGET_ID], limit: 7 } })
-				this.items = response.data.ocs.data[WIDGET_ID] ?? []
+				const response = await axios.get(generateUrl('/apps/news/dashboard/unread'))
+				this.items = response.data.map(({ id, title, url, urlHash }) => {
+					const link = generateUrl('/apps/news/item/{id}', { id })
+					return {
+						id,
+						title: title || t('news', 'Untitled article'),
+						link,
+						url: /^https?:/i.test(url) ? url : link,
+						iconUrl: API_ROUTES.FAVICON + '/' + urlHash,
+						read: false,
+					}
+				})
 			} catch (error) {
 				console.error('Failed to load unread articles', error)
 				this.items = []
 			} finally {
 				this.loading = false
 			}
+		},
+
+		/**
+		 * The items link to the website, so that the browser can open it in a
+		 * new tab or window. A plain click opens the article in the app.
+		 *
+		 * @param event The click event
+		 * @param item The clicked item
+		 */
+		open(event: MouseEvent, item: WidgetItem): void {
+			if (event.ctrlKey || event.metaKey || event.shiftKey) {
+				this.markRead(item)
+			} else {
+				event.preventDefault()
+				window.location.href = item.link
+			}
+		},
+
+		// The item stays in the list until the next reload, so nothing moves under the pointer
+		markRead(item: WidgetItem): void {
+			item.read = true
+			axios.post(`${API_ROUTES.ITEMS}/${item.id}/read`, { isRead: true })
+				.catch((error) => console.error('Failed to mark the article as read', error))
 		},
 	},
 })
@@ -116,5 +157,9 @@ export default defineComponent({
 	-webkit-line-clamp: 2;
 	line-clamp: 2;
 	-webkit-box-orient: vertical;
+}
+
+.news-widget-item.read .news-widget-item__title {
+	font-weight: normal;
 }
 </style>

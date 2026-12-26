@@ -157,7 +157,7 @@ class ItemMapperV2 extends NewsMapperV2
         }
 
         $builder = $this->db->getQueryBuilder();
-        $builder->select('items.id', 'items.title', 'items.pub_date', 'feeds.url_hash')
+        $builder->select('items.id', 'items.title', 'items.url', 'items.pub_date', 'feeds.url_hash')
             ->selectAlias('feeds.title', 'feed_title')
             ->from($this->tableName, 'items')
             ->innerJoin('items', FeedMapperV2::TABLE_NAME, 'feeds', 'items.feed_id = feeds.id')
