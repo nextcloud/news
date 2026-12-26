@@ -85,6 +85,7 @@ class ItemTest extends TestCase
         $item->setStarred(true);
         $item->setLastModified('1111111111234567');
         $item->setFingerprint('fingerprint');
+        $item->setCategories(['food']);
         $item->setContentHash('contentHash');
 
         $this->assertEquals(
@@ -109,6 +110,7 @@ class ItemTest extends TestCase
             'lastModified' => 1111111111,
             'rtl' => true,
             'fingerprint' => 'fingerprint',
+            'categories' => ['food'],
             'contentHash' => 'contentHash'
             ],
             $item->toAPI()
