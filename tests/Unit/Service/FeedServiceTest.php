@@ -245,6 +245,9 @@ class FeedServiceTest extends TestCase
                     }
                 )
             );
+        $this->activityManager->expects($this->once())
+            ->method('feedAdded')
+            ->with($this->uid, $createdFeed);
 
         $feed = $this->class->create(
             $this->uid,
@@ -1064,6 +1067,94 @@ class FeedServiceTest extends TestCase
             ->with($feed);
 
         $this->class->update($this->uid, $feed);
+    }
+
+
+    public function testDeletePublishesDeletedActivity()
+    {
+        $feed = Feed::fromParams([
+            'id' => 3,
+            'title' => 'Example Feed',
+            'folderId' => 10,
+        ]);
+
+        $this->mapper->expects($this->once())
+            ->method('findFromUser')
+            ->with($this->uid, 3)
+            ->willReturn($feed);
+        $this->mapper->expects($this->once())
+            ->method('delete')
+            ->with($feed)
+            ->willReturn($feed);
+        $this->activityManager->expects($this->once())
+            ->method('feedDeleted')
+            ->with($this->uid, $feed);
+
+        $this->assertSame($feed, $this->class->delete($this->uid, 3));
+    }
+
+    public function testUpdatePublishesMovedActivity()
+    {
+        $oldFeed = Feed::fromParams([
+            'id' => 3,
+            'title' => 'Example Feed',
+            'folderId' => 10,
+        ]);
+        $updatedFeed = Feed::fromParams([
+            'id' => 3,
+            'title' => 'Example Feed',
+            'folderId' => 10,
+        ]);
+        $updatedFeed->resetUpdatedFields();
+        $updatedFeed->setFolderId(20);
+
+        $this->mapper->expects($this->once())
+            ->method('findFromUser')
+            ->with($this->uid, 3)
+            ->willReturn($oldFeed);
+        $this->mapper->expects($this->once())
+            ->method('update')
+            ->with($updatedFeed)
+            ->willReturn($updatedFeed);
+        $this->activityManager->expects($this->once())
+            ->method('feedMoved')
+            ->with($this->uid, $updatedFeed, 10, 20);
+        $this->activityManager->expects($this->never())
+            ->method('feedDeleted');
+
+        $this->assertSame($updatedFeed, $this->class->update($this->uid, $updatedFeed));
+    }
+
+    public function testUpdatePublishesDeletedActivity()
+    {
+        $oldFeed = Feed::fromParams([
+            'id' => 3,
+            'title' => 'Example Feed',
+            'folderId' => 10,
+        ]);
+        $updatedFeed = Feed::fromParams([
+            'id' => 3,
+            'title' => 'Example Feed',
+            'folderId' => 10,
+        ]);
+        $updatedFeed->resetUpdatedFields();
+        $updatedFeed->setDeletedAt($this->time);
+
+        $this->mapper->expects($this->once())
+            ->method('findFromUser')
+            ->with($this->uid, 3)
+            ->willReturn($oldFeed);
+        $this->mapper->expects($this->once())
+            ->method('update')
+            ->with($updatedFeed)
+            ->willReturn($updatedFeed);
+        $this->activityManager->expects($this->once())
+            ->method('feedDeleted')
+            ->with($this->uid, $updatedFeed);
+        $this->activityManager->expects($this->never())
+            ->method('feedMoved');
+
+        $this->assertSame($updatedFeed, $this->class->update($this->uid, $updatedFeed));
     }
 
 
