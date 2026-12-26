@@ -7,7 +7,12 @@
 		:tabindex="screenReaderMode ? undefined : '-1'"
 		v-bind="screenReaderMode ? { 'aria-setsize': itemCount, 'aria-posinset': itemIndex } : {}"
 		@focusin="selectItemOnFocus">
-		<ShareItem v-if="showShareMenu" :itemId="item.id" @close="closeShareMenu()" />
+		<ShareItem
+			v-if="showShareMenu"
+			:itemId="item.id"
+			:itemUrl="item.url"
+			:itemTitle="item.title"
+			@close="closeShareMenu()" />
 		<NcActions
 			v-if="splitModeOff && !screenReaderMode"
 			class="nav-icons"
@@ -52,9 +57,9 @@
 					</template>
 				</NcActionButton>
 				<NcActionButton
-					:title="t('news', 'Share within Instance')"
+					:title="t('news', 'Share article')"
 					@click="showShareMenu = true">
-					{{ t('news', 'Share within Instance') }}
+					{{ t('news', 'Share article') }}
 					<template #icon>
 						<ShareVariant />
 					</template>
