@@ -11,7 +11,12 @@
 		@keydown.enter="select()"
 		@keydown.space.prevent="select()"
 		@click="select()">
-		<ShareItem v-if="showShareMenu" :itemId="shareItem" @close="closeShareMenu()" />
+		<ShareItem
+			v-if="showShareMenu"
+			:itemId="shareItem"
+			:itemUrl="shareUrl"
+			:itemTitle="shareTitle"
+			@close="closeShareMenu()" />
 		<div v-if="roomyMode" class="thumbnail-container">
 			<img
 				v-if="thumbnail"
@@ -130,8 +135,8 @@
 						<EyeLockIcon :size="24" />
 					</template>
 				</NcActionButton>
-				<NcActionButton :title="t('news', 'Share within Instance')" @click="shareItem = item.id; showShareMenu = true">
-					{{ t('news', 'Share within Instance') }}
+				<NcActionButton :title="t('news', 'Share article')" @click="openShareMenu(item)">
+					{{ t('news', 'Share article') }}
 					<template #icon>
 						<ShareVariant />
 					</template>
@@ -224,6 +229,8 @@ export default defineComponent({
 		return {
 			showShareMenu: false,
 			shareItem: undefined,
+			shareUrl: '',
+			shareTitle: '',
 			thumbnailIndex: 0,
 			thumbnailLoaded: false,
 		}
@@ -307,6 +314,13 @@ export default defineComponent({
 
 		closeShareMenu() {
 			this.showShareMenu = false
+		},
+
+		openShareMenu(item: FeedItem) {
+			this.shareItem = item.id
+			this.shareUrl = item.url
+			this.shareTitle = item.title
+			this.showShareMenu = true
 		},
 	},
 })
