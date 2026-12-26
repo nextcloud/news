@@ -29,6 +29,7 @@ use OCA\News\Utility\Time;
 use OCA\News\Utility\HtmlSanitizer;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\IAppConfig;
+use OCA\News\Activity\ActivityManager;
 
 use OCA\News\Db\Feed;
 use OCA\News\Db\Item;
@@ -96,6 +97,10 @@ class FeedServiceTest extends TestCase
      * @var \PHPUnit\Framework\MockObject\MockObject|FilterService
      */
     private $filterService;
+    /**
+     * @var MockObject|ActivityManager
+     */
+    private $activityManager;
 
     private $response;
 
@@ -144,6 +149,10 @@ class FeedServiceTest extends TestCase
             ->getMockBuilder(FilterService::class)
             ->disableOriginalConstructor()
             ->getMock();
+        $this->activityManager = $this
+            ->getMockBuilder(ActivityManager::class)
+            ->disableOriginalConstructor()
+            ->getMock();
         
         $this->class = new FeedServiceV2(
             $this->mapper,
@@ -154,7 +163,8 @@ class FeedServiceTest extends TestCase
             $this->logger,
             $this->config,
             $this->appData,
-            $this->filterService
+            $this->filterService,
+            $this->activityManager
         );
         $this->uid = 'jack';
     }
