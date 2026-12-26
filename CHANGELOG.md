@@ -6,23 +6,27 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 
 # Unreleased
 ### Fixed
-- Show the button back to the article list when split mode is off, it was hidden below the navigation toggle.
-- Preserve the read/unread state of existing articles when their content fingerprint changes.
-- Return an empty string as the body of items without content in the API again, as before 30.0.0. The `null` returned since then breaks the sync of the Android app.
-- Wrap controller return values in JSONResponse to fix "returned raw data" warnings
 
 ### Added
-- Add unread-feeds and starred-articles widgets to the Nextcloud dashboard.
-- Add a mark all as read button to the header of the feed, folder and unread lists.
-- Add a Roomy display mode with thumbnails, two line titles and excerpts.
-- Add a button to show or hide read articles to the header of the feed and folder lists.
 
 ### Changed
 
 ### Fixed
 
-
 # Releases
+## [30.1.0.beta.2] - 2026-12-26
+### Fixed
+- Show the button back to the article list when split mode is off, it was hidden below the navigation toggle. (#4117)
+- Preserve the read/unread state of existing articles when their content fingerprint changes. (#4117)
+- Return an empty string as the body of items without content in the API again, as before 30.0.0. The `null` returned since then breaks the sync of the Android app. (#4117)
+- Wrap controller return values in JSONResponse to fix "returned raw data" warnings (#4117)
+
+### Added
+- Add unread-feeds and starred-articles widgets to the Nextcloud dashboard. (#4095)
+- Add a mark all as read button to the header of the feed, folder and unread lists. (#4109)
+- Add a Roomy display mode with thumbnails, two line titles and excerpts. (#4109)
+- Add a button to show or hide read articles to the header of the feed and folder lists. (#4116)
+
 ## [30.1.0-beta.1] - 2026-12-25
 ### Added
 - (Web-UI) Add a mark all as read button to the header of the feed, folder and unread lists. (#4108)
