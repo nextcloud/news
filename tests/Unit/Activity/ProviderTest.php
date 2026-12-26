@@ -21,6 +21,8 @@ use PHPUnit\Framework\TestCase;
 class ProviderTest extends TestCase
 {
     private Provider $provider;
+    private IURLGenerator $url;
+    private IManager $activityManager;
 
     protected function setUp(): void
     {
@@ -32,14 +34,14 @@ class ProviderTest extends TestCase
         $languageFactory = $this->createMock(IFactory::class);
         $languageFactory->method('get')->willReturn($l10n);
 
-        $url = $this->createMock(IURLGenerator::class);
-        $url->method('imagePath')->willReturn('/apps/news/img/app-dark.svg');
-        $url->method('getAbsoluteURL')->willReturnArgument(0);
+        $this->url = $this->createMock(IURLGenerator::class);
+        $this->url->method('getAbsoluteURL')->willReturnArgument(0);
 
-        $activityManager = $this->createMock(IManager::class);
-        $activityManager->method('getRequirePNG')->willReturn(false);
+        $this->activityManager = $this->createMock(IManager::class);
+        $this->activityManager->method('getRequirePNG')->willReturn(false);
 
-        $this->provider = new Provider($languageFactory, $url, $activityManager);
+        $this->url->method('imagePath')->willReturn('/apps/news/img/app-dark.svg');
+        $this->provider = new Provider($languageFactory, $this->url, $this->activityManager);
     }
 
     public function testFeedAdded(): void
@@ -90,6 +92,108 @@ class ProviderTest extends TestCase
         $this->provider->parse('en', $event);
     }
 
+    public function testFeedDeleted(): void
+    {
+        $event = $this->createEvent(Provider::FEED_DELETED, [
+            'feedName' => 'Example Feed',
+        ]);
+
+        $event->expects($this->once())
+            ->method('setRichSubject')
+            ->with('You deleted the feed {feed}', $this->callback(
+                static fn (array $parameters): bool =>
+                    $parameters['feed']['name'] === 'Example Feed'
+                    && $parameters['feed']['id'] === '42'
+            ))
+            ->willReturnSelf();
+
+        $this->provider->parse('en', $event);
+    }
+
+    public function testFeedMovedToFolder(): void
+    {
+        $event = $this->createEvent(Provider::FEED_MOVED, [
+            'feedName' => 'Example Feed',
+            'fromFolder' => null,
+            'toFolder' => 12,
+            'toFolderName' => 'Technology',
+        ]);
+
+        $event->expects($this->once())
+            ->method('setRichSubject')
+            ->with(
+                'You moved the feed {feed} to {toFolder}',
+                $this->callback(
+                    static fn (array $parameters): bool =>
+                        $parameters['toFolder']['name'] === 'Technology'
+                        && $parameters['toFolder']['id'] === '12'
+                        && !isset($parameters['fromFolder'])
+                )
+            )
+            ->willReturnSelf();
+
+        $this->provider->parse('en', $event);
+    }
+
+    public function testFeedMovedBetweenFolders(): void
+    {
+        $event = $this->createEvent(Provider::FEED_MOVED, [
+            'feedName' => 'Example Feed',
+            'fromFolder' => 12,
+            'toFolder' => 34,
+            'fromFolderName' => null,
+            'toFolderName' => null,
+        ]);
+
+        $event->expects($this->once())
+            ->method('setRichSubject')
+            ->with(
+                'You moved the feed {feed} from {fromFolder} to {toFolder}',
+                $this->callback(
+                    static fn (array $parameters): bool =>
+                        $parameters['fromFolder']['name'] === '12'
+                        && $parameters['toFolder']['name'] === '34'
+                )
+            )
+            ->willReturnSelf();
+
+        $this->provider->parse('en', $event);
+    }
+
+    public function testUnknownApp(): void
+    {
+        $event = $this->createEvent(Provider::FEED_ADDED, [], 'other');
+
+        $this->expectException(UnknownActivityException::class);
+        $this->expectExceptionMessage('Unknown app');
+        $this->provider->parse('en', $event);
+    }
+
+    public function testPngIcon(): void
+    {
+        $languageFactory = $this->createMock(IFactory::class);
+        $languageFactory->method('get')->willReturnCallback(
+            fn (): IL10N => $this->createMock(IL10N::class)
+        );
+        $activityManager = $this->createMock(IManager::class);
+        $activityManager->method('getRequirePNG')->willReturn(true);
+        $url = $this->createMock(IURLGenerator::class);
+        $url->expects($this->once())
+            ->method('imagePath')
+            ->with('news', 'app-128.png')
+            ->willReturn('/apps/news/img/app-128.png');
+        $url->method('getAbsoluteURL')->willReturn('/absolute/app-128.png');
+
+        $provider = new Provider($languageFactory, $url, $activityManager);
+        $event = $this->createEvent(Provider::FEED_ADDED, []);
+        $event->expects($this->once())
+            ->method('setIcon')
+            ->with('/absolute/app-128.png')
+            ->willReturnSelf();
+
+        $provider->parse('en', $event);
+    }
+
     public function testUnknownSubject(): void
     {
         $event = $this->createEvent('unknown', []);
@@ -98,10 +202,10 @@ class ProviderTest extends TestCase
         $this->provider->parse('en', $event);
     }
 
-    private function createEvent(string $subject, array $subjectParameters): IEvent
+    private function createEvent(string $subject, array $subjectParameters, string $app = 'news'): IEvent
     {
         $event = $this->createMock(IEvent::class);
-        $event->method('getApp')->willReturn('news');
+        $event->method('getApp')->willReturn($app);
         $event->method('getSubject')->willReturn($subject);
         $event->method('getSubjectParameters')->willReturn($subjectParameters);
         $event->method('getObjectId')->willReturn(42);
