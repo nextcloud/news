@@ -55,7 +55,14 @@
 				class="title-container"
 				:class="{ compact: compactMode, mobile: isMobile, unread: item.unread }"
 				:dir="item.rtl && 'rtl'">
-				{{ item.title }}
+				<a
+					class="title-link"
+					target="_blank"
+					rel="noreferrer"
+					tabindex="-1"
+					:href="item.url"
+					@click.middle="markRead(item)"
+					@click="clickTitle">{{ item.title }}</a>
 			</h1>
 
 			<div v-if="roomyMode" class="meta-container">
@@ -279,6 +286,21 @@ export default defineComponent({
 			this.$emit('showDetails')
 		},
 
+		/**
+		 * The title links to the website, so that the browser can open it in a
+		 * new tab or window. A plain click opens the article in the app.
+		 *
+		 * @param event The click event
+		 */
+		clickTitle(event: MouseEvent): void {
+			if (event.ctrlKey || event.metaKey || event.shiftKey) {
+				this.markRead(this.item)
+				event.stopPropagation()
+			} else {
+				event.preventDefault()
+			}
+		},
+
 		getFeed(id: number): Feed {
 			return this.$store.getters.feeds.find((feed: Feed) => feed.id === id) || {}
 		},
@@ -329,7 +351,26 @@ export default defineComponent({
 
 <style>
 	.feed-item-row {
+		position: relative;
 		display: flex; padding: 10px 10px;
+	}
+
+	.feed-item-row .title-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* The link covers the row, except on mobile, where long titles scroll */
+	.feed-item-row .title-container:not(.mobile) .title-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	/* These have a link, a tooltip or actions of their own */
+	.feed-item-row :is(a.external, .date, .button-container) {
+		position: relative;
+		z-index: 1;
 	}
 
 	.feed-item-row.compact {

@@ -153,6 +153,35 @@ describe('FeedItemRow.vue', () => {
 		expect(wrapper.emitted()).toHaveProperty('showDetails')
 	})
 
+	describe('title link', () => {
+		const url = 'https://example.com/article'
+		const click = async (type: string, options = {}) => {
+			await wrapper.setProps({ item: { ...mockItem, keepUnread: false, url } })
+			const event = new MouseEvent(type, { bubbles: true, cancelable: true, ...options })
+			wrapper.find('.title-link').element.dispatchEvent(event)
+			return event
+		}
+
+		it('opens the article in the app with a plain click', async () => {
+			const event = await click('click')
+			expect(event.defaultPrevented).toBe(true)
+			expect(wrapper.emitted()).toHaveProperty('showDetails')
+		})
+
+		it.each([
+			['a middle click', 'mouseup', { button: 1 }],
+			['ctrl and click', 'click', { ctrlKey: true }],
+			['cmd and click', 'click', { metaKey: true }],
+			['shift and click', 'click', { shiftKey: true }],
+		])('leaves %s to the browser and marks the article as read', async (name, type, options) => {
+			const event = await click(type, options)
+			expect(wrapper.find('.title-link').attributes('href')).toBe(url)
+			expect(event.defaultPrevented).toBe(false)
+			expect(wrapper.emitted()).not.toHaveProperty('showDetails')
+			expect(dispatchStub).toHaveBeenCalledWith(ACTIONS.MARK_READ, { item: expect.objectContaining({ url }) })
+		})
+	})
+
 	it('should set showShareMenu to false', () => {
 		wrapper.vm.showShareMenu = true
 
