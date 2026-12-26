@@ -54,6 +54,7 @@ OC.L10N.register(
     "Play audio" : "Spila hljóð",
     "Download audio" : "Sækja hljóð",
     "Download video" : "Sækja myndskeið",
+    "Mark all as read" : "Merkja allt sem lesið",
     "Open website" : "Opna vefsvæði",
     "Keep article unread" : "Halda greininni sem ólesinni",
     "Toggle keep current article unread" : "Víxla af/á að halda greininni sem ólesinni",

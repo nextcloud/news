@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "播放音訊",
     "Download audio" : "下載音訊",
     "Download video" : "下載影片",
+    "Mark all as read" : "全部標記為已讀",
     "Refresh list" : "刷新清單",
     "Open website" : "開啟網站",
     "Keep article unread" : "維持未讀狀態",

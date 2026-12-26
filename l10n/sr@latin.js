@@ -17,6 +17,7 @@ OC.L10N.register(
     "Rename Feed" : "Preimenuj dovod",
     "Newest first" : "Prvo novije",
     "Oldest first" : "prvo starije",
+    "Mark all as read" : "Označi sve kao pročitano",
     "Compact" : "Zbijeno",
     "Always" : "Uvek",
     "Never" : "Nikad",

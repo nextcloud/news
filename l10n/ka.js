@@ -72,6 +72,7 @@ OC.L10N.register(
     "Play audio" : "Play audio",
     "Download audio" : "Download audio",
     "Download video" : "Download video",
+    "Mark all as read" : "Mark all as read",
     "Open website" : "Open website",
     "Keep article unread" : "Keep article unread",
     "Toggle keep current article unread" : "Toggle keep current article unread",

@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Spela ljud",
     "Download audio" : "Hämta ljud",
     "Download video" : "Hämta video",
+    "Mark all as read" : "Markera alla som lästa",
     "Refresh list" : "Uppdatera listan",
     "Open website" : "Öppna webbplats",
     "Keep article unread" : "Behåll artikeln som oläst",

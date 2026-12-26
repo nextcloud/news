@@ -29,6 +29,7 @@ OC.L10N.register(
     "from" : "từ",
     "Mark unread" : "Đánh dấu là chưa đọc",
     "by" : "bởi",
+    "Mark all as read" : "Đánh dấu tất cả là đã đọc",
     "Open website" : "Mở trang web",
     "Off" : "Tắt",
     "Always" : "Luôn luôn",

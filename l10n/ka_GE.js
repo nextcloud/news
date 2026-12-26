@@ -46,6 +46,7 @@ OC.L10N.register(
     "Play audio" : "აუდიოს დაკვრა",
     "Download audio" : "აუდიოს ჩამოტვირთვა",
     "Download video" : "ვიდეოს ჩამოტვირთვა",
+    "Mark all as read" : "ყველას წაკითხულად მონიშვნა",
     "Open website" : "ვებ-საიტის გახსნა",
     "Keep article unread" : "დატოვეთ არტიკლი წაუკითხავი",
     "Toggle keep current article unread" : "გადართეთ არტიკლის წაუკთხავად დატოვება",

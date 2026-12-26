@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "پخش صدا",
     "Download audio" : "دانلود صدا",
     "Download video" : "دانلود ویدیو",
+    "Mark all as read" : "علامت‌گذاری همه به عنوان خوانده‌شده",
     "Refresh list" : "بازخوانی فهرست",
     "Open website" : "باز کردن وب‌سایت",
     "Keep article unread" : "نگه‌داشتن مقاله به عنوان نخوانده",

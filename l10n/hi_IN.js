@@ -21,8 +21,10 @@ OC.L10N.register(
     "{count} selected" : "{count} चयनित",
     "Enable" : "सक्षम करें",
     "Disable" : "अक्षम करें",
+    "Title" : "शीर्षक",
     "Folder" : "फ़ोल्डर",
     "Actions" : "क्रियाएँ",
+    "Clear" : "साफ़ करें",
     "Save changes" : "बदलाव सहेजें"
 },
 "nplurals=2; plural=(n != 1);");

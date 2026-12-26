@@ -20,6 +20,7 @@ OC.L10N.register(
     "Oldest first" : "Iqbuṛen d imezwura",
     "from" : "sɣur",
     "by" : "sɣuṛ",
+    "Mark all as read" : "Creḍ kullec yettwaɣra",
     "Default" : "Prédéfini(e)",
     "Compact" : "Compact",
     "Vertical" : "Ubdid",

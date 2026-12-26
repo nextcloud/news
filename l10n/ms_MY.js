@@ -27,8 +27,10 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "{count} selected" : "{count} dipilih",
     "Disable" : "Nyahaktif",
+    "Title" : "Tajuk",
     "Folder" : "Folder",
     "Actions" : "Tindakan",
+    "Clear" : "Kosongkan",
     "Save changes" : "Simpan perubahan"
 },
 "nplurals=1; plural=0;");

@@ -42,8 +42,10 @@
     "Cancel" : "Cancel",
     "{count} selected" : "{count} selectionate",
     "Disable" : "Disactivar",
+    "Title" : "Titulo",
     "Folder" : "Dossier",
     "Actions" : "Actiones",
-    "Delete feed" : "Deler syndication"
+    "Delete feed" : "Deler syndication",
+    "Clear" : "Rade"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Αναπαραγωγή ήχου",
     "Download audio" : "Λήψη ήχου",
     "Download video" : "Λήψη βίντεο",
+    "Mark all as read" : "Σημείωση όλων ως αναγνωσμένων",
     "Refresh list" : "Ανανέωση λίστας",
     "Open website" : "Άνοιγμα ιστοσελίδας",
     "Keep article unread" : "Διατήρηση άρθρου ως μη αναγνωσμένου",

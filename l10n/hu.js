@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Hang lejátszása",
     "Download audio" : "Hang letöltése",
     "Download video" : "Videó letöltése",
+    "Mark all as read" : "Összes megjelölése olvasottként",
     "Refresh list" : "Lista frissítése",
     "Open website" : "Weboldal megnyitása",
     "Keep article unread" : "Cikk olvasatlanul hagyása",

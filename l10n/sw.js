@@ -90,6 +90,7 @@ OC.L10N.register(
     "Play audio" : "Cheza sauti",
     "Download audio" : "Pakua sauti",
     "Download video" : "Pakua video",
+    "Mark all as read" : "Weka alama zote kama zimesomwa",
     "Refresh list" : "Onyesha upya orodha",
     "Open website" : "Fungua tovuti",
     "Keep article unread" : "Weka makala isisomwe",

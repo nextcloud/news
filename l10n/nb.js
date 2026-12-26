@@ -74,6 +74,7 @@ OC.L10N.register(
     "Play audio" : "Spill lyd",
     "Download audio" : "Last ned lyd",
     "Download video" : "Last ned video",
+    "Mark all as read" : "Marker alle som lest",
     "Open website" : "Åpne nettside",
     "Keep article unread" : "Behold artikkelen ulest",
     "Toggle keep current article unread" : "Veksle å beholde denne artikkelen ulest",

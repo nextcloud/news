@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Putar audio",
     "Download audio" : "Unduh audio",
     "Download video" : "Unduh video",
+    "Mark all as read" : "Tandai semua sebagai dibaca",
     "Refresh list" : "Muat ulang daftar",
     "Open website" : "Buka situs web",
     "Keep article unread" : "Tandai artikel belum dibaca",

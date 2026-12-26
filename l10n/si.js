@@ -16,6 +16,7 @@ OC.L10N.register(
     "Rename" : "නැවත නම් කරන්න",
     "Delete" : "Delete",
     "from" : "සිට",
+    "Mark all as read" : "සියල්ල කියවූ ලෙස සලකුණු කරන්න",
     "Open website" : "වියමන අඩවිය විවෘත කරන්න",
     "General" : "සමාන්‍යය",
     "Cancel" : "Cancel",

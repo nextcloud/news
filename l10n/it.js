@@ -74,6 +74,7 @@ OC.L10N.register(
     "Play audio" : "Riproduci audio",
     "Download audio" : "Scarica audio",
     "Download video" : "Scarica video",
+    "Mark all as read" : "Marca tutti come letti",
     "Open website" : "Apri sito web",
     "Keep article unread" : "Mantieni l'articolo come non letto",
     "Toggle keep current article unread" : "Commuta il mantenimento dell'articolo come non letto",

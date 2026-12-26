@@ -67,6 +67,7 @@ OC.L10N.register(
     "Play audio" : "Toista äänet",
     "Download audio" : "Lataa äänet",
     "Download video" : "Lataa video",
+    "Mark all as read" : "Merkitse kaikki luetuiksi",
     "Open website" : "Avaa verkkosivu",
     "Keep article unread" : "Pidä artikkeli lukemattomana",
     "Toggle keep current article unread" : "Pidä lukemattomana/aseta luetuksi",

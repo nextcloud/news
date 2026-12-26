@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Esita heli",
     "Download audio" : "Laadi helifail alla",
     "Download video" : "Laadi video alla",
+    "Mark all as read" : "Märgi loetuks",
     "Refresh list" : "Uuenda loendit",
     "Open website" : "Ava veebisait",
     "Keep article unread" : "Hoia artikkel lugemata olekus",

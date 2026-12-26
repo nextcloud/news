@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Sesi oynat",
     "Download audio" : "Sesi indir",
     "Download video" : "Görüntüyü indir",
+    "Mark all as read" : "Tümünü okunmuş işaretle",
     "Refresh list" : "Listeyi yenile",
     "Open website" : "Siteyi aç",
     "Keep article unread" : "Yazıyı okunmamış olarak tut",

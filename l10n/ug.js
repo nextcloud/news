@@ -94,6 +94,7 @@ OC.L10N.register(
     "Play audio" : "ئاۋاز قويۇڭ",
     "Download audio" : "ئاۋازلىق چۈشۈرۈش",
     "Download video" : "سىن چۈشۈرۈش",
+    "Mark all as read" : "ھەممىنى ئوقۇغاندەك بەلگە قويۇڭ",
     "Refresh list" : "تىزىملىكنى يېڭىلا",
     "Open website" : "توربېكەتنى ئېچىڭ",
     "Keep article unread" : "ماقالىنى ئوقۇماڭ",

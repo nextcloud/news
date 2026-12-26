@@ -45,6 +45,7 @@ OC.L10N.register(
     "Play audio" : "Luaje audion",
     "Download audio" : "Shkarko audion",
     "Download video" : "Shkarko videon",
+    "Mark all as read" : "Shënoji krejt si të lexuar",
     "Open website" : "Hap sajtin",
     "Keep article unread" : "Mbaje artikullin si të palexuar",
     "Toggle keep current article unread" : "Vëri/hiqi gjendjen mbaje artikullin të palexuar",

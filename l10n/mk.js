@@ -29,6 +29,7 @@ OC.L10N.register(
     "from" : "од",
     "Mark unread" : "Означи како непрочитано",
     "by" : "од",
+    "Mark all as read" : "Означи ги сите како прочитани",
     "Open website" : "Отвори вебсајт",
     "Default" : "Предефиниран",
     "Compact" : "Компактно",

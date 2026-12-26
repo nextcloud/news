@@ -37,7 +37,9 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "{count} selected" : "{count} gekies",
     "Disable" : "Deaktiveer",
+    "Title" : "Titel",
     "Folder" : "Vouer",
-    "Actions" : "Aksies"
+    "Actions" : "Aksies",
+    "Clear" : "Maak skoon"
 },
 "nplurals=2; plural=(n != 1);");

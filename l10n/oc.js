@@ -35,6 +35,7 @@ OC.L10N.register(
     "Play audio" : "Escotar",
     "Download audio" : "Telecargar lo son",
     "Download video" : "Telecargar la vidèo",
+    "Mark all as read" : "Marcar totes coma legits",
     "Open website" : "Dobrir lo site web",
     "Keep article unread" : "Marcar l'article coma pas legit",
     "Toggle keep current article unread" : "Marcar l'article coma Legit / Non legit",

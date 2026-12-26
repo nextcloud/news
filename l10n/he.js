@@ -49,6 +49,7 @@ OC.L10N.register(
     "Play audio" : "השמע קובץ שמע",
     "Download audio" : "הורדת קובץ שמע",
     "Download video" : "הורדת וידאו",
+    "Mark all as read" : "סימון הכול כנקרא",
     "Open website" : "פתיחת אתר אינטרנט",
     "Keep article unread" : "השארת מאמר עם סימון לא נקרא",
     "Toggle keep current article unread" : "החלפת מצב סימון מאמר כלא נקרא",

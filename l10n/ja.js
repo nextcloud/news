@@ -79,6 +79,7 @@ OC.L10N.register(
     "Play audio" : "音楽を再生",
     "Download audio" : "音楽をダウンロード",
     "Download video" : "動画をダウンロード",
+    "Mark all as read" : "すべて既読にする",
     "Open website" : "ウェブサイトを開く",
     "Keep article unread" : "記事を未読のままにする",
     "Toggle keep current article unread" : "現在の記事の未読を切り替え",

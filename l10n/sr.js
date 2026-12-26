@@ -91,6 +91,7 @@ OC.L10N.register(
     "Play audio" : "Пусти аудио",
     "Download audio" : "Преузми аудио",
     "Download video" : "Преузми видео",
+    "Mark all as read" : "Означи све као прочитано",
     "Refresh list" : "Освежи листу",
     "Open website" : "Отвори веб сајт",
     "Keep article unread" : "Остави чланак непрочитаним",

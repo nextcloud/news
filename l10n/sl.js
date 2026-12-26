@@ -72,6 +72,7 @@ OC.L10N.register(
     "Play audio" : "Predvajaj zvok",
     "Download audio" : "Prejmi zvok",
     "Download video" : "Prejmi video",
+    "Mark all as read" : "Označi vse kot prebrano",
     "Open website" : "Odpri spletišče",
     "Keep article unread" : "Obdrži kot neprebrano",
     "Toggle keep current article unread" : "Preklopi ohranjanje prispevka kot neprebranega",

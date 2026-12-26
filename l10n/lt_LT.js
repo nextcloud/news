@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Atkurti garso įrašą",
     "Download audio" : "Atsisiųsti garso įrašą",
     "Download video" : "Atsisiųsti vaizdo įrašą",
+    "Mark all as read" : "Žymėti visus kaip skaitytus",
     "Refresh list" : "Atnaujinti sąrašą",
     "Open website" : "Atverti svetainę",
     "Keep article unread" : "Palikti straipsnį neskaitytą",

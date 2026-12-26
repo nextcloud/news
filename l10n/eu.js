@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Erreproduzitu audioa",
     "Download audio" : "Deskargatu audioa",
     "Download video" : "Deskargatu bideoa",
+    "Mark all as read" : "Markatu dena irakurrita bezala",
     "Refresh list" : "Freskatu zerrenda",
     "Open website" : "Ireki webgunea",
     "Keep article unread" : "Mantendu artikulua irakurri gabea",

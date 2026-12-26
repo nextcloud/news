@@ -44,8 +44,10 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "{count} selected" : "{count} selectionate",
     "Disable" : "Disactivar",
+    "Title" : "Titulo",
     "Folder" : "Dossier",
     "Actions" : "Actiones",
-    "Delete feed" : "Deler syndication"
+    "Delete feed" : "Deler syndication",
+    "Clear" : "Rade"
 },
 "nplurals=2; plural=(n != 1);");

@@ -30,6 +30,7 @@ OC.L10N.register(
     "Mark unread" : "Marki kiel nelegita",
     "Close details" : "Fermi detalojn",
     "by" : "de",
+    "Mark all as read" : "Marki ĉion kiel legita",
     "Open website" : "Malfermi TTT-ejon",
     "Always" : "Ĉiam",
     "Never" : "Neniam",

@@ -19,6 +19,7 @@ OC.L10N.register(
     "from" : "oddi wrth",
     "Mark unread" : "Nodi heb ei ddarllen",
     "by" : "gan",
+    "Mark all as read" : "Marcio'r cyfan wedi'u darllen",
     "General" : "Cyffredinol",
     "Import" : "Mewnforio",
     "Export" : "Allforio",

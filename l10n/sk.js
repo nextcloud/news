@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "Prehrať zvuk",
     "Download audio" : "Stiahnuť audio",
     "Download video" : "Stiahnuť video",
+    "Mark all as read" : "Označiť všetko ako prečítané",
     "Refresh list" : "Obnoviť zoznam",
     "Open website" : "Otvoriť webstránku",
     "Keep article unread" : "Ponechať článok ako neprečítaný",

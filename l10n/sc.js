@@ -59,6 +59,7 @@ OC.L10N.register(
     "Play audio" : "Reprodue àudiu",
     "Download audio" : "Iscàrriga àudiu",
     "Download video" : "iscàrriga vìdeu",
+    "Mark all as read" : "Marca totu comente lèghidu",
     "Open website" : "Aberi situ web",
     "Keep article unread" : "Mantene s'artìculu sena ddu lèghere",
     "Toggle keep current article unread" : "Còmmunta su mantenimentu de s'artìculu comente non lèghidu",

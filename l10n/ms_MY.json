@@ -25,8 +25,10 @@
     "Cancel" : "Cancel",
     "{count} selected" : "{count} dipilih",
     "Disable" : "Nyahaktif",
+    "Title" : "Tajuk",
     "Folder" : "Folder",
     "Actions" : "Tindakan",
+    "Clear" : "Kosongkan",
     "Save changes" : "Simpan perubahan"
 },"pluralForm" :"nplurals=1; plural=0;"
 }
