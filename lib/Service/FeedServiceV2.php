@@ -31,6 +31,7 @@ use OCA\News\Utility\AppData;
 use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\IAppConfig;
+use OCA\News\Activity\ActivityManager;
 
 use OCA\News\Db\Feed;
 use OCA\News\Db\Item;
@@ -79,6 +80,10 @@ class FeedServiceV2 extends Service
      * @var FilterService
      */
     protected $filterService;
+    /**
+     * @var ActivityManager
+     */
+    protected $activityManager;
 
     /**
      * FeedService constructor.
@@ -100,7 +105,8 @@ class FeedServiceV2 extends Service
         LoggerInterface $logger,
         IAppConfig $config,
         AppData $appData,
-        FilterService $filterService
+        FilterService $filterService,
+        ActivityManager $activityManager,
     ) {
         parent::__construct($mapper, $logger);
 
@@ -111,6 +117,7 @@ class FeedServiceV2 extends Service
         $this->config      = $config;
         $this->appData     = $appData;
         $this->filterService  = $filterService;
+        $this->activityManager = $activityManager;
     }
 
     /**
@@ -297,7 +304,50 @@ class FeedServiceV2 extends Service
                 ->setBasicAuthPassword($password);
         }
 
-        return $this->mapper->insert($feed);
+        $feed = $this->mapper->insert($feed);
+        $this->activityManager->feedAdded($userId, $feed);
+        return $feed;
+    }
+
+    /**
+     * Delete a feed and publish a News activity after the mutation succeeds.
+     */
+    public function delete(string $userId, int $id): Entity
+    {
+        /** @var Feed $feed */
+        $feed = $this->find($userId, $id);
+        $deletedFeed = $this->mapper->delete($feed);
+        $this->activityManager->feedDeleted($userId, $feed);
+
+        return $deletedFeed;
+    }
+
+    /**
+     * Update a feed and publish activities for folder moves or deletion.
+     */
+    public function update(string $userId, Entity $entity): Entity
+    {
+        /** @var Feed $oldFeed */
+        $oldFeed = $this->find($userId, $entity->getId());
+        $updatedFields = $entity->getUpdatedFields();
+        $fromFolderId = $oldFeed->getFolderId();
+        /** @var Feed $updatedFeed */
+        $updatedFeed = $this->mapper->update($entity);
+
+        if (isset($updatedFields['folderId'])) {
+            $this->activityManager->feedMoved(
+                $userId,
+                $updatedFeed,
+                $fromFolderId,
+                $updatedFeed->getFolderId()
+            );
+        }
+
+        if (isset($updatedFields['deletedAt']) && $updatedFeed->isMarkedDeleted()) {
+            $this->activityManager->feedDeleted($userId, $updatedFeed);
+        }
+
+        return $updatedFeed;
     }
 
 

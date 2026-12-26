@@ -104,6 +104,12 @@ Report a [feed issue](https://github.com/nextcloud/news/discussions/new)
         <admin-section>OCA\News\Settings\AdminSection</admin-section>
     </settings>
 
+    <activity>
+        <providers>
+            <provider>OCA\News\Activity\Provider</provider>
+        </providers>
+    </activity>
+
     <navigations>
         <navigation>
             <name>News</name>
