@@ -1,7 +1,12 @@
+import { showSuccess } from '@nextcloud/dialogs'
 import { shallowMount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import ShareItem from '../../../../src/components/ShareItem.vue'
 import { ShareService } from '../../../../src/dataservices/share.service'
+
+vi.mock('@nextcloud/dialogs', () => ({
+	showSuccess: vi.fn(),
+}))
 
 describe('AddFeed.vue', () => {
 	'use strict'
@@ -11,6 +16,8 @@ describe('AddFeed.vue', () => {
 		wrapper = shallowMount(ShareItem, {
 			propsData: {
 				itemId: 123,
+				itemUrl: 'https://example.com/article',
+				itemTitle: 'Example article',
 			},
 		})
 	})
@@ -49,6 +56,46 @@ describe('AddFeed.vue', () => {
 			await wrapper.vm.searchUsers()
 
 			expect(ShareService.fetchUsers).toBeCalled()
+		})
+	})
+
+	describe('copyLink()', () => {
+		it('should copy the article URL to the clipboard', async () => {
+			const writeText = vi.fn().mockResolvedValue(undefined)
+			Object.defineProperty(navigator, 'clipboard', {
+				configurable: true,
+				value: { writeText },
+			})
+
+			await wrapper.vm.copyLink()
+
+			expect(writeText).toHaveBeenCalledWith('https://example.com/article')
+			expect(showSuccess).toHaveBeenCalledWith('Article link copied to clipboard')
+			expect(wrapper.emitted('close')).toHaveLength(1)
+		})
+
+		it('should close and notify after copying from the URL field', () => {
+			wrapper.vm.onLinkCopied()
+
+			expect(showSuccess).toHaveBeenCalledWith('Article link copied to clipboard')
+			expect(wrapper.emitted('close')).toHaveLength(1)
+		})
+	})
+
+	describe('shareNatively()', () => {
+		it('should use the browser share API with the article URL', async () => {
+			const share = vi.fn().mockResolvedValue(undefined)
+			Object.defineProperty(navigator, 'share', {
+				configurable: true,
+				value: share,
+			})
+
+			await wrapper.vm.shareNatively()
+
+			expect(share).toHaveBeenCalledWith({
+				title: 'Example article',
+				url: 'https://example.com/article',
+			})
 		})
 	})
 

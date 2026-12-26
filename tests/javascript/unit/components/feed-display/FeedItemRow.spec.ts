@@ -160,6 +160,22 @@ describe('FeedItemRow.vue', () => {
 		expect(wrapper.vm.showShareMenu).toEqual(false)
 	})
 
+	it('should open the share menu with the article URL and title', () => {
+		const item = {
+			...mockItem,
+			id: 123,
+			url: 'https://example.com/article',
+			title: 'Example article',
+		}
+
+		wrapper.vm.openShareMenu(item)
+
+		expect(wrapper.vm.shareItem).toBe(123)
+		expect(wrapper.vm.shareUrl).toBe('https://example.com/article')
+		expect(wrapper.vm.shareTitle).toBe('Example article')
+		expect(wrapper.vm.showShareMenu).toBe(true)
+	})
+
 	describe('roomy display mode', () => {
 		const mountRoomy = (item: object) => shallowMount(FeedItemRow, {
 			props: { item, itemIndex: 1, itemCount: 1, fetchKey: 'all' },
