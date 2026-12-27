@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "ஊட்டை சேர்க்க",
     "Download" : "பதிவிறக்குக",
     "Close" : "மூடுக",
     "Web address" : "வலைய முகவரி",

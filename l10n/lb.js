@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Feed bäisetzen",
     "%1$s shared \"%2$s\" with you" : "%1$s huet \"%2$s\" mat dir gedeelt",
     "Unread articles" : "Ongeliesen Artikelen",
     "Shared with me" : "Mat mir gedeelt",

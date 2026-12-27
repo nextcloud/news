@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "ლენტის დამატება",
     "News" : "სიახლეები",
     "%1$s shared \"%2$s\" with you" : "%1$s-სგან გაგიზიარდათ \"%2$s\"",
     "Unread articles" : "წაუკითხავი არტიკლები",

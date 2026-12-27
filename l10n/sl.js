@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Dodaj vir",
     "News" : "Novice",
     "Someone" : "Nekdo",
     "%1$s shared \"%2$s\" with you" : "Uporabnik %1$s je omogočil souporabo \"%2$s\"",

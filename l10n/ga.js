@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Airteagal gan teideal",
+    "Add feed" : "Cuir beatha leis",
     "News" : "Nuacht",
     "an article" : "alt",
     "Someone" : "Duine éigin",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Fillteáin nuachta",
     "News articles" : "Ailt nuachta",
     "Shared with me" : "Roinnte liom",
-    "Untitled article" : "Airteagal gan teideal",
     "Background job mode for feed updates" : "Mód poist chúlra le haghaidh nuashonruithe beatha",
     "Feed update method is correctly configured." : "Tá an modh nuashonraithe beatha cumraithe i gceart.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Braitheadh ​​mód AJAX nó webcron! Ní dhéanfar d'fhothaí a nuashonrú!",

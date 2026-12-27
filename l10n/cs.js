@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Článek bez názvu",
     "News" : "Novinky",
     "an article" : "článek",
     "Someone" : "Někdo",
@@ -11,7 +12,6 @@ OC.L10N.register(
     "News folders" : "Složky novinek",
     "News articles" : "Nové články",
     "Shared with me" : "Sdíleno se mnou",
-    "Untitled article" : "Článek bez názvu",
     "Background job mode for feed updates" : "Režim úloha na pozadí pro aktualizace kanálu",
     "Feed update method is correctly configured." : "Metoda aktualizace kanálu není správně nastavená.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Zjištěn ajax nebo web cron režim! Kanály nebudou aktualizovány!",

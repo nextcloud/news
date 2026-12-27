@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "مقاله بدون عنوان",
+    "Add feed" : "افزودن خوراک",
     "News" : "اخبار",
     "an article" : "یک مقاله",
     "Someone" : "شخصی",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "پوشه‌های اخبار",
     "News articles" : "مقالات خبری",
     "Shared with me" : "اشتراک‌گذاری شده با من",
-    "Untitled article" : "مقاله بدون عنوان",
     "Background job mode for feed updates" : "حالت وظیفه پس‌زمینه برای به‌روزرسانی خوراک",
     "Feed update method is correctly configured." : "روش به‌روزرسانی خوراک به درستی پیکربندی شده است.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "حالت Ajax یا webcron شناسایی شد! خوراک‌های شما به‌روزرسانی نخواهند شد!",

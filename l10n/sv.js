@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Namnlös artikel",
+    "Add feed" : "Lägg till flöde",
     "News" : "Nyheter",
     "an article" : "en artikel",
     "Someone" : "Någon",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Nyhetsmappar",
     "News articles" : "Nyhetsartiklar",
     "Shared with me" : "Delat med mig",
-    "Untitled article" : "Namnlös artikel",
     "Background job mode for feed updates" : "Läge för bakgrundsjobb vid flödesuppdateringar",
     "Feed update method is correctly configured." : "Metoden för flödesuppdatering är korrekt konfigurerad.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Ajax- eller webcron-läge har identifierats! Dina flöden kommer inte att uppdateras!",

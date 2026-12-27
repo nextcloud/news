@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "يەم قوشۇڭ",
     "News" : "خەۋەرلەر",
     "Someone" : "بىرەيلەن",
     "%1$s shared \"%2$s\" with you" : "%1$s سىز بىلەن ئورتاقلاشتى \\ \"%2$s $ s \"",

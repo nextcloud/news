@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Aggiungi fonte",
     "News" : "Notizie",
     "Someone" : "Qualcuno",
     "%1$s shared \"%2$s\" with you" : "%1$s ha condiviso \"%2$s\" con te",

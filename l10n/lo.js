@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Add feed",
     "News" : "News",
     "Someone" : "ບາງຄົນ",
     "%1$s shared \"%2$s\" with you" : "%1$sແບ່ງປັນ\"%2$s\"ດ້ວຍທ່ານ",

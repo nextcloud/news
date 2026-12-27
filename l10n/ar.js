@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "مقالة بلا عنوان",
     "News" : "الأخبار",
     "an article" : "مقالة",
     "Someone" : "شخصٌ ما",
@@ -11,7 +12,6 @@ OC.L10N.register(
     "News folders" : "مجلدات الأخبار",
     "News articles" : "مقالات الأخبار",
     "Shared with me" : "تمّت مُشاركته معي",
-    "Untitled article" : "مقالة بلا عنوان",
     "Background job mode for feed updates" : "وضع مهام الخلفية لتحديثات اللُقم الإخبارية",
     "Feed update method is correctly configured." : "طريقة تحديث اللُقم الإخبارية مهيأة بشكل صحيح.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "تمّ اكتشاف وضعية Ajax أو webcron! سوف لن يتم تحديث إلقامك!",
@@ -112,6 +112,7 @@ OC.L10N.register(
     "Play audio" : "تشغيل الصوت",
     "Download audio" : "تنزيل الصوت",
     "Download video" : "تنزيل الفيديو",
+    "Mark all as read" : "تحديد الكل كمقروء",
     "Refresh list" : "تحديث القائمة",
     "Open website" : "فتح الموقع",
     "Keep article unread" : "إبقاء المقالة غير مقروءة",

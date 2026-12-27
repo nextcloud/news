@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Straipsnis be pavadinimo",
+    "Add feed" : "Pridėti kanalą",
     "News" : "Naujienos",
     "an article" : "straipsnis",
     "Someone" : "Kažkas",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Naujienų aplankai",
     "News articles" : "Naujienų straipsniai",
     "Shared with me" : "Bendrinta su manimi",
-    "Untitled article" : "Straipsnis be pavadinimo",
     "Background job mode for feed updates" : "Fono užduočių režimas naujienų srauto atnaujinimams",
     "Feed update method is correctly configured." : "Srauto atnaujinimo metodas yra tinkamai sukonfigūruotas.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Aptikta AJAX ar webcron veiksena! Jūsų kanalai nebus atnaujinti!",

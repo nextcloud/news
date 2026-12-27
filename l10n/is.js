@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Bæta við fréttastraum",
     "News" : "Fréttir",
     "%1$s shared \"%2$s\" with you" : "%1$s deildi \"%2$s\" með þér",
     "Unread articles" : "Ólesnar greinar",

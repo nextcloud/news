@@ -21,6 +21,7 @@ OC.L10N.register(
     "Delete" : "মুছে",
     "from" : "হইতে",
     "by" : "কর্তৃক",
+    "Mark all as read" : "সব পঠিত হিসেবে চিহ্নিত কর",
     "Always" : "সর্বদা",
     "General" : "সাধারণ",
     "Import" : "আমদানি",

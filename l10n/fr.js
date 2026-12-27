@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Article sans titre ",
+    "Add feed" : "Ajouter un flux",
     "News" : "News",
     "an article" : "un article",
     "Someone" : "Quelqu'un",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Dossiers dans News",
     "News articles" : "Articles dans News",
     "Shared with me" : "Partagé avec moi",
-    "Untitled article" : "Article sans titre ",
     "Background job mode for feed updates" : "Mode de la tâche d'arrière-plan pour les mises à jour de flux",
     "Feed update method is correctly configured." : "La méthode de mise à jour des flux est correctement configurée.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Mode Ajax ou Webcron détecté ! Vos flux ne seront pas mis à jour !",

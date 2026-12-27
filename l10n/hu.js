@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Névtelen cikk",
+    "Add feed" : "Hírcsatorna hozzáadása",
     "News" : "Hírek",
     "an article" : "egy cikk",
     "Someone" : "Valaki",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Hírek mappái",
     "News articles" : "Hírcikkek",
     "Shared with me" : "Megosztva velem",
-    "Untitled article" : "Névtelen cikk",
     "Background job mode for feed updates" : "Háttérfeladat mód a hírfolyam-frissítésekhez",
     "Feed update method is correctly configured." : "A hírfolyam-frissítési mód helyesen van beállítva.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Ajax vagy webcron mód észlelve. A hírcsatornái nem lesznek frissítve.",

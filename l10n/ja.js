@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "フィードを追加",
     "News" : "ニュース",
     "Someone" : "誰か",
     "%1$s shared \"%2$s\" with you" : "%1$s は \"%2$s\" をあなたと共有しました",

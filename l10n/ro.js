@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Articol fără titlu",
+    "Add feed" : "Adaugă fluxul",
     "News" : "Noutăți",
     "an article" : "un articol",
     "Someone" : "Cineva",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Dosare de știri",
     "News articles" : "Articole de știri",
     "Shared with me" : "Partajat cu mine",
-    "Untitled article" : "Articol fără titlu",
     "Background job mode for feed updates" : "Modul sarcinilor de fundal pentru actualizarea fluxurilor",
     "Feed update method is correctly configured." : "Metoda de actualizare a fluxurilor este configurată corect.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "S-a detectat modul Ajax sau webcron! Fluxurile tale nu vor fi actualizate!",

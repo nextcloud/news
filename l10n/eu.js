@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Izenbururik gabeko artikulua",
+    "Add feed" : "Gehitu jarioa",
     "News" : "Berriak",
     "an article" : "artikulu bat",
     "Someone" : "Norbait",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Albiste karpetak",
     "News articles" : "Artikulu berriak",
     "Shared with me" : "Nirekin partekatuta",
-    "Untitled article" : "Izenbururik gabeko artikulua",
     "Background job mode for feed updates" : "Jarioen eguneraketetarako atzeko planoko lanen modua",
     "Feed update method is correctly configured." : "Jarioak eguneratzeko metodoa behar bezala konfiguratuta dago.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Ajax edo webcron modua detektatu da! Zure jarioak ez dira eguneratuko!",

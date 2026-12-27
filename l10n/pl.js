@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Artykuł bez tytułu",
+    "Add feed" : "Dodaj kanał",
     "News" : "Wiadomości",
     "an article" : "artykuł",
     "Someone" : "Ktoś",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Katalogi z wiadomościami",
     "News articles" : "Artykuły z wiadomościami",
     "Shared with me" : "Udostępnione dla mnie",
-    "Untitled article" : "Artykuł bez tytułu",
     "Background job mode for feed updates" : "Tryb zadań w tle dla aktualizacji kanałów",
     "Feed update method is correctly configured." : "Metoda aktualizacji kanałów jest poprawnie skonfigurowana.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Wykryto ustawienie Ajax lub webcron! Twoje kanały nie będą aktualizowane!",

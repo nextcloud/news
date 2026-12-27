@@ -66,6 +66,7 @@ OC.L10N.register(
     "Play audio" : "Стартирай аудио",
     "Download audio" : "Изтегли аудио",
     "Download video" : "Изтегли видео",
+    "Mark all as read" : "Маркирай всички като прочетени",
     "Open website" : "Отвори интернет станица",
     "Keep article unread" : "Постоянното означаване като непрочетена",
     "Toggle keep current article unread" : "Промяна запазва статуса на статията като непрочетена",

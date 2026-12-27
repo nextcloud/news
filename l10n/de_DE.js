@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Artikel ohne Titel",
     "News" : "News",
     "an article" : "Ein Artikel",
     "Someone" : "Jemand",
@@ -11,7 +12,6 @@ OC.L10N.register(
     "News folders" : "Nachrichtenordner",
     "News articles" : "Nachrichtenartikel",
     "Shared with me" : "Mit mir geteilt",
-    "Untitled article" : "Artikel ohne Titel",
     "Background job mode for feed updates" : "Hintergrund-Aufgabenmodus für Feedaktualisierungen",
     "Feed update method is correctly configured." : "Die Feed-Aktualisierungsmethode ist korrekt eingerichtet.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Ajax oder ein webbasierter Cron-Modus gefunden! Ihre Feeds werden nicht aktualisiert!",

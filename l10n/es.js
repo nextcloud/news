@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Artículo sin título",
+    "Add feed" : "Añadir canal",
     "News" : "Noticias",
     "an article" : "un artículo",
     "Someone" : "Alguien",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Carpetas nuevas",
     "News articles" : "Artículos de noticias",
     "Shared with me" : "Compartido conmigo",
-    "Untitled article" : "Artículo sin título",
     "Background job mode for feed updates" : "Modo en segundo plano para actualizar fuentes",
     "Feed update method is correctly configured." : "El método para actualizar fuentes ha sido configurado correctamente.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "¡Detectado modo Ajax o webcron! ¡Tus fuentes no se actualizarán!",

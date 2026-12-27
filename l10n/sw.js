@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Ongeza malisho",
     "News" : "Habari",
     "Someone" : "Mtu fulani",
     "%1$s shared \"%2$s\" with you" : "%1$s shirikiwa \"%2$s\" na wewe",

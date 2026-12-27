@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "未命名文章",
+    "Add feed" : "新增訂閱",
     "News" : "新聞",
     "an article" : "文章",
     "Someone" : "某人",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "新聞資料夾",
     "News articles" : "新聞文章",
     "Shared with me" : "與我分享",
-    "Untitled article" : "未命名文章",
     "Background job mode for feed updates" : "feed 更新的背景作業模式",
     "Feed update method is correctly configured." : "Feed 更新方法已正確設定。",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "偵測到 Ajax 或 webcron！您的 feed 將無法更新！",

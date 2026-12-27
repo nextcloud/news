@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Unavngivet artikel",
     "News" : "Nyheder",
     "an article" : "en artikel",
     "Someone" : "Nogen",
@@ -11,7 +12,6 @@ OC.L10N.register(
     "News folders" : "Nyhedsmapper",
     "News articles" : "Nyhedsartikler",
     "Shared with me" : "Delt med mig",
-    "Untitled article" : "Unavngivet artikel",
     "Background job mode for feed updates" : "Baggrundsjobtilstand for opdatering af feeds",
     "Feed update method is correctly configured." : "Metoden til opdatering af feeds er korrekt konfigureret.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Ajax- eller webcron-tilstand registreret! Dine feeds bliver ikke opdateret!",

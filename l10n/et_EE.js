@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Pealkirjata artikkel",
+    "Add feed" : "Lisa uudivoog",
     "News" : "Uudised",
     "an article" : "artikkel",
     "Someone" : "Keegi",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Uudiste kaustad",
     "News articles" : "Uudiste artiklid",
     "Shared with me" : "Jagatud minuga",
-    "Untitled article" : "Pealkirjata artikkel",
     "Background job mode for feed updates" : "Taustateenuse lahendus uudisvoogude uuendamiseks",
     "Feed update method is correctly configured." : "Uudisvoo uuendamise meetod on korrektselt seadistatud.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Kasutusel on ajax või webcron! Su uudisvood jäävad uuendamata!",

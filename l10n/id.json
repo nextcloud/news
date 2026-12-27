@@ -1,4 +1,6 @@
 { "translations": {
+    "Untitled article" : "Artikel tanpa judul",
+    "Add feed" : "Tambah feed",
     "News" : "Berita",
     "an article" : "sebuah artikel",
     "Someone" : "Seseorang",
@@ -9,7 +11,6 @@
     "News folders" : "Folder berita",
     "News articles" : "Artikel berita",
     "Shared with me" : "Dibagikan dengan saya",
-    "Untitled article" : "Artikel tanpa judul",
     "Background job mode for feed updates" : "Mode tugas latar belakang untuk pembaruan feed",
     "Feed update method is correctly configured." : "Metode pembaruan feed telah dikonfigurasi dengan benar.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Mode AJAX atau Webcron dideteksi! Umpan Anda tidak akan diperbarui!",

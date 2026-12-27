@@ -20,6 +20,7 @@ OC.L10N.register(
     "Delete" : "Sil",
     "from" : "ondan",
     "by" : "onunla",
+    "Mark all as read" : "Hamısını oxunulmuş kimi qeydə al",
     "Always" : "Həmişə",
     "Never" : "Heç vaxt",
     "General" : "Ümumi",

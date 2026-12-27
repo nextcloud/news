@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Başlıksız yazı",
+    "Add feed" : "Akış ekle",
     "News" : "Haberler",
     "an article" : "bir yazı",
     "Someone" : "Biri",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Haberler klasörleri",
     "News articles" : "Haber yazıları",
     "Shared with me" : "Benimle paylaşılanlar",
-    "Untitled article" : "Başlıksız yazı",
     "Background job mode for feed updates" : "Akış güncellemelerinin arka plan görevi kipi",
     "Feed update method is correctly configured." : "Akış güncelleme yöntemi doğru yapılandırılmış.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Ajax ya da internet zamanlanmış görev kipi algılandı! Akışlarınız güncellenmeyecek!",

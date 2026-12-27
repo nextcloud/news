@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Άρθρο χωρίς τίτλο",
+    "Add feed" : "Προσθήκη ροής",
     "News" : "Ειδήσεις",
     "an article" : "ένα άρθρο",
     "Someone" : "Κάποιος",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Φάκελοι ειδήσεων",
     "News articles" : "Άρθρα ειδήσεων",
     "Shared with me" : "Διαμοιρασμένα με εμένα",
-    "Untitled article" : "Άρθρο χωρίς τίτλο",
     "Background job mode for feed updates" : "Λειτουργία εργασιών παρασκηνίου για ενημερώσεις ροών",
     "Feed update method is correctly configured." : "Η μέθοδος ενημέρωσης ροών έχει ρυθμιστεί σωστά.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Εντοπίστηκε λειτουργία Ajax ή webcron! Οι ροές σας δεν θα ενημερωθούν!",

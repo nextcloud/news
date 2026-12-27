@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Artigo sem título",
+    "Add feed" : "Adicionar feed",
     "News" : "Notícias",
     "an article" : "um artigo",
     "Someone" : "Alguém",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Novas pastas",
     "News articles" : "Artigos de notícias",
     "Shared with me" : "Partilhadas comigo",
-    "Untitled article" : "Artigo sem título",
     "Background job mode for feed updates" : "Modo de tarefa em segundo plano para atualizações de feed",
     "Feed update method is correctly configured." : "O método de atualização do feed está configurado corretamente.",
     "An RSS/Atom feed reader" : "Leitor de feeds RSS/Atom",

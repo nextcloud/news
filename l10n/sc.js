@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Agiunghe fonte",
     "News" : "Noas",
     "Someone" : "Calecuna persone",
     "%1$s shared \"%2$s\" with you" : "%1$s at cumpartzidu \"%2$s\" cun tegus",

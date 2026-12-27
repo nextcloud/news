@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Shtoni prurje",
     "News" : "Lajme",
     "%1$s shared \"%2$s\" with you" : "%1$s ndau me ju \"%2$s\"",
     "Unread articles" : "Artikujt e palexuar",

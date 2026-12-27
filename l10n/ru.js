@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Статья без названия",
+    "Add feed" : "Добавить ленту",
     "News" : "Новости",
     "an article" : "статья",
     "Someone" : "Пользователь",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Папки новостей",
     "News articles" : "Статьи новостей",
     "Shared with me" : "Поделились с вами",
-    "Untitled article" : "Статья без названия",
     "Background job mode for feed updates" : "Режим фоновых задач для обновления лент",
     "Feed update method is correctly configured." : "Метод обновления ленты новостей настроен правильно.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Обнаружен режим планировщика задач Ajax или webcron! Ленты не будут обновляться!",

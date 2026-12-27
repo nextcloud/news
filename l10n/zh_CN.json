@@ -1,4 +1,6 @@
 { "translations": {
+    "Untitled article" : "无标题文章",
+    "Add feed" : "添加订阅源",
     "News" : "新闻",
     "an article" : "一篇文章",
     "Someone" : "某人",
@@ -9,7 +11,6 @@
     "News folders" : "新闻文件夹",
     "News articles" : "新闻文章",
     "Shared with me" : "与我分享",
-    "Untitled article" : "无标题文章",
     "Background job mode for feed updates" : "用于订阅源更新的后台作业模式",
     "Feed update method is correctly configured." : "订阅源更新方法已正确配置。",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "检测到 Ajax 或 Webcron 模式！您的订阅源将不会更新！",

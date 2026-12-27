@@ -1,6 +1,8 @@
 OC.L10N.register(
     "news",
     {
+    "Untitled article" : "Članak bez naslova",
+    "Add feed" : "Dodaj sažetak",
     "News" : "Vijesti",
     "an article" : "članak",
     "Someone" : "Netko",
@@ -11,7 +13,6 @@ OC.L10N.register(
     "News folders" : "Mape vijesti",
     "News articles" : "Članci vijesti",
     "Shared with me" : "Dijeljeno sa mnom",
-    "Untitled article" : "Članak bez naslova",
     "Background job mode for feed updates" : "Pozadinski način rada ažuriranje izvora",
     "Feed update method is correctly configured." : "Način ažuriranja izvora ispravno je konfiguriran.",
     "Ajax or webcron mode detected! Your feeds will not be updated!" : "Otkriven je Ajax ili webcron! Vaši sažeci neće biti ažurirani!",
