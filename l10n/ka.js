@@ -78,6 +78,7 @@ OC.L10N.register(
     "Toggle keep current article unread" : "Toggle keep current article unread",
     "Remove keep article unread" : "Remove keep article unread",
     "Default" : "Default",
+    "Compact" : "Compact",
     "Off" : "Off",
     "Never" : "Never",
     "General" : "General",

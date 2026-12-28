@@ -20,6 +20,7 @@ OC.L10N.register(
     "Mark unread" : "Nodi heb ei ddarllen",
     "by" : "gan",
     "Mark all as read" : "Marcio'r cyfan wedi'u darllen",
+    "Compact" : "Compact",
     "General" : "Cyffredinol",
     "Import" : "Mewnforio",
     "Export" : "Allforio",

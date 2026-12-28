@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "Добави емисията",
     "News" : "Новини",
     "Someone" : "Някой",
     "%1$s shared \"%2$s\" with you" : "%1$s сподели с вас \"%2$s\"",

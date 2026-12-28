@@ -56,6 +56,7 @@ OC.L10N.register(
     "Toggle keep current article unread" : "החלפת מצב סימון מאמר כלא נקרא",
     "Remove keep article unread" : "ביטול השארת מאמר עם סימון לא נקרא",
     "Default" : "ברירת מחדל",
+    "Compact" : "Compact",
     "Never" : "מעולם לא",
     "General" : "כללי",
     "Disable mark read through scrolling" : "ניטרול סימון כנקרא בעקבות גלילה",

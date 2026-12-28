@@ -66,6 +66,7 @@ OC.L10N.register(
     "Toggle keep current article unread" : "Còmmunta su mantenimentu de s'artìculu comente non lèghidu",
     "Remove keep article unread" : "Boga su mantenimentu de s'artìculu comente non lèghidu",
     "Default" : "Predefinidu",
+    "Compact" : "Compact",
     "Always" : "Semper",
     "Never" : "Mai",
     "Disable mark read through scrolling" : "Disativa su de marcare comente non lèghidu in s'iscurrimentu",

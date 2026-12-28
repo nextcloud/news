@@ -2,6 +2,7 @@ OC.L10N.register(
     "news",
     {
     "Untitled article" : "Článek bez názvu",
+    "Add feed" : "Přidat kanál",
     "News" : "Novinky",
     "an article" : "článek",
     "Someone" : "Někdo",

@@ -21,6 +21,7 @@ OC.L10N.register(
     "from" : "ondan",
     "by" : "onunla",
     "Mark all as read" : "Hamısını oxunulmuş kimi qeydə al",
+    "Compact" : "Compact",
     "Always" : "Həmişə",
     "Never" : "Heç vaxt",
     "General" : "Ümumi",

@@ -40,6 +40,7 @@ OC.L10N.register(
     "Keep article unread" : "Marcar l'article coma pas legit",
     "Toggle keep current article unread" : "Marcar l'article coma Legit / Non legit",
     "Remove keep article unread" : "Marcar l'article coma legit",
+    "Compact" : "Compact",
     "Off" : "Atudat",
     "Always" : "Totjorn",
     "Never" : "Jamai",

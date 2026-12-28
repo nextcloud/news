@@ -1,6 +1,7 @@
 OC.L10N.register(
     "news",
     {
+    "Add feed" : "ফিড যোগ কর",
     "Unread articles" : "অপঠিত লেখা",
     "Download" : "ডাউনলোড",
     "Close" : "বন্ধ",
@@ -22,6 +23,7 @@ OC.L10N.register(
     "from" : "হইতে",
     "by" : "কর্তৃক",
     "Mark all as read" : "সব পঠিত হিসেবে চিহ্নিত কর",
+    "Compact" : "Compact",
     "Always" : "সর্বদা",
     "General" : "সাধারণ",
     "Import" : "আমদানি",

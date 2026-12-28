@@ -72,6 +72,7 @@ OC.L10N.register(
     "Keep article unread" : "Mantener el artículo como no-leído",
     "Toggle keep current article unread" : "Alternar mantener artículo actual como no leído",
     "Remove keep article unread" : "Eliminar mantener artículo como no leído",
+    "Compact" : "Compact",
     "Vertical" : "Vertical",
     "Horizontal" : "Horizontal",
     "Off" : "Apagado",

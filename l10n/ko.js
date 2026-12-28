@@ -73,6 +73,7 @@ OC.L10N.register(
     "Toggle keep current article unread" : "현재 글 읽지 않은 상태로 유지 전환",
     "Remove keep article unread" : "읽지 않은 상태로 유지하지 않음",
     "Default" : "디폴트",
+    "Compact" : "Compact",
     "Vertical" : "세로",
     "Horizontal" : "가로",
     "Always" : "항상",

@@ -12,6 +12,7 @@ OC.L10N.register(
     "Rename" : "नाम बदलें",
     "Delete" : "Delete",
     "Default" : "डिफ़ॉल्ट",
+    "Compact" : "Compact",
     "Never" : "कभी नहीं",
     "General" : "सामान्य",
     "Appearance" : "दिखावट",

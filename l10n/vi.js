@@ -32,6 +32,7 @@ OC.L10N.register(
     "by" : "bởi",
     "Mark all as read" : "Đánh dấu tất cả là đã đọc",
     "Open website" : "Mở trang web",
+    "Compact" : "Compact",
     "Off" : "Tắt",
     "Always" : "Luôn luôn",
     "Never" : "Không bao giờ",

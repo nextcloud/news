@@ -33,6 +33,7 @@ OC.L10N.register(
     "by" : "de",
     "Mark all as read" : "Marki ĉion kiel legita",
     "Open website" : "Malfermi TTT-ejon",
+    "Compact" : "Compact",
     "Always" : "Ĉiam",
     "Never" : "Neniam",
     "General" : "Ĝenerala",

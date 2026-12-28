@@ -17,6 +17,7 @@ OC.L10N.register(
     "Delete" : "លុប",
     "from" : "ពី",
     "by" : "ដោយ",
+    "Compact" : "Compact",
     "Always" : "រាល់ពេល",
     "General" : "ទូទៅ",
     "Import" : "នាំយកចូល",

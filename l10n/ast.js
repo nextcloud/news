@@ -52,6 +52,7 @@ OC.L10N.register(
     "Download video" : "Baxar el videu",
     "Open website" : "Abrir el sitiu web",
     "Default" : "Por defeutu",
+    "Compact" : "Compact",
     "Vertical" : "Vertical",
     "Horizontal" : "Horizontal",
     "Off" : "Non",

@@ -15,6 +15,7 @@ OC.L10N.register(
     "Delete" : "நீக்குக",
     "from" : "இலிருந்து",
     "by" : "மூலம்",
+    "Compact" : "Compact",
     "General" : "பொதுவான",
     "Import" : "இறக்குமதி",
     "Export" : "ஏற்றுமதி",

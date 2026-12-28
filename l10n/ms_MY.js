@@ -17,6 +17,7 @@ OC.L10N.register(
     "from" : "dari",
     "by" : "oleh",
     "Default" : "Lalai",
+    "Compact" : "Compact",
     "Never" : "Tidak pernah",
     "General" : "Umum",
     "Appearance" : "Penampilan",

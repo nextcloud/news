@@ -15,6 +15,7 @@ OC.L10N.register(
     "Newest first" : "As ùire an toiseach",
     "Oldest first" : "As sine an toiseach",
     "Default" : "Bunaiteach",
+    "Compact" : "Compact",
     "General" : "Coitcheann",
     "Media" : "Meadhanan",
     "Refresh" : "Ath-nuadhaich",

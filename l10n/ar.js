@@ -2,6 +2,7 @@ OC.L10N.register(
     "news",
     {
     "Untitled article" : "مقالة بلا عنوان",
+    "Add feed" : "إضافة موجز",
     "News" : "الأخبار",
     "an article" : "مقالة",
     "Someone" : "شخصٌ ما",

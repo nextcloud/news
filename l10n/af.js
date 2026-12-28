@@ -27,6 +27,7 @@ OC.L10N.register(
     "Play audio" : "Speel oudio af",
     "Download audio" : "Laai oudio af",
     "Download video" : "Laai video af",
+    "Compact" : "Compact",
     "Import" : "Invoer",
     "Export" : "Voer uit",
     "Keyboard shortcuts" : "Sneltoetse",

@@ -2,6 +2,7 @@ OC.L10N.register(
     "news",
     {
     "Untitled article" : "Article sense títol",
+    "Add feed" : "Afegeix canal",
     "News" : "Notí­cies",
     "an article" : "un article",
     "Someone" : "Algú",
@@ -53,8 +54,8 @@ OC.L10N.register(
     "Delete unread articles automatically" : "Suprimeix automàticament els articles no llegits",
     "Enable this if you also want to delete unread articles." : "Habiliteu-ho si també voleu suprimir articles no llegits.",
     "How many redirects the feed fetcher should follow." : "Quantes redireccions hauria de suportar el descarregador de canals.",
-    "Maximum number of seconds to wait for an RSS or Atom feed to load; if it takes longer the update will be aborted." : "Nombre màxim de segons per esperar que carregui un canal RSS o Atom; si pren més temps, l'actualització serà cancel·lada.",
-    "If provided, the URL of this service will be queried to display the feeds in the explore feed section. To fall back to the built in explore service, leave this input empty." : "Si es proporciona, es consultarà l'URL d'aquest servei per mostrar els canals a la secció d'exploració de canals. Per tornar al servei d'exploració integrat, deixeu aquest camp buit.",
+    "Maximum number of seconds to wait for an RSS or Atom feed to load; if it takes longer the update will be aborted." : "Temps màxim d'espera, en segons, perquè es carregui un canal RSS o Atom. Si se supera aquest temps, es cancel·larà l'actualització.",
+    "If provided, the URL of this service will be queried to display the feeds in the explore feed section. To fall back to the built in explore service, leave this input empty." : "Si es proporciona, es consultarà l'URL d'aquest servei per a mostrar els canals a la secció d'exploració de canals. Per tornar al servei d'exploració integrat, deixeu aquest camp buit.",
     "Interval in seconds in which the feeds will be updated." : "Interval en segons en què s'actualitzaran els canals de continguts.",
     "Use next update time for feed updates" : "Utilitzeu l'hora de la  següent actualització per a les actualitzacions del canal",
     "Enable this to use the calculated next update time for feed updates. Disable to update feeds based solely on the update interval." : "Activeu-ho per utilitzar l'hora d'actualització calculada per a les actualitzacions del canal. Inhabiliteu-ho per actualitzar els canals basats únicament en l'interval d'actualització.",

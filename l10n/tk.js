@@ -15,6 +15,7 @@ OC.L10N.register(
     "Newest first" : "Täze ilkinji",
     "Oldest first" : "Ilki bilen iň köne",
     "Default" : "Bellenen",
+    "Compact" : "Compact",
     "General" : "Esasy",
     "Media" : "Mediýa",
     "Refresh" : "Täzelemek",

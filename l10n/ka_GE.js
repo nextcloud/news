@@ -53,6 +53,7 @@ OC.L10N.register(
     "Toggle keep current article unread" : "გადართეთ არტიკლის წაუკთხავად დატოვება",
     "Remove keep article unread" : "მოაშორეთ არტიკლს წაუკითხავად დატოვება",
     "Default" : "საწყისი პარამეტრები",
+    "Compact" : "Compact",
     "Never" : "არასდროს",
     "General" : "ზოგადი",
     "Disable mark read through scrolling" : "გადახვევით წაკითხულად ქცევის გათიშვა",

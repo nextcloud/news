@@ -11,6 +11,7 @@ OC.L10N.register(
     "Share" : "﻿ಹಂಚಿಕೊಳ್ಳಿ",
     "Rename" : "﻿ಮರುಹೆಸರಿಸು",
     "Delete" : "﻿ಅಳಿಸಿ",
+    "Compact" : "Compact",
     "Import" : "ಆಮದು",
     "Export" : "ರಫ್ತು",
     "Cancel" : "Cancel",

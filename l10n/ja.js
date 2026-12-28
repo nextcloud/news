@@ -86,6 +86,7 @@ OC.L10N.register(
     "Toggle keep current article unread" : "現在の記事の未読を切り替え",
     "Remove keep article unread" : "記事の未読保持を解除",
     "Default" : "デフォルト",
+    "Compact" : "Compact",
     "Vertical" : "垂直",
     "Horizontal" : "水平",
     "Off" : "オフ",

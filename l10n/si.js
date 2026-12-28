@@ -18,6 +18,7 @@ OC.L10N.register(
     "from" : "සිට",
     "Mark all as read" : "සියල්ල කියවූ ලෙස සලකුණු කරන්න",
     "Open website" : "වියමන අඩවිය විවෘත කරන්න",
+    "Compact" : "Compact",
     "General" : "සමාන්‍යය",
     "Cancel" : "Cancel",
     "{count} selected" : "{count} ක් තෝරා ඇත",

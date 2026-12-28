@@ -31,6 +31,7 @@ OC.L10N.register(
     "Download video" : "Video eroflueden",
     "Open website" : "Oppe Websäit",
     "Default" : "Standard",
+    "Compact" : "Compact",
     "Never" : "Ni",
     "General" : "Allgemeng",
     "Media" : "Medien",
