@@ -2,6 +2,7 @@ OC.L10N.register(
     "news",
     {
     "Untitled article" : "Article sense títol",
+    "_%n unread item_::_%n unread items_" : ["%n element per llegir","%n elements per llegir"],
     "Add feed" : "Afegeix canal",
     "News" : "Notí­cies",
     "an article" : "un article",
