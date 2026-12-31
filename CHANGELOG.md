@@ -8,17 +8,23 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 ### Fixed
 
 ### Added
-- Add initial Nextcloud activity events for adding, deleting and moving feeds.
-- Add copy article link option to share menu.
-- Open the website of an article in a new tab with a middle click or Ctrl and click anywhere on its row in the list.
-- Add a button to open or close the article pane to the header of the article lists.
 
 ### Changed
 
 ### Fixed
-- Show the icons of the dashboard widgets when the app is not installed in the `apps` folder.
+- Show the icons of the dashboard widgets when the app is not installed in the `apps` folder. (#4125)
 
 # Releases
+## [30.1.0] - 2026-12-31
+This release includes the changes from 30.1.0-beta.1 and 30.1.0-beta.2.
+### Added
+- Add initial Nextcloud activity events for adding, deleting and moving feeds. (#4122)
+- Add copy article link option to share menu. (#4123)
+- Open the website of an article in a new tab with a middle click or Ctrl and click anywhere on its row in the list. (#4128)
+- Add a button to open or close the article pane to the header of the article lists. (#4124)
+### Fixed
+- Show the icons of the dashboard widgets when the app is not installed in the `apps` folder. (#4125)
+
 ## [30.1.0.beta.2] - 2026-12-26
 ### Fixed
 - Show the button back to the article list when split mode is off, it was hidden below the navigation toggle. (#4117)
