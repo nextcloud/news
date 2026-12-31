@@ -41,5 +41,17 @@ describe('share.service.ts', () => {
 			args = axios.post.mock.calls[2]
 			expect(args[0]).toContain('345/share/share2')
 		})
+
+		it('should return true after sharing with all users', async () => {
+			axios.post.mockResolvedValue({})
+
+			await expect(ShareService.share(123, ['alice', 'bob'])).resolves.toBe(true)
+		})
+
+		it('should not make POST requests for an empty user list', async () => {
+			await expect(ShareService.share(123, [])).resolves.toBe(true)
+
+			expect(axios.post).not.toHaveBeenCalled()
+		})
 	})
 })
