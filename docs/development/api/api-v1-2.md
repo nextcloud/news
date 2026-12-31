@@ -432,6 +432,7 @@ The following attributes are **not sanitized** meaning: including them in your w
 * **enclosureLink**
 * **mediaThumbnail**
 * **mediaDescription**
+* **categories**
 
 #### Types
 
@@ -439,6 +440,7 @@ The following attributes are **not sanitized** meaning: including them in your w
 |------------------|---------|--------------|
 | author           | null    | string\|null |
 | body             |         | string\|null |
+| categories       |         | string[]\|null |
 | contentHash      |         | string\|null |
 | enclosureLink    |         | string\|null |
 | enclosureMime    |         | string\|null |
@@ -458,6 +460,8 @@ The following attributes are **not sanitized** meaning: including them in your w
 | unread           | false   | bool         |
 | updatedDate      | null    | null         |
 | url              |         | string\|null |
+
+`categories` contains the category labels from the feed. It is an empty array if the feed has none for the item, and `null` if none were ever stored, for example for imported items.
 
 #### Get items
 
@@ -505,6 +509,7 @@ The following attributes are **not sanitized** meaning: including them in your w
       "rtl": false, // new in 6.0.2
       "lastModified": 1367273003,
       "fingerprint": "0123456789abcdef0123456789abcdef", // new in 8.4.0 MD5 hash over title, URL, body and enclosure link. Same fingerprint means same item and it's advised to locally mark the other one read as well and filter out duplicates in folder and all articles view
+      "categories": ["KDE", "Linux"],
       "contentHash": "08ffbcf94bd95a1faa6e9e799cc29054"
     }, // etc
   ]
@@ -590,6 +595,7 @@ This is used to stay up to date.
       "rtl": false,
       "lastModified": 1367273003,
       "fingerprint": "0123456789abcdef0123456789abcdef", // new in 8.4.0 MD5 hash over title, URL, body and enclosure link. Same fingerprint means same item and it's advised to locally mark the other one read as well and filter out duplicates in folder and all articles view
+      "categories": ["KDE", "Linux"],
       "contentHash": "08ffbcf94bd95a1faa6e9e799cc29054"
     }, // etc
   ]
