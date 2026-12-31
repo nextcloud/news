@@ -8,6 +8,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 ### Fixed
 
 ### Added
+- Mark an article as read when the same article (same GUID and URL) was already fetched through another feed of the same user, so articles published in several feeds of one site show up as unread only once (#3081)
 
 ### Changed
 

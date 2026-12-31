@@ -136,6 +136,12 @@ class ItemServiceV2 extends Service
             ]
         );
 
+        if ($userId !== null && $diagnosis['action'] !== 'unchanged' && $item->isUnread()
+            && $this->isDuplicateInOtherFeed($item, $userId)
+        ) {
+            $item->setUnread(false);
+        }
+
         if ($diagnosis['action'] !== 'inserted') {
             if ($diagnosis['action'] === 'unchanged') {
                 $item->resetUpdatedFields();
@@ -159,6 +165,27 @@ class ItemServiceV2 extends Service
             $this->dispatcher->dispatchTyped(new ItemCreatedEvent($inserted, $userId));
         }
         return $inserted;
+    }
+
+    /**
+     * Whether the user already got this article through another feed.
+     *
+     * The copy that was stored first stays untouched, so exactly one copy of
+     * an article that is published in several feeds is presented as unread.
+     */
+    private function isDuplicateInOtherFeed(Item $item, string $userId): bool
+    {
+        if ($item->getGuidHash() === null) {
+            return false;
+        }
+
+        return $this->mapper->existsInOtherFeed(
+            $userId,
+            $item->getFeedId(),
+            $item->getGuidHash(),
+            $item->getUrl(),
+            $item->getId()
+        );
     }
 
     /**

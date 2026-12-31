@@ -470,6 +470,57 @@ class ItemServiceTest extends TestCase
         $this->assertEquals($item, $result);
     }
 
+    public function testInsertOrUpdateMarksDuplicateFromOtherFeedRead()
+    {
+        $item = new Item();
+        $item->setUnread(true);
+        $item->setFeedId(2);
+        $item->setGuidHash('dup');
+        $item->setUrl('https://example.com/a');
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->with(2, 'dup')
+            ->will($this->throwException(new DoesNotExistException('exception')));
+
+        $this->mapper->expects($this->once())
+            ->method('existsInOtherFeed')
+            ->with('jack', 2, 'dup', 'https://example.com/a', null)
+            ->will($this->returnValue(true));
+
+        $this->mapper->expects($this->once())
+            ->method('insert')
+            ->will($this->returnArgument(0));
+
+        $result = $this->class->insertOrUpdate($item, FEED::UPDATE_MODE_NORMAL, 0, 'jack');
+
+        $this->assertFalse($result->isUnread());
+    }
+
+    public function testInsertOrUpdateKeepsItemUnreadWithoutDuplicate()
+    {
+        $item = new Item();
+        $item->setUnread(true);
+        $item->setFeedId(2);
+        $item->setGuidHash('dup');
+
+        $this->mapper->expects($this->once())
+            ->method('findByGuidHash')
+            ->will($this->throwException(new DoesNotExistException('exception')));
+
+        $this->mapper->expects($this->once())
+            ->method('existsInOtherFeed')
+            ->will($this->returnValue(false));
+
+        $this->mapper->expects($this->once())
+            ->method('insert')
+            ->will($this->returnArgument(0));
+
+        $result = $this->class->insertOrUpdate($item, FEED::UPDATE_MODE_NORMAL, 0, 'jack');
+
+        $this->assertTrue($result->isUnread());
+    }
+
     public function testUnreadAgeClassification()
     {
         $oldItem = new Item();
