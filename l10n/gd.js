@@ -9,6 +9,7 @@ OC.L10N.register(
     "Password" : "Facal-faire",
     "New folder" : "Pasgan ùr",
     "Move" : "Gluais",
+    "Copy" : "Dèan lethbhreac",
     "Share" : "Co-roinn",
     "Rename" : "Thoir ainm ùr air",
     "Delete" : "Sguab às",

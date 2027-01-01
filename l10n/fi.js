@@ -40,6 +40,7 @@ OC.L10N.register(
     "No article selected" : "Artikkelia ei ole valittu",
     "Show all articles" : "Näytä kaikki artikkelit",
     "Move" : "Siirrä",
+    "Copy" : "Kopioi",
     "User Name" : "Käyttäjänimi",
     "Share" : "Jaa",
     "Share with" : "Jaa",

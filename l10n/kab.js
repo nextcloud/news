@@ -11,6 +11,7 @@ OC.L10N.register(
     "Credentials" : "Inekcam",
     "Subscribe" : "Lteɣ",
     "Move" : "Senkez",
+    "Copy" : "Nɣel",
     "User Name" : "Isem n useqdac",
     "Share" : "Bḍu",
     "Explore" : "Snirem",

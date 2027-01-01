@@ -46,6 +46,7 @@ OC.L10N.register(
     "No article selected" : "Ni izbranega prispevka",
     "Show all articles" : "Pokaži vse prispevke",
     "Move" : "Premakni",
+    "Copy" : "Kopiraj",
     "User Name" : "Uporabniško ime",
     "Share" : "Souporaba",
     "Share with" : "Omogoči souporabo …",

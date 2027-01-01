@@ -12,6 +12,7 @@ OC.L10N.register(
     "Credentials" : "Credentials",
     "Show all articles" : "Vis alle artiklar",
     "Move" : "Move",
+    "Copy" : "Kopier",
     "Share" : "Del",
     "Rename" : "Endra namn",
     "Delete" : "Ta bort",

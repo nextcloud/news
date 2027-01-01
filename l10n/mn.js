@@ -16,6 +16,7 @@ OC.L10N.register(
     "Subscribe" : "–ó–∞—Ö–∏–∞–ª–≥–∞",
     "Last job ran {relativeTime}." : "Сүүлийн ажил {relativeTime}-д ажилласан.",
     "Move" : "–ó”©”©—Ö",
+    "Copy" : "Хуулах",
     "Share" : "–¢“Ø–≥—ç—ç—Ö",
     "Starred" : "Одтой",
     "Explore" : "–•–∞–π—Ö",

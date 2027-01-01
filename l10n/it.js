@@ -46,6 +46,7 @@ OC.L10N.register(
     "Show all articles" : "Mostra tutti gli articoli",
     "Move feed" : "Sposta fonte",
     "Move" : "Sposta",
+    "Copy" : "Copia",
     "User Name" : "Nome utente",
     "Share" : "Condividi",
     "Share with" : "Condividi con",

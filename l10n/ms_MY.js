@@ -11,6 +11,7 @@ OC.L10N.register(
     "Credentials" : "Credentials",
     "Last job ran {relativeTime}." : "Kerja terakhir dilaksanakan {relativeTime}.",
     "Move" : "Move",
+    "Copy" : "Salin",
     "Share" : "Kongsi",
     "Rename" : "Namakan",
     "Delete" : "Padam",

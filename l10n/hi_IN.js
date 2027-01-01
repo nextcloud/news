@@ -8,6 +8,7 @@ OC.L10N.register(
     "New folder" : "नया फ़ोल्डर",
     "Last job ran {relativeTime}." : "अंतिम जॉब {relativeTime} चला था।",
     "Move" : "ले जाएँ",
+    "Copy" : "कॉपी करें",
     "Share" : "साझा करें",
     "Rename" : "नाम बदलें",
     "Delete" : "Delete",

@@ -29,6 +29,7 @@ OC.L10N.register(
     "Use system cron for updates" : "שימוש ב־cron של המערכת לעדכונים",
     "Show all articles" : "הצגת כל המאמרים",
     "Move" : "העברה",
+    "Copy" : "העתקה",
     "Share" : "שתף",
     "Mark read" : "סימון כנקרא",
     "All articles" : "כל המאמרים",

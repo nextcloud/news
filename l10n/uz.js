@@ -10,6 +10,7 @@ OC.L10N.register(
     "Credentials" : "Hisob ma'lumotlari",
     "Subscribe" : "Obuna boʻlish",
     "Move" : "Move",
+    "Copy" : "Nusxa",
     "Share" : "Ulashish",
     "Rename" : "Nomini o'zgartirish",
     "Delete" : "O'chirish",

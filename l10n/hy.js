@@ -9,6 +9,7 @@ OC.L10N.register(
     "New folder" : "Նոր պանակ",
     "Credentials" : "Credentials",
     "Move" : "Տեղափոխել",
+    "Copy" : "Պատճենել",
     "Share" : "Կիսվել",
     "Rename" : "Վերանվանել",
     "Delete" : "հեռացնել",

@@ -21,6 +21,7 @@ OC.L10N.register(
     "Use system cron for updates" : "Izmantot sistēmas cron atjauninājumiem",
     "Show all articles" : "Rādīt visus rakstus",
     "Move" : "Pārvietot",
+    "Copy" : "Kopēt",
     "Share" : "Koplietot",
     "Rename Folder" : "Pārdēvēt mapi",
     "All articles" : "Visi raksti",

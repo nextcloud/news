@@ -11,6 +11,7 @@ OC.L10N.register(
     "New folder" : "Nova fascikla",
     "Credentials" : "Credentials",
     "Move" : "Premesti",
+    "Copy" : "Kopiraj",
     "Share" : "Podeli",
     "Starred" : "Ozvezdano",
     "Rename" : "Rename",

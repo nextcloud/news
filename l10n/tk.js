@@ -9,6 +9,7 @@ OC.L10N.register(
     "Password" : "Açarsöz",
     "New folder" : "Täze papka döretmek",
     "Move" : "Göçüriň",
+    "Copy" : "Göçüriň",
     "Share" : "Paýlaş",
     "Rename" : "Adyny üýtgetmek",
     "Delete" : "Pozmak",

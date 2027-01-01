@@ -39,6 +39,7 @@ OC.L10N.register(
     "Interval in seconds in which the feeds will be updated." : "Tretu in segundos pro agiornare is fontes.",
     "Show all articles" : "Mustra is artìculos",
     "Move" : "Tràmuda",
+    "Copy" : "Còpia",
     "Share" : "Cumpartzi",
     "Mark read" : "Marca lèghidos",
     "All articles" : "Totu is artìculos",

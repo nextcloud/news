@@ -18,6 +18,7 @@ OC.L10N.register(
     "Subscribe" : "Претплата",
     "Last job ran {relativeTime}." : "Последната процедура се изврши пред {relativeTime}.",
     "Move" : "Премести",
+    "Copy" : "Копирај",
     "Share" : "Сподели",
     "Mark read" : "Означи како прочитано",
     "All articles" : "Сите статии",

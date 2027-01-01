@@ -28,6 +28,7 @@ OC.L10N.register(
     "Use system cron for updates" : "Use el sistema cron para las actualizaciones",
     "Show all articles" : "Mostrar todos los artículos",
     "Move" : "Mover",
+    "Copy" : "Copiar",
     "Share" : "Compartir",
     "Mark read" : "Marcar como leído",
     "All articles" : "Todos los artículos",

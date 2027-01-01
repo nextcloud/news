@@ -33,6 +33,7 @@ OC.L10N.register(
     "Interval in seconds in which the feeds will be updated." : "Tími í sekúndum sem líður milli þess sem streymi eru uppfærð.",
     "Show all articles" : "Birta allar greinar",
     "Move" : "Færa",
+    "Copy" : "Afrita",
     "Share" : "Deila",
     "Share with" : "Deila með",
     "Mark read" : "Merkja sem lesið",

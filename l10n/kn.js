@@ -8,6 +8,7 @@ OC.L10N.register(
     "New folder" : "﻿ಹೊಸ ಕೋಶ",
     "Credentials" : "﻿ರುಜುವಾತುಗಳು",
     "Move" : "Move",
+    "Copy" : "ನಕಲಿಸಿ",
     "Share" : "﻿ಹಂಚಿಕೊಳ್ಳಿ",
     "Rename" : "﻿ಮರುಹೆಸರಿಸು",
     "Delete" : "﻿ಅಳಿಸಿ",

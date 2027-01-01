@@ -27,6 +27,7 @@ OC.L10N.register(
     "Use system cron for updates" : "Përdor sistemin cron për përditësime",
     "Show all articles" : "Shfaqi krejt artikujt",
     "Move" : "Zhvendos",
+    "Copy" : "Kopjoni",
     "Share" : "Shpërndaje",
     "Mark read" : "Shëno të lexuar",
     "All articles" : "Krejt artikujt",

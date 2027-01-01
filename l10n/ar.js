@@ -104,7 +104,6 @@ OC.L10N.register(
     "Next Item" : "العنصر التالي",
     "Undo article text replace" : "التراجع عن استبدال نص المقالة",
     "Download web version of this article" : "تنزيل نسخة الويب من هذه المقالة",
-    "Share within Instance" : "شارك داخل نفس الخادم",
     "Toggle star article" : "تبديل/إلغاء تمييز المقال بنجمة",
     "Mark unread" : "ميِّز كـ\"غير مقرؤ\"",
     "Close details" : "أغلِق التفاصيل",

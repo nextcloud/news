@@ -18,6 +18,7 @@ OC.L10N.register(
     "Subscribe" : "Umellen",
     "Show all articles" : "All d'Artikelen uweisen",
     "Move" : "Verschieben",
+    "Copy" : "Kopieren",
     "Share" : "Deelen",
     "All articles" : "All Artikelen",
     "Starred" : "Favoriséiert",
