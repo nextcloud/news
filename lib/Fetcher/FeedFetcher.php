@@ -581,9 +581,19 @@ class FeedFetcher implements IFeedFetcher
         if ($scheme !== 'http' && $scheme !== 'https') {
             return $html;
         }
+        $pattern = '~(\b(?:href|src)\s*=\s*)'
+            . '(?:"(//[^"]*)"|\x27(//[^\x27]*)\x27|(//[^\s"\x27=<>`]+))~i';
         return (string) preg_replace_callback(
-            '~(\b(?:href|src)\s*=\s*)(["\'])(//[^"\']*)\2~i',
-            static fn (array $matches): string => $matches[1] . $matches[2] . $scheme . ':' . $matches[3] . $matches[2],
+            $pattern,
+            static function (array $matches) use ($scheme): string {
+                if ($matches[2] !== '') {
+                    return $matches[1] . '"' . $scheme . ':' . $matches[2] . '"';
+                }
+                if ($matches[3] !== '') {
+                    return $matches[1] . '\'' . $scheme . ':' . $matches[3] . '\'';
+                }
+                return $matches[1] . $scheme . ':' . $matches[4];
+            },
             $html
         );
     }

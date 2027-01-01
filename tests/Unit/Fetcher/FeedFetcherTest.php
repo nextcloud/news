@@ -1055,6 +1055,43 @@ class FeedFetcherTest extends TestCase
     }
 
     /**
+     * Unquoted attributes and quoted URLs containing the other quote character
+     * must also be resolved against the item link.
+     */
+    public function testBuildItemResolvesUnquotedAndApostropheProtocolRelativeLinks(): void
+    {
+        $body = '<p>'
+            . '<a href=//example.com/path>unquoted</a>'
+            . ' <a href="//example.com/it\'s">apostrophe</a>'
+            . ' <a href=\'//example.com/single\'>single</a>'
+            . ' <img src=//cdn.example.com/image.png alt="img">'
+            . '</p>';
+        $this->item_mock->method('getLink')->willReturn('https://example.org/posts/article.html');
+        $this->item_mock->method('getTitle')->willReturn('Title');
+        $this->item_mock->method('getPublicId')->willReturn('guid');
+        $this->item_mock->method('getLastModified')->willReturn(new DateTime('@3'));
+        $this->item_mock->method('getAuthors')->willReturn([]);
+        $this->item_mock->method('getCategories')->willReturn([]);
+        $this->item_mock->method('getValue')->willReturn(null);
+        $this->item_mock->method('getContent')->willReturn($body);
+        $this->item_mock->method('hasMedia')->willReturn(false);
+        $class = new \ReflectionClass(FeedFetcher::class);
+        $buildItem = $class->getMethod('buildItem');
+
+        $item = $buildItem->invoke($this->fetcher, $this->item_mock);
+
+        $this->assertSame(
+            '<p>'
+            . '<a target="_blank" rel="noreferrer" href=https://example.com/path>unquoted</a>'
+            . ' <a target="_blank" rel="noreferrer" href="https://example.com/it\'s">apostrophe</a>'
+            . ' <a target="_blank" rel="noreferrer" href=\'https://example.com/single\'>single</a>'
+            . ' <img src=https://cdn.example.com/image.png alt="img">'
+            . '</p>',
+            $item->getBody()
+        );
+    }
+
+    /**
      * Create an item mock.
      *
      * @param string|null $enclosureType Media type.
