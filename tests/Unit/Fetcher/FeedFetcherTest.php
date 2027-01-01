@@ -20,6 +20,7 @@ use OCA\News\Vendor\FeedIo\Parser\XmlParser;
 use OCA\News\Vendor\FeedIo\Reader\Document;
 use OCA\News\Vendor\FeedIo\Rule\DateTimeBuilder;
 use OCA\News\Vendor\FeedIo\Standard\Atom;
+use OCA\News\Vendor\FeedIo\Standard\Rss;
 use OCA\News\Vendor\FeedIo\Adapter\ResponseInterface;
 use OCA\News\Vendor\FeedIo\Feed\Item\Author;
 use OCA\News\Vendor\FeedIo\Feed\Item\MediaInterface;
@@ -1014,6 +1015,43 @@ class FeedFetcherTest extends TestCase
             $item->setFeedId(1);
             $this->assertSame($expected, $item->jsonSerialize()['author']);
         }
+    }
+
+    /**
+     * Root-relative URLs in feed content are rewritten to protocol-relative
+     * URLs by feed-io and must be resolved against the item link.
+     */
+    public function testBuildItemResolvesProtocolRelativeLinks(): void
+    {
+        $parser = new XmlParser(
+            new Rss(new DateTimeBuilder()),
+            new NullLogger()
+        );
+        $xml = '<rss version="2.0"><channel><title>Test</title>'
+            . '<link>https://www.jmduke.com/</link><description>Feed</description>'
+            . '<item><title>Snacks</title>'
+            . '<link>https://www.jmduke.com/posts/snacks.html</link>'
+            . '<guid>https://www.jmduke.com/posts/snacks.html</guid>'
+            . '<description><![CDATA[<p>See <a href="/posts/snacks-are-everywhere.html">Snacks</a>'
+            . ' and <img src="/images/snack.png" alt="Snack"></p>]]></description>'
+            . '</item></channel></rss>';
+        $feed = $parser->parse(new Document($xml), new ParsedFeed());
+        $class = new \ReflectionClass(FeedFetcher::class);
+        $buildItem = $class->getMethod('buildItem');
+
+        $item = $buildItem->invoke($this->fetcher, $feed->current());
+        $body = $item->getBody();
+
+        $this->assertStringContainsString(
+            'href="https://www.jmduke.com/posts/snacks-are-everywhere.html"',
+            $body
+        );
+        $this->assertStringContainsString(
+            'src="https://www.jmduke.com/images/snack.png"',
+            $body
+        );
+        $this->assertStringNotContainsString('href="//', $body);
+        $this->assertStringNotContainsString('src="//', $body);
     }
 
     /**
