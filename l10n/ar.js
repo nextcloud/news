@@ -71,6 +71,7 @@ OC.L10N.register(
     "Some selected feeds could not be moved. Please try again later or check your connection." : "تعذّر نقل بعض اللُقم الإخبارية المحددة. يرجى إعادة المحاولة لاحقًا أو التحقق من اتصالك.",
     "Please select the new folder" : "الرجاء تحديد المجلد الجديد",
     "Move" : "نقل",
+    "Copy" : "إنسَخ",
     "User Name" : "اسم المستخدِم",
     "Share" : "مشاركة",
     "Share with" : "شارِكه مع",

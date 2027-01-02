@@ -13,6 +13,7 @@ OC.L10N.register(
     "Subscribe" : "Abunə",
     "Last job ran {relativeTime}." : "Son işin icra vaxtı {relativeTime}.",
     "Move" : "Move",
+    "Copy" : "Kopyala",
     "Share" : "Paylaş",
     "All articles" : "Bütün məqalələr",
     "Starred" : "Ulduzlu",

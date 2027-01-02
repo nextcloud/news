@@ -13,6 +13,7 @@ OC.L10N.register(
     "Credentials" : "Уліковыя даныя",
     "Please select the new folder" : "Выберыце новую папку",
     "Move" : "Перамясціць",
+    "Copy" : "Капіяваць",
     "User Name" : "Імя карыстальніка",
     "Share" : "Абагуліць",
     "Rename Folder" : "Перайменаваць папку",

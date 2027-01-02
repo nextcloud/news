@@ -31,6 +31,7 @@ OC.L10N.register(
     "No article selected" : "Nun se seleicionó nengún artículu",
     "Show all articles" : "Amosar tolos artículos",
     "Move" : "Mover",
+    "Copy" : "Copiar",
     "Share" : "Compartir",
     "Share with" : "Compartir con",
     "Rename Folder" : "Renomar la carpeta",
