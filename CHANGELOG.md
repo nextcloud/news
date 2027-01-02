@@ -6,6 +6,7 @@ You can also check [on GitHub](https://github.com/nextcloud/news/releases), the 
 
 # Unreleased
 ### Fixed
+- Resolve protocol-relative links in feed content against the item URL so root-relative links are no longer stripped by the sanitizer. (#3822)
 
 ### Added
 

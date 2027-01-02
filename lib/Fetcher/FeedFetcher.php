@@ -533,6 +533,10 @@ class FeedFetcher implements IFeedFetcher
             }
         }
 
+        if ($body !== null) {
+            $body = $this->resolveProtocolRelativeUrls($body, $itemLink);
+        }
+
         $item->setBody($body);
 
         if ($parsedItem->hasMedia()) {
@@ -556,6 +560,42 @@ class FeedFetcher implements IFeedFetcher
 
         $item->generateSearchIndex();
         return $item;
+    }
+
+    /**
+     * Resolve protocol-relative URLs in feed content against the item link.
+     *
+     * feed-io rewrites root-relative links in feed content to protocol-relative
+     * URLs, which the HTML sanitizer drops because they have no scheme.
+     */
+    private function resolveProtocolRelativeUrls(string $html, ?string $baseUrl): string
+    {
+        if ($baseUrl === null || $baseUrl === '') {
+            return $html;
+        }
+        $scheme = parse_url($baseUrl, PHP_URL_SCHEME);
+        if (!is_string($scheme)) {
+            return $html;
+        }
+        $scheme = strtolower($scheme);
+        if ($scheme !== 'http' && $scheme !== 'https') {
+            return $html;
+        }
+        $pattern = '~(\b(?:href|src)\s*=\s*)'
+            . '(?:"(//[^"]*)"|\x27(//[^\x27]*)\x27|(//[^\s"\x27=<>`]+))~i';
+        return (string) preg_replace_callback(
+            $pattern,
+            static function (array $matches) use ($scheme): string {
+                if ($matches[2] !== '') {
+                    return $matches[1] . '"' . $scheme . ':' . $matches[2] . '"';
+                }
+                if ($matches[3] !== '') {
+                    return $matches[1] . '\'' . $scheme . ':' . $matches[3] . '\'';
+                }
+                return $matches[1] . $scheme . ':' . $matches[4];
+            },
+            $html
+        );
     }
 
     /**
